@@ -319,7 +319,7 @@ html.intro-on .nav,html.intro-on .nav .cta,html.intro-on .ui h1,html.intro-on .d
 #yt-section .yt-brand b{color:#FF0000;font-family:Roboto,"Segoe UI",Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:-.03em}
 #yt-section .yt-sub{margin:0;font-size:16px;line-height:1.5;color:#5f6f82}
 #yt-section .yt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-#yt-section .yt-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(30,95,168,.08);display:flex;flex-direction:column}
+#yt-section .yt-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(30,95,168,.08);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 #yt-section .yt-media{position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,#0070BF,#1E5FA8);overflow:hidden}
 #yt-section .yt-thumb{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:transparent;display:block}
 #yt-section .yt-thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .4s ease}
@@ -329,7 +329,21 @@ html.intro-on .nav,html.intro-on .nav .cta,html.intro-on .ui h1,html.intro-on .d
 #yt-section .yt-thumb:hover .yt-play{transform:scale(1.08)}
 #yt-section .yt-play:before{content:"";margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #1E5FA8}
 #yt-section .yt-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-#yt-section .yt-title{margin:0;padding:20px 22px 24px;font-size:17px;font-weight:600;line-height:1.4;color:#17427a}
+#yt-section .yt-title{margin:0;padding:20px 22px 24px;font-size:17px;font-weight:600;line-height:1.4;color:#17427a;transition:color .3s ease}
+/* hover: card lifts, thumbnail zooms, play button grows, title turns brand blue */
+@media (hover:hover){
+  #yt-section .yt-card:hover{box-shadow:0 18px 40px rgba(30,95,168,.17)}
+  #yt-section .yt-card:hover .yt-thumb img{transform:scale(1.06)}
+  #yt-section .yt-card:hover .yt-play{transform:scale(1.1)}
+  #yt-section .yt-card:hover .yt-title{color:#1E5FA8}
+}
+@media (hover:hover) and (min-width:901px){
+  #yt-section .yt-card:hover{transform:translateY(-6px)}
+}
+@media (prefers-reduced-motion:reduce){
+  #yt-section .yt-card,#yt-section .yt-title,#yt-section .yt-thumb img,#yt-section .yt-play{transition:none}
+  #yt-section .yt-card:hover{transform:none}
+}
 #yt-section .yt-more{text-align:center;margin-top:32px}
 #yt-section .yt-more a{display:inline-flex;align-items:center;gap:9px;font-weight:600;color:#1E5FA8;text-decoration:none}
 #yt-section .yt-more .yt-ico{width:1.55em;height:1.1em;flex:none;transition:transform .2s ease}
@@ -400,7 +414,7 @@ else{document.documentElement.classList.add("intro-on");}})();
 <section id="yt-section" aria-labelledby="yt-title">
   <div class="yt-wrap">
     <div class="yt-head">
-      <h2 class="yt-h2" id="yt-title">Property Insights <span class="yt-brand"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#FF0000"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg><b>YouTube</b></span></h2>
+      <h2 class="yt-h2" id="yt-title">Property Insights on <span class="yt-brand"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#FF0000"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg><b>YouTube</b></span></h2>
       <p class="yt-sub">Short, honest advice from our team on where and how to invest.</p>
     </div>
     <div class="yt-grid">
@@ -463,9 +477,7 @@ else{document.documentElement.classList.add("intro-on");}})();
 #testimonials *{box-sizing:border-box}
 #testimonials .t-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 #testimonials .t-head{text-align:center;margin-bottom:52px}
-#testimonials .t-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--t-dark)}
-#testimonials .t-eyebrow::before,#testimonials .t-eyebrow::after{content:"";width:24px;height:2px;border-radius:2px;background:var(--t)}
-#testimonials h2{margin:14px 0 0;font-size:clamp(30px,3.4vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.022em;color:var(--b)}
+#testimonials h2{margin:0;font-size:clamp(30px,3.4vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.022em;color:var(--b)}
 #testimonials .t-sub{margin:14px auto 0;max-width:460px;font-size:16.5px;line-height:1.5;color:var(--grey)}
 #testimonials .t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 #testimonials .t-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px 22px;box-shadow:0 6px 24px rgba(30,95,168,.06);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
@@ -502,7 +514,6 @@ else{document.documentElement.classList.add("intro-on");}})();
 <section id="testimonials" aria-labelledby="testiTitle">
   <div class="t-wrap">
     <div class="t-head t-in">
-      <span class="t-eyebrow">Client Stories</span>
       <h2 id="testiTitle">Trusted by Homy families &amp; investors</h2>
       <p class="t-sub">Real feedback from buyers, sellers and tenants we’ve worked with across Pakistan.</p>
     </div>

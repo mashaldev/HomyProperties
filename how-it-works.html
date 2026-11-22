@@ -64,6 +64,17 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 .faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--t-dark);font-size:20px;font-weight:500;transition:transform .3s,background .3s,color .3s}
 .faq details[open] summary::after{transform:rotate(45deg);background:var(--t);color:#fff}
 .faq summary:focus-visible{outline:2px solid var(--b);outline-offset:-2px;border-radius:16px}
+/* question hover + smooth open / close (see script at the bottom of the page) */
+.faq summary{transition:color .25s ease}
+.faq summary::after{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+@media (hover:hover){
+  .faq details:hover{border-color:rgba(46,196,182,.45);box-shadow:0 8px 24px rgba(30,95,168,.07)}
+  .faq summary:hover{color:var(--b)}
+  .faq summary:hover::after{background:var(--t);color:#fff}
+}
+/* while an item is animating shut, show it as closed straight away */
+.faq details.closing{border-color:var(--line);box-shadow:none}
+.faq details.closing summary::after{transform:none;background:var(--tint);color:var(--t-dark)}
 .faq .ans{padding:0 26px 24px;font-size:15.5px;line-height:1.65}
 
 @media (max-width:1000px){.steps{grid-template-columns:repeat(2,1fr);gap:44px 22px}.steps::before{display:none}.why{grid-template-columns:repeat(2,1fr)}}
@@ -103,7 +114,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 
 <section class="sec" aria-labelledby="whyTitle">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Why Homy</span><h2 id="whyTitle">What you can count on</h2><p>Honest advice and clear communication, whatever the size of the deal.</p></div>
+    <div class="head"><h2 id="whyTitle" style="margin-top:0">What you can count on</h2><p>Honest advice and clear communication, whatever the size of the deal.</p></div>
     <div class="why">
       <div class="why-card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Verified listings</h3><p>Every property is checked before it goes live, so what you see is what you get.</p></div>
       <div class="why-card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2.5-7.5L3 11Z"/></svg></div><h3>Local expertise</h3><p>Our team knows Islamabad, Rawalpindi and Lahore, from society rules to real market prices.</p></div>
@@ -128,6 +139,45 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 
 <div id="siteFooter"></div>
 <script src="site.js"></script>
+<script>
+/* FAQ: answers slide open / shut instead of snapping. Without JS, or with reduced motion, the native <details> behaviour is kept. */
+(function(){
+  var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(calm||!Element.prototype.animate)return;
+  var EASE="cubic-bezier(.2,.7,.2,1)",MS=380;
+  [].slice.call(document.querySelectorAll(".faq details")).forEach(function(d){
+    var sum=d.querySelector("summary"),ans=d.querySelector(".ans"),boxAnim=null,ansAnim=null,wantOpen=d.open;
+    function finish(open){
+      d.open=open;d.classList.remove("closing");
+      if(boxAnim){boxAnim.cancel();boxAnim=null}
+      if(ansAnim){ansAnim.cancel();ansAnim=null}
+      d.style.overflow="";
+    }
+    function play(from,to,open){
+      if(boxAnim)boxAnim.cancel();
+      if(ansAnim)ansAnim.cancel();
+      d.style.overflow="hidden";
+      boxAnim=d.animate({height:[from+"px",to+"px"]},{duration:MS,easing:EASE,fill:"forwards"});
+      ansAnim=ans.animate(open?[{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}]
+                              :[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-8px)"}],
+                          {duration:MS,easing:EASE,fill:"forwards"});
+      boxAnim.onfinish=function(){finish(open)};
+    }
+    sum.addEventListener("click",function(e){
+      e.preventDefault();
+      var from=d.offsetHeight,border=d.offsetHeight-d.clientHeight;
+      wantOpen=!wantOpen;
+      d.classList.toggle("closing",!wantOpen);
+      if(wantOpen){
+        d.open=true;
+        play(from,sum.offsetHeight+ans.offsetHeight+border,true);
+      }else{
+        play(from,sum.offsetHeight+border,false);
+      }
+    });
+  });
+})();
+</script>
 <script>
 (function(){
   var FLOWS={

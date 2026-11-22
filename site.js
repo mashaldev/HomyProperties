@@ -1,11 +1,11 @@
 /* Shared header (inner pages) + footer (all pages). Edit the details here once. */
 (function(){
   var SITE={
-    phone:"+92 300 0000000", phoneHref:"tel:+923000000000",
-    email:"info@homyproperties.pk",
-    address:"Office address, Islamabad, Pakistan",
-    hours:"Mon – Sat, 10:00 am – 7:00 pm",
-    social:{youtube:"https://www.youtube.com/@HomyTeampakistan",facebook:"#",instagram:"#",whatsapp:"#"}
+    phones:[{label:"+92 318 111 8989",href:"tel:+923181118989"},{label:"+92 301 588 1114",href:"tel:+923015881114"}],
+    email:"marketinghomy@gmail.com",
+    address:"Office 101, Square 5, Gate 1, B-17, Islamabad, Pakistan",
+    hours:["Sat - Thur: 9:00 AM - 6:00 PM","Friday - Closed"],
+    social:{youtube:"https://www.youtube.com/@HomyTeampakistan",facebook:"https://www.facebook.com/homyproperties",instagram:"https://www.instagram.com/homy_properties/",whatsapp:"#"}
   };
   var path=(location.pathname.split("/").pop()||"index.html").toLowerCase();
   var cur=function(f){return path===f?' aria-current="page"':''};
@@ -47,18 +47,18 @@
     ft.className="hy-footer";ft.id="contact";
     ft.innerHTML=
     '<div class="hy-cta"><div class="hy-cta-in"><div><h3>Ready to find your next property?</h3><p>Talk to our team \u2014 we\u2019ll guide you from first viewing to final paperwork.</p></div>'+
-    '<a class="hy-btn" href="'+SITE.phoneHref+'">Call us today <span aria-hidden="true">\u2192</span></a></div></div>'+
+    '<a class="hy-btn" href="'+SITE.phones[0].href+'">Call us today <span aria-hidden="true">\u2192</span></a></div></div>'+
     '<div class="hy-main">'+
       '<div class="hy-brand"><a class="hy-logo" href="index.html" aria-label="Homy Properties home">'+logo+'</a>'+
       '<p class="hy-about">Connecting people with the right homes and commercial spaces across Islamabad, Rawalpindi and Lahore \u2014 with honest advice at every step.</p>'+
-      '<div class="hy-social"><a href="'+s.youtube+'" target="_blank" rel="noopener" aria-label="YouTube">'+I.yt+'</a><a href="'+s.facebook+'" aria-label="Facebook">'+I.fb+'</a><a href="'+s.instagram+'" aria-label="Instagram">'+I.ig+'</a><a href="'+s.whatsapp+'" aria-label="WhatsApp">'+I.wa+'</a></div></div>'+
+      '<div class="hy-social"><a href="'+s.youtube+'" target="_blank" rel="noopener" aria-label="YouTube">'+I.yt+'</a><a href="'+s.facebook+'" target="_blank" rel="noopener" aria-label="Facebook">'+I.fb+'</a><a href="'+s.instagram+'" target="_blank" rel="noopener" aria-label="Instagram">'+I.ig+'</a><a href="'+s.whatsapp+'" aria-label="WhatsApp">'+I.wa+'</a></div></div>'+
       '<div class="hy-col"><h4>Explore</h4><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="listings.html">All Listings</a></li><li><a href="#">About Us</a></li><li><a href="#">Installment Calculator</a></li><li><a href="index.html#testimonials">Client Stories</a></li></ul></div>'+
       '<div class="hy-col"><h4>Properties</h4><ul><li><a href="listings.html?type=residential">Residential</a></li><li><a href="listings.html?type=commercial">Commercial</a></li><li><a href="listings.html?type=rentals">Rentals</a></li><li><a href="listings.html?city=Islamabad">Islamabad</a></li><li><a href="listings.html?city=Rawalpindi">Rawalpindi</a></li><li><a href="listings.html?city=Lahore">Lahore</a></li></ul></div>'+
       '<div class="hy-col hy-contact-col"><h4>Contact</h4><ul class="hy-contact">'+
-        '<li>'+I.ph.replace('<svg','<svg')+'<a href="'+SITE.phoneHref+'">'+SITE.phone+'</a></li>'+
+        '<li>'+I.ph+'<span class="hy-lines">'+SITE.phones.map(function(p){return '<a href="'+p.href+'">'+p.label+'</a>'}).join('')+'</span></li>'+
         '<li>'+I.ml+'<a href="mailto:'+SITE.email+'">'+SITE.email+'</a></li>'+
         '<li>'+I.pin+'<span>'+SITE.address+'</span></li>'+
-        '<li>'+I.clk+'<span>'+SITE.hours+'</span></li></ul></div>'+
+        '<li>'+I.clk+'<span class="hy-lines">'+SITE.hours.map(function(h){return '<span>'+h+'</span>'}).join('')+'</span></li></ul></div>'+
     '</div>'+
     '<div class="hy-bottom"><div class="hy-bottom-in"><span>\u00A9 '+new Date().getFullYear()+' Homy Properties. All rights reserved.</span>'+
     '<nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a class="hy-top" href="#" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false">Back to top \u2191</a></nav></div></div>';
