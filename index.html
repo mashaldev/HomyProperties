@@ -258,6 +258,18 @@ h1 .l2{color:color-mix(in srgb,#0b1b3a calc((1 - var(--k))*100%),#fff)}
   .lctl{gap:8px}
   .viewall{font-size:13.5px}
 }
+/* tablets: 2 columns instead of 3 cramped ones */
+@media (min-width:641px) and (max-width:1024px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:22px}
+  .body{padding:20px 20px 22px}
+  .body h3{font-size:19px}
+  .loc{font-size:14px;margin-top:6px}.loc svg{width:16px;height:16px}
+  .specs{gap:10px 16px;margin-top:14px;padding:14px 0;font-size:13.5px}.specs svg{width:17px;height:17px}
+  .priceRow{margin:14px 0 16px}.price{font-size:20px}.tag{font-size:12px;padding:5px 10px}
+  .badge{top:12px;left:12px;font-size:12px;padding:5px 12px}
+  .heart{top:10px;right:10px;width:38px;height:38px}.heart svg{width:19px;height:19px}
+  .btn{height:44px;font-size:14.5px;border-radius:12px}.acts{grid-template-columns:1fr 1fr;gap:10px}
+}
 /* rentals: price suffix, empty state, header that fits three tabs */
 .price small{font-size:13px;font-weight:500;color:var(--grey);margin-left:5px;letter-spacing:0}
 .empty{grid-column:1 / -1;text-align:center;padding:60px 24px;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(30,95,168,.08);color:var(--grey);font-size:16px}
@@ -440,6 +452,103 @@ else{document.documentElement.classList.add("intro-on");}})();
     <div class="grid" id="grid" role="tabpanel" aria-live="polite"></div>
   </div>
 </section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<style id="testi-css">
+#testimonials{--b:#1E5FA8;--b-dark:#174f8f;--t:#2EC4B6;--t-dark:#138f84;--tint:#e9f9f7;--grey-bg:#F3F6FA;--grey:#5f6f82;--line:#e3eaf2;--star:#F5B301;
+  background:#fff;padding:104px 0 96px;font-family:inherit;color:var(--grey);position:relative}
+#testimonials *{box-sizing:border-box}
+#testimonials .t-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+#testimonials .t-head{text-align:center;margin-bottom:52px}
+#testimonials .t-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--t-dark)}
+#testimonials .t-eyebrow::before,#testimonials .t-eyebrow::after{content:"";width:24px;height:2px;border-radius:2px;background:var(--t)}
+#testimonials h2{margin:14px 0 0;font-size:clamp(30px,3.4vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.022em;color:var(--b)}
+#testimonials .t-sub{margin:14px auto 0;max-width:460px;font-size:16.5px;line-height:1.5;color:var(--grey)}
+#testimonials .t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+#testimonials .t-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px 22px;box-shadow:0 6px 24px rgba(30,95,168,.06);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+#testimonials .t-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(30,95,168,.14);border-color:rgba(46,196,182,.55)}
+#testimonials .t-top{display:flex;align-items:center;gap:13px}
+#testimonials .t-av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:19px}
+#testimonials .t-who{flex:1;min-width:0}
+#testimonials .t-name{font-size:16.5px;font-weight:600;line-height:1.2;color:#0b1b3a}
+#testimonials .t-when{margin-top:3px;font-size:13px;color:#8593a5}
+#testimonials .t-g{flex:none;width:24px;height:24px}
+#testimonials .t-stars{margin:20px 0 14px;color:var(--star);font-size:18px;letter-spacing:3px;line-height:1}
+#testimonials .t-quote{margin:0;flex:1;font-size:15.5px;line-height:1.6;color:var(--grey)}
+#testimonials .t-role{display:flex;align-items:center;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--b)}
+#testimonials .t-role svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--t-dark);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#testimonials .t-sum{display:flex;align-items:center;justify-content:center;gap:22px;margin:52px auto 0;width:max-content;max-width:100%;padding:18px 30px;border-radius:999px;background:var(--grey-bg);border:1px solid var(--line)}
+#testimonials .t-sum>svg{flex:none;width:36px;height:36px}
+#testimonials .t-score{font-size:34px;font-weight:700;color:var(--b);letter-spacing:-.02em;line-height:1}
+#testimonials .t-sumtxt{display:flex;flex-direction:column;gap:5px;text-align:left}
+#testimonials .t-sumstars{color:var(--star);font-size:16px;letter-spacing:3px;line-height:1}
+#testimonials .t-based{margin:0;font-size:13.5px;font-weight:500;color:var(--grey)}
+#testimonials .t-in{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+#testimonials .t-in.on{opacity:1;transform:none}
+@media (max-width:1100px){#testimonials .t-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){
+  #testimonials{padding:72px 0 64px}
+  #testimonials .t-grid{display:flex;grid-template-columns:none;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 24px 18px;margin:0 -24px;scroll-padding:0 24px}
+  #testimonials .t-grid::-webkit-scrollbar{display:none}
+  #testimonials .t-card{flex:0 0 82%;max-width:340px;scroll-snap-align:start}
+  #testimonials .t-sum{margin-top:28px;gap:14px;padding:16px 22px}
+  #testimonials .t-score{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){#testimonials .t-in{opacity:1;transform:none;transition:none}}
+</style>
+<section id="testimonials" aria-labelledby="testiTitle">
+  <div class="t-wrap">
+    <div class="t-head t-in">
+      <span class="t-eyebrow">Client Stories</span>
+      <h2 id="testiTitle">Trusted by Homy families &amp; investors</h2>
+      <p class="t-sub">Real feedback from buyers, sellers and tenants we’ve worked with across Pakistan.</p>
+    </div>
+    <div class="t-grid" id="testiGrid"></div>
+    <div class="t-sum t-in">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#t-gicon"/></svg>
+      <span class="t-score">5.0</span>
+      <div class="t-sumtxt">
+        <span class="t-sumstars" aria-label="5 out of 5 stars">★★★★★</span>
+        <p class="t-based">Based on 4 Google reviews</p>
+      </div>
+    </div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><g id="t-gicon">
+      <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/>
+      <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/>
+      <path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/>
+      <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/>
+    </g></defs>
+  </svg>
+</section>
+<script>
+(function(){
+  var data=[
+    {n:"Ayesha K.",w:"2 months ago",c:"linear-gradient(135deg,#1E5FA8,#174f8f)",q:"Homy found us our dream home in three weeks. Every viewing and every document was handled professionally.",r:"Home buyer, Lahore"},
+    {n:"Hamza R.",w:"2 months ago",c:"linear-gradient(135deg,#2EC4B6,#138f84)",q:"They sold my plot above my expectation and managed all the paperwork. Highly recommended.",r:"Property seller, Islamabad"},
+    {n:"Sara M.",w:"3 months ago",c:"linear-gradient(135deg,#0b1b3a,#1E5FA8)",q:"Smooth renting experience from the first viewing to the signed lease. Honest and responsive team.",r:"Tenant, Gulberg"},
+    {n:"Usman T.",w:"3 months ago",c:"linear-gradient(135deg,#174f8f,#2EC4B6)",q:"Professional, patient and always available. The Homy team guided us through our first home purchase without any pressure.",r:"First-time buyer, Lahore"}
+  ];
+  var pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var grid=document.getElementById("testiGrid");
+  grid.innerHTML=data.map(function(d,i){
+    return '<article class="t-card t-in" style="--d:'+(i*.09)+'s">'+
+      '<div class="t-top"><div class="t-av" style="background:'+d.c+'" aria-hidden="true">'+esc(d.n[0])+'</div>'+
+      '<div class="t-who"><div class="t-name">'+esc(d.n)+'</div><div class="t-when">'+esc(d.w)+'</div></div>'+
+      '<svg class="t-g" viewBox="0 0 48 48" aria-label="Google review"><use href="#t-gicon"/></svg></div>'+
+      '<div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>'+
+      '<blockquote class="t-quote">\u201C'+esc(d.q)+'\u201D</blockquote>'+
+      '<div class="t-role">'+pin+'<span>'+esc(d.r)+'</span></div></article>';
+  }).join("");
+  var els=document.querySelectorAll("#testimonials .t-in");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("on")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<!-- ============ /TESTIMONIALS ============ -->
 <script>
 const root=document.documentElement.style,$=id=>document.getElementById(id);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
