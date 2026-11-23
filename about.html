@@ -28,28 +28,20 @@
 .fp2-b{background:linear-gradient(135deg,#F0F7FF 0%,#e6f1fd 100%);border-top:1px solid #E5EFFA}
 .fp2-b-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center;padding-top:72px;padding-bottom:72px}
 .fp2-img{position:relative;aspect-ratio:4/5;max-height:560px;width:100%;border-radius:20px;background:#cfe2f8 url("hero-house-sm.webp") 72% 50%/cover no-repeat;box-shadow:0 18px 48px rgba(30,95,168,.16);border:1px solid #E5EFFA}
-.fp2-float{position:absolute;left:-18px;bottom:26px;display:flex;align-items:center;gap:12px;padding:14px 20px 14px 16px;border-radius:16px;background:#fff;border:1px solid #E5EFFA;box-shadow:0 12px 30px rgba(11,27,58,.16);max-width:250px}
-.fp2-float b{font-size:32px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--b)}.fp2-float span{font-size:13px;line-height:1.3;font-weight:600;color:#17427a}
 .fp2-text{position:relative}
-.fp2-seal{position:absolute;right:0;top:-12px;width:104px;height:104px}
-.fp2-seal text{font-size:10.5px;font-weight:600;letter-spacing:.17em;fill:var(--t-dark)}.fp2-seal .h{fill:var(--b)}
 .fp2-text h2{margin:0;max-width:520px;font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:700;letter-spacing:-.028em;color:var(--b)}
 .fp2-sub{margin:16px 0 0;max-width:560px;font-size:18px;line-height:1.5;font-weight:600;color:#17427a}
-.fp2-p{margin:16px 0 0;max-width:640px;font-size:16px;line-height:1.7}
-.fp2-text h3{margin:30px 0 14px;font-size:16px;font-weight:600;color:#17427a}
-.fp2-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 48px}
-.fp2-stats li{transition:transform .25s}.fp2-stats li:hover{transform:translateY(-3px)}
-.fp2-stats b{display:block;font-size:clamp(28px,3vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.025em;color:var(--navy)}
-.fp2-stats li:nth-child(1) b::after{content:"";display:inline-block;width:0}
-.fp2-stats span{display:block;margin-top:4px;font-size:14px;max-width:150px;line-height:1.35}
+.fp2-p{margin:16px 0 0;max-width:640px;font-size:16px;line-height:1.7}.fp2-p strong{color:#17427a;font-weight:600}
+.fp2-social{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.fp2-social a{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:#fff;border:1px solid #cfe2f8;color:var(--b);font-size:15px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.fp2-social a svg{width:20px;height:20px;fill:currentColor}
+.fp2-social a:hover{background:var(--b);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,95,168,.22)}
 @media (max-width:980px){
   .fp2-a-in{grid-template-columns:1fr;min-height:0;gap:0;padding-top:56px}
   .fp2-quote{padding-bottom:36px}.fp2-photo{justify-self:center;max-width:360px}
   .fp2-b-in{grid-template-columns:1fr;gap:40px;padding-top:56px;padding-bottom:56px}
-  .fp2-img{max-width:440px;aspect-ratio:4/3;margin:0 auto}.fp2-float{left:14px}
-  .fp2-seal{display:none}
-}
-@media (max-width:520px){.fp2-stats{grid-template-columns:1fr 1fr 1fr;gap:12px 18px}.fp2-stats b{font-size:24px}.fp2-stats span{font-size:12.5px}.fp2-photo{max-width:300px}.fp2-float b{font-size:26px}}
+  .fp2-img{max-width:440px;aspect-ratio:4/3;margin:0 auto}}
+@media (max-width:520px){.fp2-photo{max-width:300px}.fp2-social a{flex:1;justify-content:center;padding:12px 14px}}
 </style>
 </head>
 <body>
@@ -73,19 +65,16 @@
   <div class="fp2-b">
     <div class="pg-wrap fp2-b-in">
       <div class="fp2-img" role="img" aria-label="A modern Homy Properties home at dusk">
-        <div class="fp2-float"><b>20+</b><span>Years of Real Estate Experience</span></div>
       </div>
       <div class="fp2-text">
-        <svg class="fp2-seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="fp2c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#fp2c" startOffset="0">HOMY PROPERTIES • CONNECTING DOTS • </textPath></text><path class="h" d="M44 76V52l16-12 16 12v24H66V62H54v14Z"/></svg>
         <h2 id="abT">Meet Arshad Mehmood Awan</h2>
         <p class="fp2-sub">Two decades in real estate, built on training, technology and trust.</p>
-        <p class="fp2-p">An M.Com graduate with international certifications in NLP, 4D and Silva from the USA, Arshad specialises in real estate training, lead generation, listing strategies, PropTech and residential and commercial consultancy. He is passionate about connecting the IT and property sectors, and as an ex-overseas Pakistani he understands what overseas investors look for: reliability, transparency and long-term returns.</p>
-        <h3>Highlights</h3>
-        <ul class="fp2-stats">
-          <li><b>20+</b><span>Years of Experience</span></li>
-          <li><b>M.Com</b><span>Qualification</span></li>
-          <li><b>USA</b><span>International Certifications</span></li>
-        </ul>
+        <p class="fp2-p"><strong>Experience.</strong> With 20+ years in Pakistani real estate and an M.Com background, Arshad has guided buyers, sellers and investors through residential and commercial deals, and trained agents to do the same with confidence. As an ex-overseas Pakistani, he knows what overseas investors look for: reliability, transparency and long-term returns.</p>
+        <p class="fp2-p"><strong>Expertise.</strong> Internationally certified in NLP, 4D and Silva from the USA, he specialises in real estate training, lead generation, listing strategies, PropTech and property consultancy, bridging the IT and property sectors.</p>
+        <div class="fp2-social">
+          <a href="https://www.linkedin.com/in/arshadavan?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener" aria-label="Arshad Mehmood Awan on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h3.96V21H3V9.75Zm6.44 0h3.8v1.54h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-3.96v-5.3c0-1.26-.02-2.89-1.76-2.89-1.76 0-2.03 1.38-2.03 2.8V21H9.44V9.75Z"/></svg>LinkedIn</a>
+          <a href="https://www.facebook.com/amawan191" target="_blank" rel="noopener" aria-label="Arshad Mehmood Awan on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.6c0-.9.3-1.6 1.6-1.6h1.5V4.3C16.3 4.2 15.4 4 14.4 4 12.2 4 10.5 5.3 10.5 8.1v2.4H8v3h2.5V21h3Z"/></svg>Facebook</a>
+        </div>
       </div>
     </div>
   </div>
