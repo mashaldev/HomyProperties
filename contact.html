@@ -61,7 +61,7 @@
 (function(){
   var $=function(i){return document.getElementById(i)},f=$("cf"),via="wa";
   var TOPICS={buy:"Buying a property",sell:"Selling a property",rent:"Renting a property",viewing:"Booking a viewing",details:"Question about a listing",installment:"Installment plan",other:"General enquiry"};
-  /* prefill from links on the listings page and the calculator */
+  /* prefill from links on the listings page */
   var u=new URLSearchParams(location.search),prop=u.get("property"),it=u.get("intent"),msg=u.get("message");
   if(it&&TOPICS[it])$("cTopic").value=it;
   if(msg)$("cMsg").value=msg;
