@@ -26,21 +26,22 @@
 .fp2-sign{margin-top:34px}.fp2-sign strong{display:block;font-size:18px;color:var(--navy)}.fp2-sign span{font-size:14px}
 .fp2-photo{display:block;width:100%;max-width:440px;height:auto;justify-self:end;margin-bottom:-1px}
 .fp2-b{background:linear-gradient(135deg,#F0F7FF 0%,#e6f1fd 100%);border-top:1px solid #E5EFFA}
-.fp2-b-in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:72px}
-.fp2-img{position:relative;aspect-ratio:1600/1068;width:100%;border-radius:20px;background:#cfe2f8 url("arshad-meeting.webp") center/cover no-repeat;box-shadow:0 18px 48px rgba(30,95,168,.16);border:1px solid #E5EFFA}
+.fp2-b-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center;padding-top:72px;padding-bottom:72px}
+.fp2-img{position:relative;aspect-ratio:3/4;max-height:620px;width:100%;justify-self:start;border-radius:20px;background:#cfe2f8 url("arshad-meeting.webp") center/cover no-repeat;box-shadow:0 18px 48px rgba(30,95,168,.16);border:1px solid #E5EFFA}
 .fp2-text{position:relative}
 .fp2-text h2{margin:0;max-width:520px;font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:700;letter-spacing:-.028em;color:var(--b)}
 .fp2-sub{margin:16px 0 0;max-width:560px;font-size:18px;line-height:1.5;font-weight:600;color:#17427a}
 .fp2-p{margin:16px 0 0;max-width:640px;font-size:16px;line-height:1.7}.fp2-p strong{color:#17427a;font-weight:600}
 .fp2-social{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .fp2-social a{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:#fff;border:1px solid #cfe2f8;color:var(--b);font-size:15px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.fp2-social a.wa:hover{background:#25D366;border-color:#25D366}
 .fp2-social a svg{width:20px;height:20px;fill:currentColor}
 .fp2-social a:hover{background:var(--b);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,95,168,.22)}
 @media (max-width:980px){
   .fp2-a-in{grid-template-columns:1fr;min-height:0;gap:0;padding-top:56px}
   .fp2-quote{padding-bottom:36px}.fp2-photo{justify-self:center;max-width:360px}
   .fp2-b-in{grid-template-columns:1fr;gap:40px;padding-top:56px;padding-bottom:56px}
-  .fp2-img{max-width:620px;margin:0 auto}}
+  .fp2-img{max-width:420px;max-height:none;justify-self:center;margin:0 auto}}
 @media (max-width:520px){.fp2-photo{max-width:300px}.fp2-social a{flex:1;justify-content:center;padding:12px 14px}}
 </style>
 </head>
@@ -64,7 +65,7 @@
 
   <div class="fp2-b">
     <div class="pg-wrap fp2-b-in">
-      <div class="fp2-img" role="img" aria-label="Arshad Mehmood Awan at a real estate expo">
+      <div class="fp2-img" role="img" aria-label="Arshad Mehmood Awan speaking at a real estate event">
       </div>
       <div class="fp2-text">
         <h2 id="abT">Meet Arshad Mehmood Awan</h2>
@@ -74,6 +75,7 @@
         <div class="fp2-social">
           <a href="https://www.linkedin.com/in/arshadavan?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener" aria-label="Arshad Mehmood Awan on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h3.96V21H3V9.75Zm6.44 0h3.8v1.54h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V21h-3.96v-5.3c0-1.26-.02-2.89-1.76-2.89-1.76 0-2.03 1.38-2.03 2.8V21H9.44V9.75Z"/></svg>LinkedIn</a>
           <a href="https://www.facebook.com/amawan191" target="_blank" rel="noopener" aria-label="Arshad Mehmood Awan on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.6c0-.9.3-1.6 1.6-1.6h1.5V4.3C16.3 4.2 15.4 4 14.4 4 12.2 4 10.5 5.3 10.5 8.1v2.4H8v3h2.5V21h3Z"/></svg>Facebook</a>
+          <a class="wa" href="https://wa.me/923181118989" target="_blank" rel="noopener" aria-label="Chat with Arshad Mehmood Awan on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.93L2 22l5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.08.8.82-3-.2-.31a8.1 8.1 0 1 1 7.01 3.85Zm4.45-6.06c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.95-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>WhatsApp</a>
         </div>
       </div>
     </div>
