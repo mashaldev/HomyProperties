@@ -15,29 +15,67 @@
 <link rel="preload" as="image" href="hero-house.webp" media="(min-width:641px)">
 <link rel="stylesheet" href="site.css">
 <style>body{margin:0;background:#fff}*{box-sizing:border-box}</style>
+<style>
+/* Founder profile section (About page only) */
+.fp{background:linear-gradient(180deg,#fff 0%,#f7fbff 100%)}
+.fp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
+.fp-eyebrow{margin-bottom:0}
+.fp-copy h2{margin:14px 0 20px;font-size:clamp(32px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.028em;color:var(--b)}
+.fp-copy p{margin:0 0 16px;font-size:16.5px;line-height:1.7}
+.fp-copy .fp-lead{font-size:19px;line-height:1.6;color:#17427a;font-weight:500}
+.fp-copy h3{margin:30px 0 10px;font-size:20px;font-weight:600;letter-spacing:-.012em;color:#17427a;display:flex;align-items:center;gap:12px}
+.fp-copy h3::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--t)}
+.fp-chips{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.fp-chips li{padding:8px 15px;border-radius:99px;background:#F0F7FF;border:1px solid #E5EFFA;color:#17427a;font-size:14px;font-weight:600;transition:background .25s,border-color .25s,transform .25s}
+.fp-chips li:hover{background:var(--tint);border-color:rgba(46,196,182,.5);transform:translateY(-2px)}
+.fp-side{position:sticky;top:96px;display:grid;gap:18px}
+.fp-portrait{position:relative;margin:0;border-radius:20px;background:linear-gradient(165deg,#F0F7FF 0%,#dcebfb 100%);border:1px solid #E5EFFA;box-shadow:0 18px 48px rgba(30,95,168,.13);overflow:hidden;padding:36px 36px 0}
+.fp-portrait::before{content:"";position:absolute;left:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(46,196,182,.16)}
+.fp-portrait img{position:relative;display:block;width:100%;height:auto;max-height:520px;object-fit:contain;object-position:bottom center}
+.fp-badge{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:16px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #E5EFFA;box-shadow:0 10px 28px rgba(11,27,58,.14);max-width:230px}
+.fp-badge b{font-size:30px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--b)}
+.fp-badge span{font-size:13px;line-height:1.3;font-weight:600;color:#17427a}
+.fp-name{text-align:center}.fp-name strong{display:block;font-size:19px;color:#17427a}.fp-name span{font-size:14.5px}
+.fp-card{list-style:none;margin:0;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:20px;background:#F0F7FF;border:1px solid #E5EFFA;box-shadow:0 8px 26px rgba(30,95,168,.07)}
+.fp-card li{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;transition:background .25s,transform .25s}
+.fp-card li:hover{background:#fff;transform:translateY(-2px)}
+.fp-ico{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid #E5EFFA}
+.fp-ico svg{width:22px;height:22px;fill:none;stroke:var(--t-dark);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fp-card li:hover .fp-ico{background:var(--tint)}
+.fp-card b{display:block;font-size:15px;line-height:1.25;color:#17427a}.fp-card small{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--grey)}
+@media (max-width:980px){.fp-grid{grid-template-columns:1fr;gap:40px}.fp-side{position:static;order:-1;max-width:560px;margin:0 auto;width:100%}}
+@media (max-width:520px){.fp-card{grid-template-columns:1fr}.fp-portrait{padding:28px 24px 0}.fp-badge{left:12px;bottom:12px;padding:10px 14px 10px 12px}.fp-badge b{font-size:26px}.fp-copy .fp-lead{font-size:17.5px}}
+</style>
 </head>
 <body>
 <div id="siteHeader"></div>
 <div id="pageHero" data-eyebrow="ABOUT HOMY" data-heading="A better way to find your place" data-description="Learn more about Homy Properties and our approach to real estate."></div>
 
 <main class="pg">
-<section class="pg-sec" aria-labelledby="abT">
+<section class="pg-sec fp" aria-labelledby="abT">
   <div class="pg-wrap">
-    <div class="ab-split">
-      <div>
-        <span class="pg-eyebrow" style="--x:0">Who we are</span>
-        <h2 id="abT">Real estate with honest advice at every step</h2>
-        <p>Homy Properties connects people with the right homes and commercial spaces across Islamabad, Rawalpindi and Lahore.</p>
-        <p>Whether you are buying, selling or renting, we stay with you from the first call to the final keys: shortlisting properties that genuinely match, checking documents, negotiating on your behalf and guiding you through the transfer.</p>
-        <p>We believe property decisions are big enough to deserve clear communication, so we explain the numbers, the paperwork and the options before you commit to anything.</p>
+    <div class="fp-grid">
+      <div class="fp-copy">
+        <span class="pg-eyebrow fp-eyebrow">The Man Behind Homy Properties</span>
+        <h2 id="abT">Meet Arshad Mehmood Awan</h2>
+        <p class="fp-lead">With more than twenty years in the property sector, Arshad Mehmood Awan has built his career on a simple belief: real estate works best when it is guided by knowledge, transparency and innovation.</p>
+        <p>He holds an M.Com degree and has earned specialised international certifications in NLP, 4D and Silva from the USA. That mix of academic grounding and practical, people-focused training shapes how he advises clients and mentors the teams around him.</p>
+        <p>His work goes well beyond conventional brokerage. Arshad has spent his career helping agents and agencies grow through training, smarter lead generation and stronger listing strategies, while advising buyers and investors on residential and commercial property.</p>
+        <ul class="fp-chips" aria-label="Areas of expertise"><li>Real Estate Training &amp; Development</li><li>Lead Generation</li><li>Property Listing Strategies</li><li>PropTech &amp; Digital Transformation</li><li>Residential &amp; Commercial Consultancy</li><li>Sales Growth &amp; Business Development</li></ul>
+        <h3>A vision for a modern industry</h3>
+        <p>Arshad is passionate about bringing fresh thinking to real estate: improving business performance, and building meaningful bridges between the IT and property sectors. He champions collaboration, better industry practices and modern real estate solutions that contribute to economic growth.</p>
+        <h3>A global perspective</h3>
+        <p>As an ex-overseas Pakistani, he understands first-hand the questions overseas Pakistanis ask before investing back home: Is the investment reliable? Is the process transparent? What will it return over the long term? Those concerns sit at the heart of how Homy Properties serves its clients.</p>
       </div>
-      <div class="ab-panel"><ul>
-        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Verified listings, checked before they go live</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Local knowledge of Islamabad, Rawalpindi and Lahore</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Residential and commercial, for sale and for rent</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Installment plans on selected properties</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><span>Real people on call and WhatsApp, not a script</span></li>
-      </ul></div>
+
+      <div class="fp-side">
+        <figure class="fp-portrait">
+          <img src="arshad-mehmood-awan.webp" width="960" height="995" alt="Arshad Mehmood Awan, founder of Homy Properties" loading="lazy">
+          <figcaption class="fp-badge"><b>20+</b><span>Years of Real Estate Experience</span></figcaption>
+        </figure>
+        <div class="fp-name"><strong>Arshad Mehmood Awan</strong><span>Real estate professional, trainer and PropTech advocate</span></div>
+        <ul class="fp-card" aria-label="Professional highlights"><li><span class="fp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>20+ Years</b><small>of real estate experience</small></span></li><li><span class="fp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.2 2.2 2.5 5 2.5s5-1.3 5-2.5v-4.5"/></svg></span><span><b>M.Com</b><small>academic qualification</small></span></li><li><span class="fp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg></span><span><b>Certified</b><small>international professional certifications</small></span></li><li><span class="fp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg></span><span><b>Training</b><small>real estate training and consultancy</small></span></li><li><span class="fp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3zM9 20v-6h6v6"/></svg></span><span><b>Residential &amp; Commercial</b><small>property expertise</small></span></li><li><span class="fp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"/></svg></span><span><b>Global</b><small>investment perspective</small></span></li></ul>
+      </div>
     </div>
   </div>
 </section>
