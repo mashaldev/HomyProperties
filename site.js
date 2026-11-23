@@ -5,11 +5,12 @@
     email:"marketinghomy@gmail.com",
     address:"Office 101, Square 5, Gate 1, B-17, Islamabad, Pakistan",
     hours:["Sat - Thur: 9:00 AM - 6:00 PM","Friday - Closed"],
-    social:{youtube:"https://www.youtube.com/@HomyTeampakistan",facebook:"https://www.facebook.com/homyproperties",instagram:"https://www.instagram.com/homy_properties/",whatsapp:"#"}
+    social:{youtube:"https://www.youtube.com/@HomyTeampakistan",facebook:"https://www.facebook.com/homyproperties",instagram:"https://www.instagram.com/homy_properties/",whatsapp:"https://wa.me/923181118989"},
+    whatsappLabel:"+92 318 1118989"
   };
   var path=(location.pathname.split("/").pop()||"index.html").toLowerCase();
   var cur=function(f){return path===f?' aria-current="page"':''};
-  var links=[["how-it-works.html","How It Works"],["listings.html","Listings"],["#","About Us"],["#","Installment Calculator"],["#contact","Contact Us"]];
+  var links=[["how-it-works.html","How It Works"],["listings.html","Listings"],["about.html","About Us"],["installment-calculator.html","Installment Calculator"],["contact.html","Contact Us"]];
   var logo='<img src="logo.png" alt="Homy Properties - Connecting Dots">';
 
   var hd=document.getElementById("siteHeader");
@@ -19,7 +20,7 @@
     hd.className="sp-header";
     hd.innerHTML='<div class="sp-bar"><a class="sp-logo" href="index.html" aria-label="Homy Properties home">'+logo+'</a>'+
       '<ul class="sp-links">'+li+'</ul>'+
-      '<div class="sp-side"><a href="listings.html?saved=1">Favourites<span class="sp-fav" id="spFav" hidden>0</span></a><a class="sp-cta" href="#contact">Let\u2019s Work Together!</a>'+
+      '<div class="sp-side"><a href="listings.html?saved=1">Favourites<span class="sp-fav" id="spFav" hidden>0</span></a><a class="sp-cta" href="contact.html">Let\u2019s Work Together!</a>'+
       '<button class="sp-burger" id="spBurger" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button></div>'+
       '<nav class="sp-mnav" aria-label="Mobile menu">'+ml+'<a href="listings.html?saved=1">Favourites</a></nav></div>';
     var b=document.getElementById("spBurger");
@@ -51,8 +52,8 @@
     '<div class="hy-main">'+
       '<div class="hy-brand"><a class="hy-logo" href="index.html" aria-label="Homy Properties home">'+logo+'</a>'+
       '<p class="hy-about">Connecting people with the right homes and commercial spaces across Islamabad, Rawalpindi and Lahore \u2014 with honest advice at every step.</p>'+
-      '<div class="hy-social"><a href="'+s.youtube+'" target="_blank" rel="noopener" aria-label="YouTube">'+I.yt+'</a><a href="'+s.facebook+'" target="_blank" rel="noopener" aria-label="Facebook">'+I.fb+'</a><a href="'+s.instagram+'" target="_blank" rel="noopener" aria-label="Instagram">'+I.ig+'</a><a href="'+s.whatsapp+'" aria-label="WhatsApp">'+I.wa+'</a></div></div>'+
-      '<div class="hy-col"><h4>Explore</h4><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="listings.html">All Listings</a></li><li><a href="#">About Us</a></li><li><a href="#">Installment Calculator</a></li><li><a href="index.html#testimonials">Client Stories</a></li></ul></div>'+
+      '<div class="hy-social"><a href="'+s.youtube+'" target="_blank" rel="noopener" aria-label="YouTube">'+I.yt+'</a><a href="'+s.facebook+'" target="_blank" rel="noopener" aria-label="Facebook">'+I.fb+'</a><a href="'+s.instagram+'" target="_blank" rel="noopener" aria-label="Instagram">'+I.ig+'</a><a href="'+s.whatsapp+'" target="_blank" rel="noopener" aria-label="WhatsApp ('+SITE.whatsappLabel+')">'+I.wa+'</a></div></div>'+
+      '<div class="hy-col"><h4>Explore</h4><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="listings.html">All Listings</a></li><li><a href="about.html">About Us</a></li><li><a href="installment-calculator.html">Installment Calculator</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="index.html#testimonials">Client Stories</a></li></ul></div>'+
       '<div class="hy-col"><h4>Properties</h4><ul><li><a href="listings.html?type=residential">Residential</a></li><li><a href="listings.html?type=commercial">Commercial</a></li><li><a href="listings.html?type=rentals">Rentals</a></li><li><a href="listings.html?city=Islamabad">Islamabad</a></li><li><a href="listings.html?city=Rawalpindi">Rawalpindi</a></li><li><a href="listings.html?city=Lahore">Lahore</a></li></ul></div>'+
       '<div class="hy-col hy-contact-col"><h4>Contact</h4><ul class="hy-contact">'+
         '<li>'+I.ph+'<span class="hy-lines">'+SITE.phones.map(function(p){return '<a href="'+p.href+'">'+p.label+'</a>'}).join('')+'</span></li>'+
@@ -61,6 +62,31 @@
         '<li>'+I.clk+'<span class="hy-lines">'+SITE.hours.map(function(h){return '<span>'+h+'</span>'}).join('')+'</span></li></ul></div>'+
     '</div>'+
     '<div class="hy-bottom"><div class="hy-bottom-in"><span>\u00A9 '+new Date().getFullYear()+' Homy Properties. All rights reserved.</span>'+
-    '<nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a class="hy-top" href="#" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false">Back to top \u2191</a></nav></div></div>';
+    '<nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a><a class="hy-top" href="#" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false">Back to top \u2191</a></nav></div></div>';
+  }
+  /* ---------- reusable inner-page hero ----------
+     Usage: <div id="pageHero" data-eyebrow="LISTINGS" data-heading="..." data-description="..."></div>
+     or window.HomyHero.mount(element, {eyebrow, heading, description}). Sits directly under #siteHeader. */
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  function mountHero(el,props){
+    props=props||{};
+    el.className="hy-hero";
+    el.innerHTML='<div class="hy-hero__bg" aria-hidden="true"></div>'+
+      '<div class="hy-hero__in"><div class="hy-hero__copy">'+
+      '<span class="hy-hero__eyebrow">'+esc(props.eyebrow||"")+'</span>'+
+      '<h1>'+esc(props.heading||"")+'</h1>'+
+      '<p>'+esc(props.description||"")+'</p></div></div>';
+    document.body.classList.add("has-hero");
+  }
+  window.HomyHero={mount:mountHero};
+  var heroEl=document.getElementById("pageHero");
+  if(heroEl)mountHero(heroEl,{eyebrow:heroEl.dataset.eyebrow,heading:heroEl.dataset.heading,description:heroEl.dataset.description});
+
+  /* keep the hero tucked under the floating header: measure the header once and on resize */
+  var hdr=document.getElementById("siteHeader");
+  if(hdr&&heroEl){
+    var measure=function(){document.documentElement.style.setProperty("--hdr-h",hdr.offsetHeight+"px")};
+    measure();addEventListener("resize",measure);addEventListener("load",measure);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
   }
 })();

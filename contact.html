@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Us | Homy Properties</title>
+<meta name="description" content="Contact Homy Properties by phone, WhatsApp, email or visit our Islamabad office. Our team is here to help.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero-house.webp" media="(min-width:641px)">
+<link rel="stylesheet" href="site.css">
+<style>body{margin:0;background:#fff}*{box-sizing:border-box}</style>
+</head>
+<body>
+<div id="siteHeader"></div>
+<div id="pageHero" data-eyebrow="GET IN TOUCH" data-heading="Let's find your next property" data-description="Have a question or need assistance? Our team is here to help."></div>
+
+<main class="pg">
+<section class="pg-sec alt" style="padding-top:64px" aria-label="Contact Homy Properties">
+  <div class="pg-wrap">
+    <div class="ct">
+      <div class="ct-list">
+        <a class="ct-item" href="tel:+923181118989"><div class="pg-ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></div><div><h3>Call us</h3><span class="v">+92 318 111 8989</span><span class="v">+92 301 588 1114</span></div></a>
+        <a class="ct-item" href="https://wa.me/923181118989" target="_blank" rel="noopener"><div class="pg-ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h6M9 14h4"/></svg></div><div><h3>WhatsApp</h3><span class="v">+92 318 1118989</span><span class="v">Chat with a real person</span></div></a>
+        <a class="ct-item" href="mailto:marketinghomy@gmail.com"><div class="pg-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><h3>Email</h3><span class="v">marketinghomy@gmail.com</span></div></a>
+        <a class="ct-item" href="https://www.google.com/maps/search/?api=1&amp;query=Office+101%2C+Square+5%2C+Gate+1%2C+B-17%2C+Islamabad%2C+Pakistan" target="_blank" rel="noopener"><div class="pg-ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><h3>Visit our office</h3><span class="v">Office 101, Square 5, Gate 1, B-17, Islamabad, Pakistan</span><span class="v" style="color:var(--b);font-weight:600;margin-top:4px">Get directions →</span></div></a>
+        <div class="ct-item"><div class="pg-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Office hours</h3><span class="v">Sat - Thur: 9:00 AM - 6:00 PM</span><span class="v">Friday - Closed</span></div></div>
+      </div>
+
+      <form class="ct-form" id="cf" novalidate>
+        <h2>Send us a message</h2>
+        <p>Tell us what you are looking for and we will get back to you.</p>
+        <div class="ct-two">
+          <div class="pg-field"><label for="cName">Full name</label><input id="cName" name="name" autocomplete="name" required><span class="pg-err" id="eName" role="alert"></span></div>
+          <div class="pg-field"><label for="cPhone">Phone / WhatsApp</label><input id="cPhone" name="phone" type="tel" autocomplete="tel" placeholder="+92 3XX XXXXXXX" required><span class="pg-err" id="ePhone" role="alert"></span></div>
+        </div>
+        <div class="ct-two">
+          <div class="pg-field"><label for="cEmail">Email <span style="font-weight:400">(optional)</span></label><input id="cEmail" name="email" type="email" autocomplete="email"><span class="pg-err" id="eEmail" role="alert"></span></div>
+          <div class="pg-field"><label for="cTopic">I want to</label><select id="cTopic" name="topic"><option value="buy">Buy a property</option><option value="sell">Sell a property</option><option value="rent">Rent a property</option><option value="viewing">Book a viewing</option><option value="details">Ask about a listing</option><option value="installment">Discuss an installment plan</option><option value="other">Something else</option></select></div>
+        </div>
+        <div class="pg-field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" required></textarea><span class="pg-err" id="eMsg" role="alert"></span></div>
+        <div class="ct-actions">
+          <button class="pg-btn wa" type="submit" data-via="wa">Send on WhatsApp</button>
+          <button class="pg-btn line" type="submit" data-via="mail">Send by email</button>
+        </div>
+        <p class="ct-ok" id="ok" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="siteFooter"></div>
+<script src="site.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},f=$("cf"),via="wa";
+  var TOPICS={buy:"Buying a property",sell:"Selling a property",rent:"Renting a property",viewing:"Booking a viewing",details:"Question about a listing",installment:"Installment plan",other:"General enquiry"};
+  /* prefill from links on the listings page and the calculator */
+  var u=new URLSearchParams(location.search),prop=u.get("property"),it=u.get("intent"),msg=u.get("message");
+  if(it&&TOPICS[it])$("cTopic").value=it;
+  if(msg)$("cMsg").value=msg;
+  else if(prop)$("cMsg").value=(it==="viewing"?"I would like to book a viewing for: ":"I would like more details about: ")+prop;
+  [].slice.call(f.querySelectorAll("button[type=submit]")).forEach(function(b){b.addEventListener("click",function(){via=b.dataset.via})});
+  function bad(id,eid,m){var el=$(id);$(eid).textContent=m;m?el.setAttribute("aria-invalid","true"):el.removeAttribute("aria-invalid");return !!m}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("cName").value.trim(),phone=$("cPhone").value.trim(),mail=$("cEmail").value.trim(),m=$("cMsg").value.trim();
+    var e1=bad("cName","eName",name?"":"Please enter your name.");
+    var e2=bad("cPhone","ePhone",/^[+()\d][\d\s()-]{6,}$/.test(phone)?"":"Enter a valid phone number.");
+    var e3=bad("cEmail","eEmail",!mail||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)?"":"Enter a valid email address.");
+    var e4=bad("cMsg","eMsg",m?"":"Please write a short message.");
+    if(e1||e2||e3||e4)return;
+    var topic=TOPICS[$("cTopic").value];
+    var text="Hello Homy Properties,\n\n"+m+"\n\nTopic: "+topic+"\nName: "+name+"\nPhone: "+phone+(mail?"\nEmail: "+mail:"");
+    var ok=$("ok");ok.hidden=false;
+    if(via==="mail"){
+      ok.textContent="Opening your email app…";
+      location.href="mailto:marketinghomy@gmail.com?subject="+encodeURIComponent("Enquiry: "+topic)+"&body="+encodeURIComponent(text);
+    }else{
+      ok.textContent="Opening WhatsApp with your message…";
+      window.open("https://wa.me/923181118989?text="+encodeURIComponent(text),"_blank","noopener");
+    }
+  });
+})();
+</script>
+</body>
+</html>
