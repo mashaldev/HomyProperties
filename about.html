@@ -46,33 +46,26 @@
 
 /* Meet the team (About page only) */
 .tm-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:26px}
-.tm-card{position:relative;width:300px;padding:12px 12px 22px;border-radius:30px;background:#fff;border:1px solid #E5EFFA;box-shadow:0 8px 28px rgba(30,95,168,.10);text-align:center;cursor:pointer;outline:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,width .45s cubic-bezier(.2,.8,.2,1)}
-.tm-photo{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#2f78c4 0%,#1E5FA8 55%,#174f8f 100%)}
-.tm-photo::before{content:"";position:absolute;inset:auto -20% -30% -20%;height:70%;background:radial-gradient(closest-side,rgba(46,196,182,.55),rgba(46,196,182,0));pointer-events:none}
+.tm-card{position:relative;width:100%;max-width:340px;padding:12px 12px 26px;border-radius:18px;background:#fff;border:1px solid #E5EFFA;box-shadow:0 8px 28px rgba(30,95,168,.10);text-align:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tm-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(30,95,168,.18)}
+.tm-photo{position:relative;aspect-ratio:5/6;border-radius:12px;overflow:hidden;background:#EAF3FC}
 .tm-photo img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.tm-wa{position:absolute;left:50%;bottom:14px;z-index:2;display:grid;place-items:center;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;transition:background .25s,transform .25s,border-color .25s}
-.tm-wa svg{width:22px;height:22px;fill:currentColor}
-.tm-wa:hover,.tm-wa:focus-visible{background:#25D366;border-color:#25D366;transform:scale(1.1)}
-.tm-name{margin:20px 0 0;font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--navy)}
-.tm-role{margin:4px 0 0;font-size:13.5px;font-weight:500;color:var(--t-dark)}
-.tm-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),opacity .35s}
-.tm-more>div{overflow:hidden;min-height:0}
-.tm-more p{margin:14px 0 0;padding:0 8px;font-size:14px;line-height:1.62;text-align:left;color:var(--grey)}
-.tm-more p:first-child{margin-top:16px}
-.tm-more .tm-ct{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0;padding:0 4px}
-.tm-more .tm-ct a{display:inline-flex;align-items:center;padding:8px 14px;border-radius:99px;background:var(--tint);color:var(--t-dark);font-size:13px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
-.tm-more .tm-ct a:hover{background:var(--t);color:#fff}
-@media (hover:hover){
-  .tm-card:hover,.tm-card:focus-within,.tm-card.open{width:360px;transform:translateY(-6px);box-shadow:0 22px 52px rgba(30,95,168,.22)}
-  .tm-card:hover .tm-more,.tm-card:focus-within .tm-more,.tm-card.open .tm-more{grid-template-rows:1fr;opacity:1}
-  .tm-card:hover .tm-photo img{transform:scale(1.04)}
-}
-@media (hover:none){
-  .tm-card{width:min(360px,100%)}
-  .tm-more{grid-template-rows:1fr;opacity:1}
-}
-@media (max-width:620px){.tm-card{width:100%;max-width:360px}.tm-card:hover,.tm-card:focus-within,.tm-card.open{width:100%}}
-@media (prefers-reduced-motion:reduce){.tm-card,.tm-more,.tm-photo img{transition:none}}
+.tm-card:hover .tm-photo img{transform:scale(1.03)}
+.tm-badge{position:absolute;top:12px;left:12px;z-index:1;padding:7px 12px;border-radius:8px;background:#fff;color:var(--navy);font-size:12px;font-weight:600;line-height:1;box-shadow:0 2px 8px rgba(11,27,58,.10)}
+.tm-name{margin:20px 0 0;font-size:21px;font-weight:700;letter-spacing:-.01em;color:var(--navy)}
+.tm-role{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--t-dark);white-space:nowrap}
+.tm-meta{margin:12px 0 0;font-size:13px;color:var(--grey)}
+.tm-meta b{font-weight:600;color:var(--b)}
+.tm-spec{margin:10px 0 0;padding:10px 0 0;border-top:1px solid #E5EFFA;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;font-size:11.5px;font-weight:500;color:var(--navy);white-space:nowrap}
+.tm-spec i{width:3px;height:3px;border-radius:50%;background:var(--t);flex:none}
+.tm-ct{display:flex;justify-content:center;margin-top:20px}
+.tm-wa{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 6px 16px rgba(37,211,102,.32);transition:transform .25s,box-shadow .25s}
+.tm-wa svg{width:25px;height:25px;fill:currentColor}
+.tm-wa:hover,.tm-wa:focus-visible{transform:translateY(-3px) scale(1.07);box-shadow:0 10px 22px rgba(37,211,102,.45)}
+.tm-wa:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+@media (max-width:400px){.tm-spec{font-size:11px;gap:2px 5px}}
+@media (max-width:350px){.tm-role,.tm-spec{white-space:normal}.tm-role{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.tm-card,.tm-photo img,.tm-wa{transition:none}.tm-card:hover,.tm-wa:hover{transform:none}.tm-card:hover .tm-photo img{transform:none}}
 </style>
 </head>
 <body>
@@ -116,18 +109,16 @@
   <div class="pg-wrap">
     <div class="pg-head"><span class="pg-eyebrow">Our team</span><h2 id="teamT">Meet the people behind Homy</h2><p>Real consultants with real local experience, one message away.</p></div>
     <div class="tm-row">
-      <article class="tm-card" tabindex="0" aria-label="Naseeb Muhammad, Real Estate Consultant and Construction Specialist">
+      <article class="tm-card" aria-label="Naseeb Muhammad, Real Estate Consultant and Construction Specialist">
         <div class="tm-photo">
           <img src="naseeb-muhammad.webp" width="759" height="1080" alt="Naseeb Muhammad" loading="lazy">
-          <a class="tm-wa" href="https://wa.me/923183009797" target="_blank" rel="noopener" aria-label="Chat with Naseeb Muhammad on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.93L2 22l5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.08.8.82-3-.2-.31a8.1 8.1 0 1 1 7.01 3.85Zm4.45-6.06c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.95-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg></a>
+          <span class="tm-badge">Real Estate Consultant</span>
         </div>
         <h3 class="tm-name">Naseeb Muhammad</h3>
         <p class="tm-role">Real Estate Consultant &amp; Construction Specialist</p>
-        <div class="tm-more"><div>
-          <p>Naseeb is a dedicated Real Estate Consultant and Construction Specialist operating in Islamabad Zone II, with a primary focus on Multi Garden B-17 and Faisal Hills. With six years of hands-on industry experience, he provides end-to-end property solutions across residential and commercial sectors, handling sales, purchases, rentals and secure file transfers.</p>
-          <p>Beyond brokerage, he brings practical expertise in residential and commercial construction, offering transparent, turnkey and grey-structure building services alongside reliable property maintenance. Known for honest market guidance and accurate valuations, he helps homeowners, tenants and investors make confident property decisions in Islamabad&rsquo;s fastest-growing sectors.</p>
-          <div class="tm-ct"><a href="tel:+923183009797">0318 3009797</a><a href="mailto:listinghomy@gmail.com">listinghomy@gmail.com</a></div>
-        </div></div>
+        <p class="tm-meta"><b>6 Years</b> &nbsp;|&nbsp; Islamabad Zone II</p>
+        <p class="tm-spec"><span>Property Consultancy</span><i aria-hidden="true"></i><span>Sales &amp; Rentals</span><i aria-hidden="true"></i><span>Construction</span></p>
+        <div class="tm-ct"><a class="tm-wa" href="https://wa.me/923183009797" target="_blank" rel="noopener" aria-label="Chat with Naseeb Muhammad on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.93L2 22l5.2-1.36A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.08.8.82-3-.2-.31a8.1 8.1 0 1 1 7.01 3.85Zm4.45-6.06c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.95-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg></a></div>
       </article>
     </div>
   </div>
@@ -147,10 +138,6 @@
 
 <div id="siteFooter"></div>
 <script src="site.js"></script>
-<script>
-/* tap to expand a team card on touch screens that can't hover */
-document.querySelectorAll('.tm-card').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a'))return;c.classList.toggle('open')});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){if(e.target!==c)return;e.preventDefault();c.classList.toggle('open')}})});
-</script>
 
 </body>
 </html>
