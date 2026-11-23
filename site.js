@@ -53,10 +53,10 @@
       '<div class="hy-brand"><a class="hy-logo" href="index.html" aria-label="Homy Properties home">'+logo+'</a>'+
       '<p class="hy-about">Connecting people with the right homes and commercial spaces across Islamabad, Rawalpindi and Lahore \u2014 with honest advice at every step.</p>'+
       '<div class="hy-social"><a href="'+s.youtube+'" target="_blank" rel="noopener" aria-label="YouTube">'+I.yt+'</a><a href="'+s.facebook+'" target="_blank" rel="noopener" aria-label="Facebook">'+I.fb+'</a><a href="'+s.instagram+'" target="_blank" rel="noopener" aria-label="Instagram">'+I.ig+'</a><a href="'+s.whatsapp+'" target="_blank" rel="noopener" aria-label="WhatsApp ('+SITE.whatsappLabel+')">'+I.wa+'</a></div></div>'+
-      '<div class="hy-col"><h4>Explore</h4><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="listings.html">All Listings</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="index.html#testimonials">Client Stories</a></li></ul></div>'+
-      '<div class="hy-col"><h4>Properties</h4><ul><li><a href="listings.html?type=residential">Residential</a></li><li><a href="listings.html?type=commercial">Commercial</a></li><li><a href="listings.html?type=rentals">Rentals</a></li><li><a href="listings.html?city=Islamabad">Islamabad</a></li><li><a href="listings.html?city=Rawalpindi">Rawalpindi</a></li><li><a href="listings.html?city=Lahore">Lahore</a></li></ul></div>'+
+      '<div class="hy-col"><h4>Explore</h4><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="listings.html">All Listings</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>'+
+      '<div class="hy-col"><h4>Properties</h4><ul><li><a href="listings.html?type=residential">Residential</a></li><li><a href="listings.html?type=commercial">Commercial</a></li><li><a href="listings.html?type=rentals">Rentals</a></li></ul></div>'+
       '<div class="hy-col hy-contact-col"><h4>Contact</h4><ul class="hy-contact">'+
-        '<li>'+I.ph+'<span class="hy-lines">'+SITE.phones.map(function(p){return '<a href="'+p.href+'">'+p.label+'</a>'}).join('')+'</span></li>'+
+        '<li>'+I.ph+'<span class="hy-lines">'+SITE.phones.slice(0,1).map(function(p){return '<a href="'+p.href+'">'+p.label+'</a>'}).join('')+'</span></li>'+
         '<li>'+I.ml+'<a href="mailto:'+SITE.email+'">'+SITE.email+'</a></li>'+
         '<li>'+I.pin+'<span>'+SITE.address+'</span></li>'+
         '<li>'+I.clk+'<span class="hy-lines">'+SITE.hours.map(function(h){return '<span>'+h+'</span>'}).join('')+'</span></li></ul></div>'+
