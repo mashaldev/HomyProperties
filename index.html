@@ -36,6 +36,7 @@ const HOMY_LISTINGS = [
   { id:"rent3", type:"commercial",  category:"rentals", title:"Ready-to-Use Office Space",   location:"Blue Area, Islamabad",            price:320000, period:"month", area:"1,800 sq ft", floor:"5th Floor", parking:"6 Spaces", image:"", features:["Ready to use","Central AC","Reception area","Backup power"], nearby:{hospital:10,market:3,mosque:3,mainroad:1} }
 ];
 </script>
+<script src="fair-price.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -736,6 +737,7 @@ requestAnimationFrame(loop);
       <div class="body"><h3>${esc(l.title)}</h3>
         <p class="loc">${ic(P.pin)}${esc(l.location)}</p>
         <ul class="specs">${specs(l)}</ul>
+        ${window.HomyFairPrice?HomyFairPrice.line(l):''}
         <div class="priceRow"><span class="price">${money(l.price)}${l.period?`<small>/ ${esc(l.period)}</small>`:''}</span><span class="tag">${rent?'Available now':'Installments available'}</span></div>
         <div class="acts"><a class="btn fill" href="#" data-id="${l.id}">View Details</a><a class="btn line" href="#" data-id="${l.id}">Book Viewing</a></div>
       </div></article></div>`;

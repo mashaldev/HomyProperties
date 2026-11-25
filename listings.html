@@ -59,6 +59,7 @@
 <div id="siteFooter"></div>
 <script src="site.js"></script>
 <script src="listings-data.js"></script>
+<script src="fair-price.js"></script>
 <script>
 (function(){
   var KEY="homy:favourites",favs=new Set();
@@ -110,7 +111,7 @@
       '<span class="ls-badge '+l.type+'">'+label+'</span>'+
       cmpBtn(l,cmp.indexOf(l.id)>-1)+
       '<button class="ls-heart" type="button" data-id="'+l.id+'" aria-pressed="'+fav+'" aria-label="'+(fav?"Remove from":"Save to")+' favourites: '+esc(l.title)+'">'+ic(P.heart)+'</button></div>'+
-      '<div class="ls-body"><h3>'+esc(l.title)+'</h3><p class="ls-loc">'+ic(P.pin)+esc(l.location)+'</p><ul class="ls-specs">'+specs(l)+'</ul>'+
+      '<div class="ls-body"><h3>'+esc(l.title)+'</h3><p class="ls-loc">'+ic(P.pin)+esc(l.location)+'</p><ul class="ls-specs">'+specs(l)+'</ul>'+(window.HomyFairPrice?HomyFairPrice.line(l):'')+
       '<div class="ls-price"><b>'+money(l.price)+(l.period?'<small>/ '+esc(l.period)+'</small>':'')+'</b><span class="ls-tag">'+(rent?"Available now":"Installments available")+'</span></div>'+
       '<div class="ls-acts"><a class="fill" href="'+enq+'&intent=details">Enquire</a><a class="line" href="'+enq+'&intent=viewing">Book Viewing</a></div></div></article>';
   }
@@ -197,6 +198,7 @@
     var rows=[
       {label:"Price",cls:"cmp-price",key:function(l){return l.price},best:samePurpose?"min":null,val:function(l){return money(l.price)+(l.period?"<small> / "+esc(l.period)+"</small>":"")}},
       {label:"Price per sq ft",key:function(l){var s=sqft(l.area);return s?l.price/s:null},best:samePurpose?"min":null,val:function(l){var s=sqft(l.area);return s?"PKR "+num(l.price/s)+(l.period?"<small> / "+esc(l.period)+"</small>":""):dash}},
+      {label:"Price check",skipEmpty:true,val:function(l){return window.HomyFairPrice&&HomyFairPrice.pill(l)||dash}},
       {label:"Purpose",val:function(l){return l.category==="rentals"?"For Rent":"For Sale"}},
       {label:"Type",val:function(l){return l.type==="residential"?"Residential":"Commercial"}},
       {label:"Location",val:function(l){return esc(l.location)}},

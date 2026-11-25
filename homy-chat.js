@@ -252,6 +252,11 @@
   }
   /* ---------- Urdu script -> Roman keywords, so the same matching works for both ---------- */
   var UR = [
+    ["\u0645\u06c1\u0646\u06af\u0627", "expensive"],
+    ["\u0645\u06c1\u0646\u06af\u06cc", "expensive"],
+    ["\u0633\u0633\u062a\u0627", "cheap"],
+    ["\u0633\u0633\u062a\u06cc", "cheap"],
+    ["\u0645\u0646\u0627\u0633\u0628", "fair"],
     ["\u0688\u06cc \u0627\u06cc\u0686 \u0627\u06d2", "dha"], ["\u0628\u0644\u06cc\u0648 \u0627\u06cc\u0631\u06cc\u0627", "blue area"], ["\u0627\u0633\u0644\u0627\u0645 \u0622\u0628\u0627\u062f", "islamabad"],
     ["\u0628\u062d\u0631\u06cc\u06c1", "bahria"], ["\u0631\u0627\u0648\u0644\u067e\u0646\u0688\u06cc", "rawalpindi"], ["\u0644\u0627\u06c1\u0648\u0631", "lahore"], ["\u06af\u0644\u0628\u0631\u06af", "gulberg"],
     ["\u0648\u0644\u0627", "villa"], ["\u0627\u067e\u0627\u0631\u0679\u0645\u0646\u0679", "apartment"], ["\u0641\u0644\u06cc\u0679", "apartment"], ["\u062f\u0641\u062a\u0631", "office"], ["\u062f\u06a9\u0627\u0646", "shop"], ["\u0634\u0648 \u0631\u0648\u0645", "showroom"],
@@ -308,6 +313,7 @@
     if (/install?ment|down ?payment|advance|kist|kisht|payment plan|mortgage|loan/.test(t))
       out.push("Payment and instalment plans depend on the owner. Our team will share the exact options when they call. Would you like to book a viewing?");
     if (/price|cost|qeemat|kitna|kitni|rate|how much|rent|kiraya/.test(t) && !/installment|instalment/.test(t)) out.push(l.title + " is " + priceText(l) + ".");
+    if (/fair|reasonable|expensive|cheap|overpriced|costly|worth|good (price|deal)|value for money|sasta|sasti|mehng|mahng/.test(t) && window.HomyFairPrice) out.push(window.HomyFairPrice.answer(l));
     var asking = QWORDS.test(t) || t.split(/\s+/).length <= 4;
     if (/bed(room)?s?\b|kamr/.test(t) && l.beds && asking) out.push(l.title + " has " + l.beds + " bedrooms" + (l.baths ? " and " + l.baths + " bathrooms." : "."));
     else if (/bath|washroom/.test(t) && l.baths && asking) out.push("It has " + l.baths + " bathrooms.");
@@ -358,6 +364,7 @@
     chips([
       { label: "What features does it have?", go: function () { respondAbout(l, "what features"); } },
       { label: "What's nearby?", go: function () { respondAbout(l, "what is nearby"); } },
+      { label: "Is the price fair?", go: function () { respondAbout(l, "is the price fair"); } },
       { label: "Book a viewing", go: function () { startBooking(l); } },
       { label: "Other properties", go: menu }
     ]);
