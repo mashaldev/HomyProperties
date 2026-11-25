@@ -200,7 +200,7 @@ body.has-hero #siteHeader{margin-bottom:calc(var(--hdr-h,76px)*-1)}   /* header 
 .ct{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start}
 .ct-list{display:grid;gap:16px}
 .ct-item{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(30,95,168,.08);text-decoration:none;color:inherit}
-a.ct-item{transition:transform .3s,box-shadow .3s}a.ct-item:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(30,95,168,.15)}
+.ct-item{transition:transform .3s,box-shadow .3s}.ct-item:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(30,95,168,.15)}
 .ct-item .pg-ico{margin:0;flex:none;width:46px;height:46px}.ct-item h3{margin:0 0 4px;font-size:16px;color:#17427a}.ct-item p,.ct-item span.v{margin:0;font-size:15px;line-height:1.55;display:block}
 .ct-form{background:#fff;border-radius:20px;padding:34px;box-shadow:0 10px 32px rgba(30,95,168,.1)}
 .ct-form h2{margin:0 0 6px;font-size:24px;color:#17427a}.ct-form>p{margin:0 0 24px}
