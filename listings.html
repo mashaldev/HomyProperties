@@ -111,9 +111,8 @@
       '<span class="ls-badge '+l.type+'">'+label+'</span>'+
       cmpBtn(l,cmp.indexOf(l.id)>-1)+
       '<button class="ls-heart" type="button" data-id="'+l.id+'" aria-pressed="'+fav+'" aria-label="'+(fav?"Remove from":"Save to")+' favourites: '+esc(l.title)+'">'+ic(P.heart)+'</button></div>'+
-      '<div class="ls-body"><h3>'+esc(l.title)+'</h3><p class="ls-loc">'+ic(P.pin)+esc(l.location)+'</p><ul class="ls-specs">'+specs(l)+'</ul>'+(window.HomyFairPrice?HomyFairPrice.line(l):'')+
-      '<div class="ls-price"><b>'+money(l.price)+(l.period?'<small>/ '+esc(l.period)+'</small>':'')+'</b><span class="ls-tag">'+(rent?"Available now":"Installments available")+'</span></div>'+
-      '<div class="ls-acts"><a class="fill" href="property.html?id='+encodeURIComponent(l.id)+'">View Details</a><a class="line" href="'+enq+'&intent=viewing">Book Viewing</a></div></div></article>';
+      '<div class="ls-body"><h3>'+esc(l.title)+'</h3><p class="ls-loc">'+ic(P.pin)+esc(l.location)+'</p><ul class="ls-specs">'+specs(l)+'</ul>'+      '<div class="ls-price"><b>'+money(l.price)+(l.period?'<small>/ '+esc(l.period)+'</small>':'')+'</b><span class="ls-tag">'+(rent?"Available now":"Installments available")+'</span></div>'+
+      '<div class="ls-acts"><a class="fill" href="property.html?id='+encodeURIComponent(l.id)+'">View Details</a><a class="line" href="'+enq+'&intent=viewing" data-book="'+esc(l.title+" ("+l.location+")")+'">Book Viewing</a></div></div></article>';
   }
   function render(){
     var term=q.value.trim().toLowerCase(),list=HOMY_LISTINGS.filter(function(l){
@@ -198,7 +197,6 @@
     var rows=[
       {label:"Price",cls:"cmp-price",key:function(l){return l.price},best:samePurpose?"min":null,val:function(l){return money(l.price)+(l.period?"<small> / "+esc(l.period)+"</small>":"")}},
       {label:"Price per sq ft",key:function(l){var s=sqft(l.area);return s?l.price/s:null},best:samePurpose?"min":null,val:function(l){var s=sqft(l.area);return s?"PKR "+num(l.price/s)+(l.period?"<small> / "+esc(l.period)+"</small>":""):dash}},
-      {label:"Price check",skipEmpty:true,val:function(l){return window.HomyFairPrice&&HomyFairPrice.pill(l)||dash}},
       {label:"Purpose",val:function(l){return l.category==="rentals"?"For Rent":"For Sale"}},
       {label:"Type",val:function(l){return l.type==="residential"?"Residential":"Commercial"}},
       {label:"Location",val:function(l){return esc(l.location)}},
@@ -230,7 +228,7 @@
     }).join("");
     var foot='<tr><th scope="row" class="cmp-sr">Actions</th>'+items.map(function(l){
       var enq="contact.html?property="+encodeURIComponent(l.title+" ("+l.location+")");
-      return '<td class="cmp-acts"><a class="fill" href="property.html?id='+encodeURIComponent(l.id)+'">View Details</a><a class="line" href="'+enq+'&intent=viewing">Book Viewing</a></td>';
+      return '<td class="cmp-acts"><a class="fill" href="property.html?id='+encodeURIComponent(l.id)+'">View Details</a><a class="line" href="'+enq+'&intent=viewing" data-book="'+esc(l.title+" ("+l.location+")")+'">Book Viewing</a></td>';
     }).join("")+'</tr>';
     scroller.innerHTML='<table class="cmp-table" style="--cols:'+items.length+'"><caption class="cmp-sr">Side-by-side comparison of '+items.length+' properties</caption><thead>'+head+'</thead><tbody>'+body+foot+'</tbody></table>';
     note.textContent=(samePurpose?"":"Sale and rent properties are mixed, so price highlights are switched off. ")+"Area in Marla and Kanal is converted at 1 Marla = 272.25 sq ft. \u201cBest\u201d marks the lowest price or price per sq ft, and the largest area, bedrooms or bathrooms.";
@@ -280,6 +278,7 @@
   render();
 })();
 </script>
+<script src="booking.js" defer></script>
 <script src="homy-chat.js" defer></script>
 </body>
 </html>

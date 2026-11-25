@@ -741,9 +741,8 @@ requestAnimationFrame(loop);
       <div class="body"><h3>${esc(l.title)}</h3>
         <p class="loc">${ic(P.pin)}${esc(l.location)}</p>
         <ul class="specs">${specs(l)}</ul>
-        ${window.HomyFairPrice?HomyFairPrice.line(l):''}
         <div class="priceRow"><span class="price">${money(l.price)}${l.period?`<small>/ ${esc(l.period)}</small>`:''}</span><span class="tag">${rent?'Available now':'Installments available'}</span></div>
-        <div class="acts"><a class="btn fill" href="property.html?id=${encodeURIComponent(l.id)}">View Details</a><a class="btn line" href="#" data-id="${l.id}">Book Viewing</a></div>
+        <div class="acts"><a class="btn fill" href="property.html?id=${encodeURIComponent(l.id)}">View Details</a><a class="btn line" href="contact.html?property=${encodeURIComponent(l.title+' ('+l.location+')')}&intent=viewing" data-book="${esc(l.title+' ('+l.location+')')}">Book Viewing</a></div>
       </div></article></div>`;
   }
 
@@ -996,5 +995,6 @@ requestAnimationFrame(loop);
 <div id="siteFooter"></div>
 <script src="site.js"></script>
 <script src="homy-chat.js" defer></script>
+<script src="booking.js" defer></script>
 </body>
 </html>
