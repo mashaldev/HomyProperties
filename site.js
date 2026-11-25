@@ -10,7 +10,7 @@
   };
   var path=(location.pathname.split("/").pop()||"index.html").toLowerCase();
   var cur=function(f){return path===f?' aria-current="page"':''};
-  var links=[["how-it-works.html","How It Works"],["listings.html","Listings"],["about.html","About Us"],["contact.html","Contact Us"]];
+  var links=[["index.html","Home"],["how-it-works.html","How It Works"],["listings.html","Listings"],["about.html","About Us"],["contact.html","Contact Us"]];
   var logo='<img src="logo.png" alt="Homy Properties - Connecting Dots">';
 
   var hd=document.getElementById("siteHeader");
