@@ -86,6 +86,30 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
   .pd-photo{border-radius:16px}
 }
 @media (prefers-reduced-motion:reduce){.pd-btn{transition:none}.pd-btn:hover{transform:none}}
+
+/* back button */
+.pd-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 22px}
+.pd-top .pd-crumbs{margin:0}
+.pd-back{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 12px;border-radius:99px;border:1.5px solid var(--b);background:#fff;color:var(--b);font:inherit;font-weight:600;font-size:14.5px;text-decoration:none;cursor:pointer;transition:background .25s}
+.pd-back:hover{background:#eef4fb}
+.pd-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* gallery: photos + videos */
+.pd-stage{position:relative;border-radius:22px;overflow:hidden;background:#0b1b3a;box-shadow:0 14px 40px rgba(30,95,168,.14);aspect-ratio:4/3}
+.pd-stage img,.pd-stage video,.pd-stage iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.pd-stage img{object-fit:cover}.pd-stage video{object-fit:contain;background:#000}
+.pd-arrow{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(11,27,58,.2);z-index:2}
+.pd-arrow:hover{background:#fff}.pd-arrow.prev{left:14px}.pd-arrow.next{right:14px}
+.pd-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pd-count{position:absolute;left:14px;bottom:14px;z-index:2;padding:5px 12px;border-radius:99px;background:rgba(11,27,58,.7);color:#fff;font-size:12.5px;font-weight:600}
+.pd-thumbs[hidden]{display:none}
+.pd-thumbs{display:flex;gap:10px;margin:12px 0 0;padding:2px 2px 8px;overflow-x:auto;list-style:none}
+.pd-thumb{position:relative;flex:0 0 auto;width:84px;height:64px;border-radius:12px;overflow:hidden;border:2.5px solid transparent;padding:0;background:#0b1b3a;cursor:pointer}
+.pd-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pd-thumb[aria-current="true"]{border-color:var(--b)}
+.pd-thumb .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,27,58,.35)}
+.pd-thumb .pl:before{content:"";margin-left:3px;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff}
+.pd-thumb:focus-visible,.pd-arrow:focus-visible,.pd-back:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+@media (max-width:560px){.pd-stage{border-radius:16px}.pd-thumb{width:72px;height:56px}}
 </style>
 </head>
 <body>
@@ -98,6 +122,7 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
 <div id="siteFooter"></div>
 <script src="site.js"></script>
 <script src="listings-data.js"></script>
+<script src="media.js"></script>
 <script src="fair-price.js"></script>
 <script>
 (function(){
@@ -169,17 +194,19 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
   try{favs=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
   var isFav=favs.indexOf(l.id)>-1;
 
-  var src=l.image||placeholder(l,idx);
+  var ph=placeholder(l,idx),items=(window.HomyMedia?HomyMedia.list(l):[]);
+  if(!items.length)items=[{type:"image",src:ph,id:"",poster:""}];
 
   root.innerHTML=
-  '<nav class="pd-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="listings.html">Listings</a><span aria-hidden="true">/</span><span aria-current="page">'+esc(l.title)+'</span></nav>'+
+  '<div class="pd-top"><a class="pd-back" id="pdBack" href="listings.html" aria-label="Back to listings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Back to listings</a>'+
+  '<nav class="pd-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="listings.html">Listings</a><span aria-hidden="true">/</span><span aria-current="page">'+esc(l.title)+'</span></nav></div>'+
   '<div class="pd-grid">'+
     '<div class="pd-info">'+
       '<div class="pd-badges"><span class="pd-badge '+l.type+'">'+(res?"Residential":"Commercial")+'</span><span class="pd-badge sale">'+(rent?"For Rent":"For Sale")+'</span></div>'+
       '<h1>'+esc(l.title)+'</h1>'+
       '<p class="pd-loc">'+ic(P.pin)+esc(l.location)+'</p>'+
       '<div class="pd-price"><b>'+money(l.price)+(l.period?'<small>/ '+esc(l.period)+'</small>':'')+'</b><span class="pd-tag">'+(rent?"Available now":"Installments available")+'</span></div>'+
-      '<div class="pd-acts"><a class="pd-btn" href="'+enq+'&intent=details">Enquire Now</a><a class="pd-btn line" href="'+enq+'&intent=viewing" data-book="'+esc(full)+'">Book Viewing</a><a class="pd-btn wa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+
+      '<div class="pd-acts"><a class="pd-btn" href="'+enq+'&intent=viewing" data-book="'+esc(full)+'">Book Viewing</a><a class="pd-btn wa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+
       '<section class="pd-sec" aria-labelledby="pdOv"><h2 id="pdOv">Overview</h2><ul class="pd-facts">'+
         facts.map(function(f){return '<li>'+ic(f[0])+'<div><small>'+f[1]+'</small><strong>'+esc(f[2])+'</strong></div></li>'}).join("")+
       '</ul></section>'+
@@ -187,22 +214,67 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
       (near?'<section class="pd-sec" aria-labelledby="pdNe"><h2 id="pdNe">Nearby</h2><ul class="pd-near">'+near+'</ul><p class="pd-note">Approximate travel time by road.</p></section>':'')+
     '</div>'+
     '<aside class="pd-media" aria-label="Property photo">'+
-      '<div class="pd-photo"><img src="'+esc(src)+'" alt="'+esc(l.title)+'" data-ph="'+esc(placeholder(l,idx))+'" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph">'+
-      '<button class="pd-heart" id="pdHeart" type="button" aria-pressed="'+isFav+'" aria-label="'+(isFav?"Remove from":"Save to")+' favourites">'+HEART+'</button></div>'+
+      '<div class="pd-stage" id="pdStage" aria-live="polite"></div>'+
+      '<ul class="pd-thumbs" id="pdThumbs" aria-label="Property photos and videos"></ul>'+
+      '<template id="pdHeartTpl"><button class="pd-heart" id="pdHeart" type="button" aria-pressed="'+isFav+'" aria-label="'+(isFav?"Remove from":"Save to")+' favourites">'+HEART+'</button></template>'+
       '<div class="pd-help"><b>Want to see it in person?</b> Our team will arrange a viewing at a time that suits you. Call <a href="tel:+923181118989">+92 318 111 8989</a> or <a href="'+enq+'&intent=viewing" data-book="'+esc(full)+'">book a viewing</a>.</div>'+
     '</aside>'+
   '</div>';
 
-  document.getElementById("pdHeart").addEventListener("click",function(){
-    var on=this.getAttribute("aria-pressed")!=="true";
+  /* ---- gallery: any number of photos and videos ---- */
+  var stage=document.getElementById("pdStage"),thumbs=document.getElementById("pdThumbs"),cur=0;
+  var ARW=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?"M15 5l-7 7 7 7":"M9 5l7 7-7 7")+'"/></svg>'};
+  function media(it){
+    if(it.type==="youtube")return '<iframe src="https://www.youtube-nocookie.com/embed/'+esc(it.id)+'?rel=0&playsinline=1" title="'+esc(l.title)+' video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
+    if(it.type==="video")return '<video controls playsinline preload="metadata" src="'+esc(it.src)+'"'+(it.poster?' poster="'+esc(it.poster)+'"':'')+'></video>';
+    return '<img src="'+esc(it.src)+'" alt="'+esc(l.title)+(items.length>1?" - photo "+(cur+1):"")+'" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph" data-ph="'+esc(ph)+'">';
+  }
+  function show(i){
+    cur=(i+items.length)%items.length;
+    stage.innerHTML=media(items[cur])+
+      (items.length>1?'<button class="pd-arrow prev" type="button" aria-label="Previous">'+ARW(-1)+'</button><button class="pd-arrow next" type="button" aria-label="Next">'+ARW(1)+'</button><span class="pd-count">'+(cur+1)+' / '+items.length+'</span>':'');
+    stage.appendChild(document.getElementById("pdHeartTpl").content.cloneNode(true).firstChild);
+    bindHeart();
+    [].forEach.call(thumbs.children,function(li,k){li.firstChild.setAttribute("aria-current",k===cur)});
+  }
+  function bindHeart(){
+    var h=stage.querySelector(".pd-heart");if(!h)return;
+    h.setAttribute("id","pdHeart");
+    h.setAttribute("aria-pressed",String(favs.indexOf(l.id)>-1));
+    h.setAttribute("aria-label",(favs.indexOf(l.id)>-1?"Remove from":"Save to")+" favourites");
+    h.addEventListener("click",toggleFav);
+  }
+  function toggleFav(){
+    var h=stage.querySelector(".pd-heart"),on=h.getAttribute("aria-pressed")!=="true";
     try{favs=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){favs=[]}
     var i=favs.indexOf(l.id);
     if(on&&i<0)favs.push(l.id);
     if(!on&&i>-1)favs.splice(i,1);
     try{localStorage.setItem(KEY,JSON.stringify(favs))}catch(e){}
     dispatchEvent(new Event("homy:favs"));
-    this.setAttribute("aria-pressed",on);
-    this.setAttribute("aria-label",(on?"Remove from":"Save to")+" favourites");
+    h.setAttribute("aria-pressed",on);
+    h.setAttribute("aria-label",(on?"Remove from":"Save to")+" favourites");
+  }
+  if(items.length>1){
+    thumbs.innerHTML=items.map(function(it,k){
+      var t=it.type==="image"?it.src:it.poster;
+      return '<li><button class="pd-thumb" type="button" data-i="'+k+'" aria-label="Show '+(it.type==="image"?"photo":"video")+' '+(k+1)+'">'+(t?'<img src="'+esc(t)+'" alt="" loading="lazy">':'')+(it.type!=="image"?'<span class="pl"></span>':'')+'</button></li>';
+    }).join("");
+  }else thumbs.hidden=true;
+  stage.addEventListener("click",function(e){
+    if(e.target.closest(".prev"))show(cur-1);else if(e.target.closest(".next"))show(cur+1);
+  });
+  thumbs.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b)show(+b.dataset.i)});
+  document.addEventListener("keydown",function(e){
+    if(items.length<2||(e.target.closest&&e.target.closest("input,textarea,select,.hb")))return;
+    if(e.key==="ArrowLeft")show(cur-1);else if(e.key==="ArrowRight")show(cur+1);
+  });
+  show(0);
+
+  /* back arrow: return to the listings page exactly as the visitor left it (filters, scroll) */
+  document.getElementById("pdBack").addEventListener("click",function(e){
+    var ref=document.referrer||"";
+    if(history.length>1&&/listings\.html/i.test(ref)){e.preventDefault();history.back()}
   });
 })();
 </script>

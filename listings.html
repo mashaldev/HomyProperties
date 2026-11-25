@@ -59,6 +59,7 @@
 <div id="siteFooter"></div>
 <script src="site.js"></script>
 <script src="listings-data.js"></script>
+<script src="media.js"></script>
 <script src="fair-price.js"></script>
 <script>
 (function(){
@@ -106,7 +107,7 @@
   }
   function card(l,i){
     var rent=l.category==="rentals",fav=favs.has(l.id),label=rent?"For Rent":(l.type==="residential"?"Residential":"Commercial");
-    var src=l.image||placeholder(l,i),enq="contact.html?property="+encodeURIComponent(l.title+" ("+l.location+")");
+    var src=(window.HomyMedia&&HomyMedia.cover(l))||l.image||placeholder(l,i),enq="contact.html?property="+encodeURIComponent(l.title+" ("+l.location+")");
     return '<article class="ls-card"><div class="ls-media"><img src="'+esc(src)+'" alt="'+esc(l.title)+'" loading="lazy" data-ph="'+esc(placeholder(l,i))+'" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph">'+
       '<span class="ls-badge '+l.type+'">'+label+'</span>'+
       cmpBtn(l,cmp.indexOf(l.id)>-1)+
@@ -210,7 +211,7 @@
     rows=rows.filter(function(r){return !r.skipEmpty||items.some(function(l){return r.val(l)!==dash})});
     var head='<tr><th class="cmp-corner" scope="col"><span class="cmp-sr">Feature</span></th>'+items.map(function(l){
       var idx=HOMY_LISTINGS.indexOf(l);
-      return '<th scope="col" class="cmp-col"><div class="cmp-img"><img src="'+esc(l.image||placeholder(l,idx))+'" alt="" data-ph="'+esc(placeholder(l,idx))+'" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph"></div><div class="cmp-name">'+esc(l.title)+'</div><button type="button" class="cmp-rm" data-rm="'+l.id+'" aria-label="Remove '+esc(l.title)+' from comparison">Remove</button></th>';
+      return '<th scope="col" class="cmp-col"><div class="cmp-img"><img src="'+esc((window.HomyMedia&&HomyMedia.cover(l))||l.image||placeholder(l,idx))+'" alt="" data-ph="'+esc(placeholder(l,idx))+'" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph"></div><div class="cmp-name">'+esc(l.title)+'</div><button type="button" class="cmp-rm" data-rm="'+l.id+'" aria-label="Remove '+esc(l.title)+' from comparison">Remove</button></th>';
     }).join("")+'</tr>';
     var body=rows.map(function(r){
       var best=null;

@@ -96,7 +96,7 @@
   ".hb-rows{max-width:420px;margin:0 auto 20px;text-align:left;border:1px solid #e3eaf2;border-radius:14px;overflow:hidden}" +
   ".hb-rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:14.5px;border-top:1px solid #e3eaf2}" +
   ".hb-rows div:first-child{border-top:0}.hb-rows dt{color:#5f6f82}.hb-rows dd{margin:0;font-weight:600;text-align:right}" +
-  ".hb-note{margin:0 auto 22px;max-width:440px;font-size:17px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#0b1b3a}.hb-note b{word-break:break-all}.hb-note a{color:#1E5FA8;text-decoration:none;white-space:nowrap}" +
+  ".hb-note{margin:0 auto 22px;max-width:440px;font-size:16px;font-weight:400;line-height:1.6;color:#0b1b3a}.hb-note b{font-weight:400;word-break:break-all}.hb-note a{color:#1E5FA8;font-weight:400;text-decoration:none;white-space:nowrap}" +
   ".hb button:focus-visible,.hb input:focus-visible{outline:2px solid #1E5FA8;outline-offset:2px}" +
   "html.hb-lock{overflow:hidden}" +
   "@media (max-width:700px){.hb{padding:0;align-items:flex-end}.hb-panel{max-width:none;max-height:92vh;border-radius:22px 22px 0 0;padding:22px 18px 26px}.hb-two{grid-template-columns:1fr;gap:18px}.hb h2{font-size:21px}.hb-foot .hb-btn{flex:1}}";
@@ -200,9 +200,7 @@
          '<div class="hb-foot" style="justify-content:flex-start;margin-top:6px"><button class="hb-btn line" type="button" data-go="pick">Back</button><button class="hb-btn" type="submit" id="hbSubmit">Confirm booking</button></div></form>';
     }else{
       h+='<div class="hb-done"><div class="hb-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
-         '<h2 id="hbTitle" style="margin-right:0">Booking confirmed</h2><p class="hb-for" style="margin-bottom:6px">Your queue token</p>'+
-         '<div class="hb-token" aria-label="Queue token">'+esc(S.token)+'</div>'+
-         
+         '<h2 id="hbTitle" style="margin-right:0;margin-bottom:14px">Booking confirmed</h2>'+
          '<p class="hb-note">To ensure the utmost security, your booking token will be shared with <b>'+esc(S.form.contact)+'</b> within 24 hours. If you do not receive it, kindly contact <a href="tel:+923181118989">+92 318 111 8989</a>.</p>'+
          '<button class="hb-btn" type="button" data-close>Done</button></div>';
     }
