@@ -5,7 +5,7 @@
 
    DEMO MODE (default): bookings are saved in this browser's localStorage, so two visitors do NOT see
    each other's bookings. For the real version set CONFIG.webhookUrl to your n8n webhook: every booking
-   is POSTed there as JSON (token, date, time, listing, name, phone, email) so n8n can save the lead
+   is POSTed there as JSON (token, date, time, listing, name, phone, backupPhone, email) so n8n can save the lead
    in the CRM, mark the slot as taken and send the confirmation message. */
 (function(){
   "use strict";
@@ -96,7 +96,7 @@
   ".hb-rows{max-width:420px;margin:0 auto 20px;text-align:left;border:1px solid #e3eaf2;border-radius:14px;overflow:hidden}" +
   ".hb-rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:14.5px;border-top:1px solid #e3eaf2}" +
   ".hb-rows div:first-child{border-top:0}.hb-rows dt{color:#5f6f82}.hb-rows dd{margin:0;font-weight:600;text-align:right}" +
-  ".hb-note{margin:0 auto 18px;max-width:420px;font-size:14px;line-height:1.55;color:#5f6f82}.hb-note b{color:#0b1b3a;word-break:break-all}.hb-note a{color:#1E5FA8;font-weight:600;text-decoration:none;white-space:nowrap}" +
+  ".hb-note{margin:0 auto 22px;max-width:440px;font-size:17px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#0b1b3a}.hb-note b{word-break:break-all}.hb-note a{color:#1E5FA8;text-decoration:none;white-space:nowrap}" +
   ".hb button:focus-visible,.hb input:focus-visible{outline:2px solid #1E5FA8;outline-offset:2px}" +
   "html.hb-lock{overflow:hidden}" +
   "@media (max-width:700px){.hb{padding:0;align-items:flex-end}.hb-panel{max-width:none;max-height:92vh;border-radius:22px 22px 0 0;padding:22px 18px 26px}.hb-two{grid-template-columns:1fr;gap:18px}.hb h2{font-size:21px}.hb-foot .hb-btn{flex:1}}";
@@ -131,7 +131,7 @@
     if(!root) build();
     lastFocus = document.activeElement;
     var now = sod(new Date());
-    S = {step:"pick", label:label||"", view:new Date(now.getFullYear(),now.getMonth(),1), date:null, time:null, token:null, form:{name:"",phone:"",contact:""}};
+    S = {step:"pick", label:label||"", view:new Date(now.getFullYear(),now.getMonth(),1), date:null, time:null, token:null, form:{name:"",phone:"",backup:"",contact:""}};
     root.hidden = false;
     document.documentElement.classList.add("hb-lock");
     render();
@@ -195,13 +195,14 @@
          '<form class="hb-form" id="hbForm" novalidate>'+
          '<div class="hb-field"><label for="hbName">Full name</label><input id="hbName" name="name" autocomplete="name" value="'+esc(f.name)+'"><p class="hb-err">Please enter your name.</p></div>'+
          '<div class="hb-field"><label for="hbPhone">Phone number</label><input id="hbPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+92 3XX XXXXXXX" value="'+esc(f.phone)+'"><p class="hb-err">Please enter a valid phone number.</p></div>'+
+         '<div class="hb-field"><label for="hbBackup">Backup number <span style="font-weight:400;color:#5f6f82">(optional)</span></label><input id="hbBackup" name="backup" type="tel" inputmode="tel" autocomplete="off" placeholder="+92 3XX XXXXXXX" value="'+esc(f.backup)+'"><p class="hb-err">Please enter a valid backup number, or leave it empty.</p></div>'+
          '<div class="hb-field"><label for="hbContact">Email address</label><input id="hbContact" name="contact" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" value="'+esc(f.contact)+'"><p class="hb-err">Please enter a valid email address.</p></div>'+
          '<div class="hb-foot" style="justify-content:flex-start;margin-top:6px"><button class="hb-btn line" type="button" data-go="pick">Back</button><button class="hb-btn" type="submit" id="hbSubmit">Confirm booking</button></div></form>';
     }else{
       h+='<div class="hb-done"><div class="hb-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
          '<h2 id="hbTitle" style="margin-right:0">Booking confirmed</h2><p class="hb-for" style="margin-bottom:6px">Your queue token</p>'+
          '<div class="hb-token" aria-label="Queue token">'+esc(S.token)+'</div>'+
-         '<dl class="hb-rows"><div><dt>Date</dt><dd>'+esc(nice(parse(S.date)))+'</dd></div><div><dt>Time</dt><dd>'+t12(S.time)+'</dd></div>'+(S.label?'<div><dt>Property</dt><dd>'+esc(S.label)+'</dd></div>':'')+'<div><dt>Name</dt><dd>'+esc(S.form.name)+'</dd></div></dl>'+
+         
          '<p class="hb-note">To ensure the utmost security, your booking token will be shared with <b>'+esc(S.form.contact)+'</b> within 24 hours. If you do not receive it, kindly contact <a href="tel:+923181118989">+92 318 111 8989</a>.</p>'+
          '<button class="hb-btn" type="button" data-close>Done</button></div>';
     }
@@ -216,13 +217,14 @@
     var digits=function(s){return s.replace(/\D/g,"")};
     mark("hbName", f.name.trim().length<2);
     mark("hbPhone", digits(f.phone).length<10);
+    mark("hbBackup", f.backup.trim()!=="" && digits(f.backup).length<10);
     mark("hbContact", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.contact.trim()));
     if(!ok){var b=panel.querySelector(".hb-field.bad input");if(b)b.focus()}
     return ok;
   }
   function submit(){
     if(isTaken(S.date,S.time)){S.time=null;S.step="pick";render();return}   /* slot got taken meanwhile */
-    var rec={token:nextToken(),date:S.date,time:S.time,listing:S.label,name:S.form.name.trim(),phone:S.form.phone.trim(),email:S.form.contact.trim(),createdAt:new Date().toISOString()};
+    var rec={token:nextToken(),date:S.date,time:S.time,listing:S.label,name:S.form.name.trim(),phone:S.form.phone.trim(),backupPhone:S.form.backup.trim(),email:S.form.contact.trim(),createdAt:new Date().toISOString()};
     saveBooking(rec);
     S.token=rec.token;
     if(CONFIG.webhookUrl){
@@ -233,7 +235,7 @@
 
   function readForm(){
     var g=function(id){var el=panel.querySelector("#"+id);return el?el.value:""};
-    if(panel.querySelector("#hbForm")) S.form={name:g("hbName"),phone:g("hbPhone"),contact:g("hbContact")};
+    if(panel.querySelector("#hbForm")) S.form={name:g("hbName"),phone:g("hbPhone"),backup:g("hbBackup"),contact:g("hbContact")};
   }
 
   function onClick(e){
