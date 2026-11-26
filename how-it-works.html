@@ -123,7 +123,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
   <div class="wrap">
     <div class="head"><span class="eyebrow">FAQ</span><h2 id="faqTitle">Questions we hear often</h2></div>
     <div class="faq">
-      <details open><summary>Is there a fee to browse or book a viewing?</summary><div class="ans">Browsing listings and booking a viewing is free. We’ll explain any service charges clearly before you commit to anything.</div></details>
+      <details><summary>Is there a fee to browse or book a viewing?</summary><div class="ans">Browsing listings and booking a viewing is free. We’ll explain any service charges clearly before you commit to anything.</div></details>
       <details><summary>How do installment plans work?</summary><div class="ans">On selected properties you can pay in installments over an agreed period. Ask our team and we’ll go through the options with you.</div></details>
       <details><summary>Can you help with the paperwork and legal checks?</summary><div class="ans">Yes. We help verify ownership documents, prepare the agreement and guide you through transfer so nothing is missed.</div></details>
       <details><summary>Which cities do you cover?</summary><div class="ans">We currently list properties across Islamabad, Rawalpindi and Lahore, in both residential and commercial segments.</div></details>
@@ -135,12 +135,14 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 <div id="siteFooter"></div>
 <script src="site.js"></script>
 <script>
-/* FAQ: answers slide open / shut instead of snapping. Without JS, or with reduced motion, the native <details> behaviour is kept. */
+/* FAQ accordion: every question starts closed. Opening one slides it open and, at the same time, slides any other open answer shut.
+   Without JS the native <details> behaviour is kept; with reduced motion the answers open instantly but still one at a time. */
 (function(){
+  var items=[].slice.call(document.querySelectorAll(".faq details"));
   var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(calm||!Element.prototype.animate)return;
+  var canAnim=!calm&&!!Element.prototype.animate;
   var EASE="cubic-bezier(.2,.7,.2,1)",MS=380;
-  [].slice.call(document.querySelectorAll(".faq details")).forEach(function(d){
+  items.forEach(function(d){
     var sum=d.querySelector("summary"),ans=d.querySelector(".ans"),boxAnim=null,ansAnim=null,wantOpen=d.open;
     function finish(open){
       d.open=open;d.classList.remove("closing");
@@ -158,17 +160,21 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
                           {duration:MS,easing:EASE,fill:"forwards"});
       boxAnim.onfinish=function(){finish(open)};
     }
+    function setOpen(open){
+      if(open===wantOpen)return;
+      wantOpen=open;
+      if(!canAnim){d.open=open;return}
+      var from=d.offsetHeight,border=d.offsetHeight-d.clientHeight;
+      d.classList.toggle("closing",!open);
+      if(open){d.open=true;play(from,sum.offsetHeight+ans.offsetHeight+border,true)}
+      else play(from,sum.offsetHeight+border,false);
+    }
+    d._faq={isOpen:function(){return wantOpen},setOpen:setOpen};
     sum.addEventListener("click",function(e){
       e.preventDefault();
-      var from=d.offsetHeight,border=d.offsetHeight-d.clientHeight;
-      wantOpen=!wantOpen;
-      d.classList.toggle("closing",!wantOpen);
-      if(wantOpen){
-        d.open=true;
-        play(from,sum.offsetHeight+ans.offsetHeight+border,true);
-      }else{
-        play(from,sum.offsetHeight+border,false);
-      }
+      var open=!wantOpen;
+      if(open)items.forEach(function(o){if(o!==d&&o._faq.isOpen())o._faq.setOpen(false)});
+      setOpen(open);
     });
   });
 })();
