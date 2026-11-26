@@ -32,16 +32,14 @@
     hd.className="sp-header";
     hd.innerHTML='<div class="sp-bar"><a class="sp-logo" href="index.html" aria-label="Homy Properties home">'+logo+'</a>'+
       '<ul class="sp-links">'+li+'</ul>'+
-      '<div class="sp-side"><a href="listings.html?saved=1">Favourites<span class="sp-fav" id="spFav" hidden>0</span></a><a class="sp-cta" href="contact.html">Let\u2019s Work Together!</a>'+
+      '<div class="sp-side"><a class="sp-cta" href="contact.html">Let\u2019s Work Together!</a>'+
       '<button class="sp-burger" id="spBurger" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button></div>'+
-      '<nav class="sp-mnav" aria-label="Mobile menu">'+ml+'<a href="listings.html?saved=1">Favourites</a></nav></div>';
+      '<nav class="sp-mnav" aria-label="Mobile menu">'+ml+'</nav></div>';
     var b=document.getElementById("spBurger");
     var set=function(o){hd.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu")};
     b.addEventListener("click",function(){set(!hd.classList.contains("open"))});
     hd.querySelector(".sp-mnav").addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
     addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
-    var paintFav=function(){var n=0;try{n=JSON.parse(localStorage.getItem("homy:favourites")||"[]").length}catch(e){}var c=document.getElementById("spFav");c.textContent=n;c.hidden=!n};
-    paintFav();addEventListener("homy:favs",paintFav);addEventListener("storage",paintFav);
   }
 
   var ft=document.getElementById("siteFooter");
