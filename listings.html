@@ -227,9 +227,9 @@
         return '<td class="'+(r.cls||"")+(isBest?" best":"")+'">'+r.val(l)+(isBest?'<span class="cmp-tag">Best</span>':"")+'</td>';
       }).join("")+'</tr>';
     }).join("");
-    var foot='<tr><th scope="row" class="cmp-sr">Actions</th>'+items.map(function(l){
+    var foot='<tr><th scope="row">Actions</th>'+items.map(function(l){
       var enq="contact.html?property="+encodeURIComponent(l.title+" ("+l.location+")");
-      return '<td class="cmp-acts"><a class="fill" href="property.html?id='+encodeURIComponent(l.id)+'">View Details</a><a class="line" href="'+enq+'&intent=viewing" data-book="'+esc(l.title+" ("+l.location+")")+'">Book Viewing</a></td>';
+      return '<td class="cmp-acts"><div class="cmp-acts-in"><a class="fill" href="property.html?id='+encodeURIComponent(l.id)+'">View Details</a><a class="line" href="'+enq+'&intent=viewing" data-book="'+esc(l.title+" ("+l.location+")")+'">Book Viewing</a></div></td>';
     }).join("")+'</tr>';
     scroller.innerHTML='<table class="cmp-table" style="--cols:'+items.length+'"><caption class="cmp-sr">Side-by-side comparison of '+items.length+' properties</caption><thead>'+head+'</thead><tbody>'+body+foot+'</tbody></table>';
     note.textContent=(samePurpose?"":"Sale and rent properties are mixed, so price highlights are switched off. ")+"Area in Marla and Kanal is converted at 1 Marla = 272.25 sq ft. \u201cBest\u201d marks the lowest price or price per sq ft, and the largest area, bedrooms or bathrooms.";

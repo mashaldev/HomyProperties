@@ -285,7 +285,8 @@ body.cmp-on{padding-bottom:96px}
 .cmp-table td.best{background:var(--tint);font-weight:700;color:var(--t-dark)}
 .cmp-tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;background:var(--t-dark);color:#fff;font-size:11.5px;font-weight:600;vertical-align:middle}
 .cmp-dash{color:#9aa9bb}
-.cmp-acts{display:flex!important;flex-direction:column;gap:8px;border-bottom:0!important}
+.cmp-acts{border-bottom:0!important}
+.cmp-acts-in{display:flex;flex-direction:column;gap:8px}
 .cmp-acts a{display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:12px;border:1.5px solid var(--b);font-size:14.5px;font-weight:600;text-decoration:none}
 .cmp-acts a.fill{background:var(--b);color:#fff}.cmp-acts a.fill:hover{background:var(--b-dark)}
 .cmp-acts a.line{background:#fff;color:var(--b)}.cmp-acts a.line:hover{background:#eef4fb}
