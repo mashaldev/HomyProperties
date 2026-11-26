@@ -59,7 +59,7 @@ html{scroll-behavior:smooth}
 .sp-header.open .sp-burger span::before{top:0;transform:rotate(45deg)}
 .sp-header.open .sp-burger span::after{top:0;transform:rotate(-45deg)}
 .sp-mnav{display:none}
-@media (max-width:900px){
+@media (max-width:1100px){
   .sp-header{padding:10px 12px 0}.sp-bar{padding:6px 8px 6px 14px;border-radius:18px;position:relative}
   .sp-links{display:none}.sp-burger{display:block}.sp-logo img{height:34px}
   .sp-cta{height:42px;padding:0 14px;font-size:14px}.sp-side{gap:6px}

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell Your Property | Homy Properties</title>
+<meta name="description" content="Sell your house, plot, apartment or commercial property with Homy Properties. Free valuation, verified buyers and fast closing in Islamabad, Rawalpindi and Lahore.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero-house.webp" media="(min-width:641px)">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--b:#1E5FA8;--b-dark:#174f8f;--t:#2EC4B6;--t-dark:#138f84;--tint:#e9f9f7;--grey-bg:#F3F6FA;--grey:#5f6f82;--line:#e3eaf2;--navy:#0b1b3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--grey);background:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sec{padding:96px 0}
+.sec.alt{background:var(--grey-bg)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--t-dark)}
+.eyebrow::before,.eyebrow::after{content:"";width:24px;height:2px;border-radius:2px;background:var(--t)}
+.head{text-align:center;margin-bottom:48px}
+.head h2{margin:14px 0 0;font-size:clamp(30px,3.4vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.022em;color:var(--b)}
+.head p{margin:14px auto 0;max-width:600px;font-size:16.5px;line-height:1.55}
+
+/* ---- reused from how-it-works.html (Sell tab) ---- */
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:12%;right:12%;height:2px;background:repeating-linear-gradient(90deg,rgba(30,95,168,.28) 0 8px,transparent 8px 16px)}
+.step{position:relative;text-align:center;padding:0 6px;animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.08s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.num{position:relative;width:68px;height:68px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--t);color:var(--b);font-size:24px;font-weight:700;box-shadow:0 8px 22px rgba(30,95,168,.12)}
+.step h3{margin:0 0 10px;font-size:19px;font-weight:600;color:#17427a;letter-spacing:-.012em}
+.step p{margin:0;font-size:15.5px;line-height:1.6}
+.cta-row{display:flex;justify-content:center;margin-top:52px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 28px;border-radius:99px;background:var(--b);color:#fff;font-weight:600;font-size:15.5px;text-decoration:none;transition:background .25s,transform .25s}
+.btn:hover{background:var(--b-dark);transform:translateY(-2px)}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:14px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;transition:box-shadow .3s,border-color .3s}
+.faq details[open]{border-color:rgba(46,196,182,.6);box-shadow:0 10px 28px rgba(30,95,168,.09)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;font-size:17px;font-weight:600;color:#17427a}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--t-dark);font-size:20px;font-weight:500;transition:transform .3s,background .3s,color .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--t);color:#fff}
+.faq summary:focus-visible{outline:2px solid var(--b);outline-offset:-2px;border-radius:16px}
+/* question hover + smooth open / close (see script at the bottom of the page) */
+.faq summary{transition:color .25s ease}
+.faq summary::after{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+@media (hover:hover){
+  .faq details:hover{border-color:rgba(46,196,182,.45);box-shadow:0 8px 24px rgba(30,95,168,.07)}
+  .faq summary:hover{color:var(--b)}
+  .faq summary:hover::after{background:var(--t);color:#fff}
+}
+/* while an item is animating shut, show it as closed straight away */
+.faq details.closing{border-color:var(--line);box-shadow:none}
+.faq details.closing summary::after{transform:none;background:var(--tint);color:var(--t-dark)}
+.faq .ans{padding:0 26px 24px;font-size:15.5px;line-height:1.65}
+
+.steps{grid-template-columns:repeat(4,1fr)}
+
+/* ---- seller form ---- */
+.sf{max-width:900px;margin:0 auto;background:#fff;border-radius:20px;padding:40px;box-shadow:0 10px 32px rgba(30,95,168,.1);border:1px solid var(--line)}
+.sf-grp{border:0;margin:0 0 34px;padding:0;min-width:0}
+.sf-grp:last-of-type{margin-bottom:24px}
+.sf-grp legend{display:flex;align-items:center;gap:12px;padding:0;margin-bottom:20px;font-size:19px;font-weight:600;color:#17427a;letter-spacing:-.012em}
+.sf-grp legend .n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--t-dark);font-size:15px;font-weight:700}
+.sf-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sf-three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.pg-field{display:grid;gap:7px;margin-bottom:18px;align-content:start}
+.pg-field label,.pg-field .lbl{font-size:14px;font-weight:600;color:#17427a;display:flex;justify-content:space-between;gap:12px}
+.pg-field label .opt,.pg-field .lbl .opt{font-weight:400;color:#8593a5}
+.pg-field input[type=text],.pg-field input[type=tel],.pg-field input[type=email],.pg-field input[type=url],.pg-field input[type=number],.pg-field select,.pg-field textarea{width:100%;height:50px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:15.5px;color:var(--navy);transition:border-color .2s,box-shadow .2s}
+.pg-field select{appearance:none;-webkit-appearance:none;padding-right:42px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%231E5FA8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center/12px}
+.pg-field textarea{height:auto;min-height:130px;padding:14px 16px;resize:vertical}
+.pg-field input:focus,.pg-field select:focus,.pg-field textarea:focus{border-color:var(--b);box-shadow:0 0 0 4px rgba(30,95,168,.12);outline:0}
+.pg-field [aria-invalid="true"]{border-color:#c0392b!important}
+.pg-err{font-size:13px;color:#c0392b}
+.pg-err:empty{display:none}
+.hint{font-size:13px;line-height:1.5;color:#7a8a9c}
+.hint b{color:#17427a;font-weight:600}
+.price-read{font-size:13.5px;font-weight:600;color:var(--t-dark);min-height:1.2em}
+.is-hidden{display:none!important}
+
+/* uploads */
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:30px 20px;border-radius:16px;border:2px dashed rgba(30,95,168,.3);background:var(--grey-bg);cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--b);background:#eef4fb}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop svg{width:34px;height:34px;fill:none;stroke:var(--b);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.drop strong{font-size:15.5px;color:#17427a;font-weight:600}
+.drop span{font-size:13.5px;color:#7a8a9c}
+.drop[aria-invalid="true"]{border-color:#c0392b}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:14px}
+.thumbs:empty{display:none}
+.th{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#dcebfa;border:1px solid var(--line)}
+.th img,.th video{width:100%;height:100%;object-fit:cover;display:block}
+.th .x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(11,27,58,.78);color:#fff;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.th .x:hover{background:#c0392b}
+.th .x:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.th .tag{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 12px);padding:3px 8px;border-radius:99px;background:rgba(11,27,58,.78);color:#fff;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font-size:13px;font-weight:600;color:var(--t-dark)}
+
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#44556a;cursor:pointer}
+.check input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--b)}
+.sf-submit{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 32px;border-radius:99px;border:0;background:var(--b);color:#fff;font:inherit;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .25s,transform .25s}
+.pg-btn:hover{background:var(--b-dark);transform:translateY(-2px)}
+.pg-btn[disabled]{opacity:.7;cursor:progress;transform:none}
+.pg-btn.line{background:#fff;color:var(--b);border:1.5px solid var(--b)}
+.pg-btn:focus-visible,.pg a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.sf-msg{margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:600;font-size:14.5px;background:#fdecea;color:#a93226}
+.sf-msg[hidden]{display:none}
+.sf-note{font-size:13.5px;color:#7a8a9c}
+
+/* success */
+.done{max-width:640px;margin:0 auto;text-align:center;background:#fff;border-radius:20px;padding:48px 36px;box-shadow:0 10px 32px rgba(30,95,168,.1);border:1px solid var(--line)}
+.done .tick{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:var(--tint)}
+.done .tick svg{width:36px;height:36px;fill:none;stroke:var(--t-dark);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.done h2{margin:0 0 10px;font-size:28px;color:var(--b);letter-spacing:-.02em}
+.done p{margin:0 auto 8px;max-width:460px;font-size:16px;line-height:1.6}
+.done .ref{display:inline-block;margin:14px 0 22px;padding:8px 18px;border-radius:99px;background:var(--grey-bg);border:1px solid var(--line);font-weight:700;color:#17427a;letter-spacing:.04em}
+.done .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+@media (max-width:1000px){.steps{grid-template-columns:repeat(2,1fr);gap:44px 22px}.steps::before{display:none}}
+@media (max-width:700px){
+  .sf{padding:26px 18px;border-radius:16px}
+  .sf-two,.sf-three{grid-template-columns:1fr;gap:0}
+  .sf-grp legend{font-size:17.5px}
+  .thumbs{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+  .done{padding:36px 22px}
+}
+@media (max-width:620px){
+  .sec{padding:72px 0}.steps{grid-template-columns:1fr;gap:34px}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:0 18px;text-align:left;padding:0}
+  .num{width:56px;height:56px;margin:0;font-size:20px;grid-row:span 2}.step h3{margin-top:4px}
+  .faq summary{padding:18px 20px;font-size:16px}.faq .ans{padding:0 20px 20px}
+}
+@media (prefers-reduced-motion:reduce){.step{animation:none}.pg-btn,.drop{transition:none}}
+</style>
+</head>
+<body>
+<div id="siteHeader"></div>
+
+<div id="pageHero" data-eyebrow="SELL WITH HOMY" data-heading="Own a property? Sell it with Homy" data-description="Free valuation, verified buyers and a fast, well-managed closing. Tell us about your property and our team takes it from there."></div>
+
+<main class="pg">
+
+<section class="sec alt" aria-labelledby="stepsTitle">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Our Process</span><h2 id="stepsTitle">How selling with Homy works</h2></div>
+    <div class="steps" id="steps"></div>
+    <div class="cta-row"><a class="btn" href="#sellForm">Start now <span aria-hidden="true">↓</span></a></div>
+  </div>
+</section>
+
+<section class="sec" id="sellForm" aria-labelledby="formTitle">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Seller Enquiry</span><h2 id="formTitle">Tell us about your property</h2><p>The more complete your details, photos and video, the faster we can value your property and find the right buyer. All fields are required unless marked optional.</p></div>
+
+    <form class="sf" id="sf" novalidate>
+      <fieldset class="sf-grp">
+        <legend><span class="n">1</span>Your details</legend>
+        <div class="sf-two">
+          <div class="pg-field"><label for="fName">Full name</label><input id="fName" name="name" type="text" autocomplete="name"><span class="pg-err" id="eName" role="alert"></span></div>
+          <div class="pg-field"><label for="fPhone">Phone / WhatsApp</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+92 3XX XXXXXXX"><span class="pg-err" id="ePhone" role="alert"></span></div>
+        </div>
+        <div class="pg-field"><label for="fEmail">Email <span class="opt">(optional)</span></label><input id="fEmail" name="email" type="email" autocomplete="email"><span class="pg-err" id="eEmail" role="alert"></span></div>
+      </fieldset>
+
+      <fieldset class="sf-grp">
+        <legend><span class="n">2</span>Property details</legend>
+        <div class="sf-two">
+          <div class="pg-field"><label for="fType">Property type</label>
+            <select id="fType" name="type"><option value="">Select type</option><option>House</option><option>Apartment / Flat</option><option>Residential plot</option><option>Commercial plot</option><option>Shop</option><option>Office</option><option>Building / Plaza</option><option>Other</option></select>
+            <span class="pg-err" id="eType" role="alert"></span></div>
+          <div class="pg-field"><label for="fCity">City</label>
+            <select id="fCity" name="city"><option value="">Select city</option><option>Islamabad</option><option>Rawalpindi</option><option>Lahore</option><option>Other</option></select>
+            <span class="pg-err" id="eCity" role="alert"></span></div>
+        </div>
+        <div class="pg-field"><label for="fLoc">Location / society and address</label><input id="fLoc" name="location" type="text" autocomplete="street-address" placeholder="e.g. Street 12, Sector B, Bahria Town Phase 7"><span class="pg-err" id="eLoc" role="alert"></span></div>
+        <div class="sf-three">
+          <div class="pg-field"><label for="fArea">Area size</label><input id="fArea" name="area" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 10"><span class="pg-err" id="eArea" role="alert"></span></div>
+          <div class="pg-field"><label for="fUnit">Unit</label>
+            <select id="fUnit" name="unit"><option>Marla</option><option>Kanal</option><option>Sq ft</option><option>Sq yd</option></select></div>
+          <div class="pg-field"><label for="fPrice">Expected price (PKR)</label><input id="fPrice" name="price" type="text" inputmode="numeric" placeholder="e.g. 25000000"><span class="price-read" id="priceRead" aria-live="polite"></span><span class="pg-err" id="ePrice" role="alert"></span></div>
+        </div>
+        <div class="sf-two" id="roomsRow">
+          <div class="pg-field"><label for="fBeds">Bedrooms</label><input id="fBeds" name="beds" type="number" min="0" max="30" inputmode="numeric"><span class="pg-err" id="eBeds" role="alert"></span></div>
+          <div class="pg-field"><label for="fBaths">Bathrooms</label><input id="fBaths" name="baths" type="number" min="0" max="30" inputmode="numeric"><span class="pg-err" id="eBaths" role="alert"></span></div>
+        </div>
+        <div class="pg-field"><label for="fDesc">Description</label><textarea id="fDesc" name="description" placeholder="Tell us about the property: condition, floors, utilities, ownership status, nearby landmarks, why you are selling…"></textarea><span class="pg-err" id="eDesc" role="alert"></span></div>
+      </fieldset>
+
+      <fieldset class="sf-grp">
+        <legend><span class="n">3</span>Google Maps location</legend>
+        <div class="pg-field"><label for="fMap">Google Maps link</label><input id="fMap" name="mapLink" type="url" inputmode="url" placeholder="https://maps.app.goo.gl/…"><span class="hint"><b>How to get it:</b> open Google Maps, find your property, tap <b>Share</b> and copy the link.</span><span class="pg-err" id="eMap" role="alert"></span></div>
+      </fieldset>
+
+      <fieldset class="sf-grp">
+        <legend><span class="n">4</span>Photos &amp; videos</legend>
+        <div class="pg-field">
+          <span class="lbl">Photos <span class="count" id="photoCount">0 added</span></span>
+          <label class="drop" id="photoDrop"><input id="fPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photoHint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 9"/></svg>
+            <strong>Add photos</strong><span id="photoHint">At least 3, up to 15 · JPG, PNG or WebP · max 8 MB each</span></label>
+          <div class="thumbs" id="photoThumbs"></div>
+          <span class="pg-err" id="ePhotos" role="alert"></span>
+        </div>
+        <div class="pg-field">
+          <span class="lbl">Videos <span class="count" id="videoCount">0 added</span></span>
+          <label class="drop" id="videoDrop"><input id="fVideos" type="file" accept="video/mp4,video/quicktime,video/webm" multiple aria-describedby="videoHint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+            <strong>Add videos</strong><span id="videoHint">At least 1, up to 3 · MP4, MOV or WebM · max 100 MB each</span></label>
+          <div class="thumbs" id="videoThumbs"></div>
+          <span class="pg-err" id="eVideos" role="alert"></span>
+        </div>
+      </fieldset>
+
+      <div class="pg-field" style="margin-bottom:0">
+        <label class="check" for="fOwn"><input id="fOwn" name="owner" type="checkbox"><span>I confirm that I am the owner of this property, or authorised to sell it, and that the details above are correct.</span></label>
+        <span class="pg-err" id="eOwn" role="alert"></span>
+      </div>
+
+      <div class="sf-submit">
+        <button class="pg-btn" type="submit" id="sfBtn">Submit my property</button>
+        <span class="sf-note">Free valuation · no obligation</span>
+      </div>
+      <p class="sf-msg" id="sfMsg" role="alert" hidden></p>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+      <h2>Thank you, we have your property</h2>
+      <p>Our team will review your details, photos and video and contact you on the phone number you gave us.</p>
+      <div class="ref" id="doneRef"></div>
+      <div class="row">
+        <a class="pg-btn" href="index.html">Back to home</a>
+        <a class="pg-btn line" href="https://wa.me/923181118989" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">FAQ</span><h2 id="faqTitle">Selling questions, answered</h2></div>
+    <div class="faq">
+      <details><summary>Is the property valuation really free?</summary><div class="ans">Yes. We assess your property and advise a realistic asking price at no cost. We explain any service charges clearly before you commit to anything.</div></details>
+      <details><summary>What do I need to send?</summary><div class="ans">The property details, at least three photos, at least one short video and a Google Maps link to the exact location. Good photos and a walkthrough video help serious buyers decide faster.</div></details>
+      <details><summary>What happens after I submit the form?</summary><div class="ans">Our team reviews your submission and contacts you to confirm details and arrange a visit. We then agree the asking price with you before your property is promoted.</div></details>
+      <details><summary>Do I need to upload ownership documents now?</summary><div class="ans">No. We ask for ownership documents when we verify your property, and we help with the paperwork and transfer when a buyer is found.</div></details>
+      <details><summary>How do you find buyers?</summary><div class="ans">Your property is promoted through our listings, videos and channels. We speak to buyers first, so the viewings you give are with serious, verified people.</div></details>
+      <details><summary>Which cities and property types do you cover?</summary><div class="ans">We work across Islamabad, Rawalpindi and Lahore, with houses, apartments, plots, shops, offices and other commercial properties.</div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="siteFooter"></div>
+<script src="site.js"></script>
+<script>
+(function(){
+  /* ---------- process steps: same content as the Sell tab on how-it-works.html ---------- */
+  var STEPS=[
+    ["Free property evaluation","We visit, assess your property and advise a realistic asking price."],
+    ["List & promote","Professional photos and listings reach serious buyers through our channels."],
+    ["Manage viewings & offers","We handle enquiries, schedule viewings and negotiate offers for you."],
+    ["Close the deal","We prepare the paperwork and support the transfer until payment is complete."]
+  ];
+  document.getElementById("steps").innerHTML=STEPS.map(function(s,i){
+    return '<div class="step" style="--i:'+i+'"><div class="num">'+(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>';
+  }).join("");
+})();
+</script>
+<script>
+/* FAQ accordion: every question starts closed. Opening one slides it open and, at the same time, slides any other open answer shut.
+   Without JS the native <details> behaviour is kept; with reduced motion the answers open instantly but still one at a time. */
+(function(){
+  var items=[].slice.call(document.querySelectorAll(".faq details"));
+  var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canAnim=!calm&&!!Element.prototype.animate;
+  var EASE="cubic-bezier(.2,.7,.2,1)",MS=380;
+  items.forEach(function(d){
+    var sum=d.querySelector("summary"),ans=d.querySelector(".ans"),boxAnim=null,ansAnim=null,wantOpen=d.open;
+    function finish(open){
+      d.open=open;d.classList.remove("closing");
+      if(boxAnim){boxAnim.cancel();boxAnim=null}
+      if(ansAnim){ansAnim.cancel();ansAnim=null}
+      d.style.overflow="";
+    }
+    function play(from,to,open){
+      if(boxAnim)boxAnim.cancel();
+      if(ansAnim)ansAnim.cancel();
+      d.style.overflow="hidden";
+      boxAnim=d.animate({height:[from+"px",to+"px"]},{duration:MS,easing:EASE,fill:"forwards"});
+      ansAnim=ans.animate(open?[{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}]
+                              :[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-8px)"}],
+                          {duration:MS,easing:EASE,fill:"forwards"});
+      boxAnim.onfinish=function(){finish(open)};
+    }
+    function setOpen(open){
+      if(open===wantOpen)return;
+      wantOpen=open;
+      if(!canAnim){d.open=open;return}
+      var from=d.offsetHeight,border=d.offsetHeight-d.clientHeight;
+      d.classList.toggle("closing",!open);
+      if(open){d.open=true;play(from,sum.offsetHeight+ans.offsetHeight+border,true)}
+      else play(from,sum.offsetHeight+border,false);
+    }
+    d._faq={isOpen:function(){return wantOpen},setOpen:setOpen};
+    sum.addEventListener("click",function(e){
+      e.preventDefault();
+      var open=!wantOpen;
+      if(open)items.forEach(function(o){if(o!==d&&o._faq.isOpen())o._faq.setOpen(false)});
+      setOpen(open);
+    });
+  });
+})();
+</script>
+<script>
+/* =====================================================================
+   SELLER FORM
+   DEMO MODE (default): the enquiry is saved in this browser's localStorage (text details and file names
+   only, not the photos or videos), so you can test the whole flow. For the real version set
+   CONFIG.webhookUrl to your n8n (or any backend) webhook: the form is POSTed there as multipart/form-data
+   with the text fields plus every photo (field "photos") and video (field "videos").
+   ===================================================================== */
+(function(){
+  var CONFIG={
+    webhookUrl:"",            /* e.g. "https://YOUR-N8N/webhook/sell"; leave empty for demo mode */
+    minPhotos:3,maxPhotos:15,maxPhotoMB:8,
+    minVideos:1,maxVideos:3,maxVideoMB:100,
+    refPrefix:"SELL-"
+  };
+  var RKEY="homy:sell-requests",SKEY="homy:sell-seq";
+  var $=function(id){return document.getElementById(id)};
+  var f=$("sf"),photos=[],videos=[],urls=[];
+
+  /* ---------- helpers ---------- */
+  function err(id,eid,msg){var el=$(id),e=$(eid);if(e)e.textContent=msg||"";if(el){if(msg)el.setAttribute("aria-invalid","true");else el.removeAttribute("aria-invalid")}return !!msg}
+  function mb(n){return (n/1048576).toFixed(n<1048576?2:1)+" MB"}
+  function money(n){
+    if(n>=1e7)return "PKR "+(+(n/1e7).toFixed(2))+" Crore";
+    if(n>=1e5)return "PKR "+(+(n/1e5).toFixed(2))+" Lakh";
+    return "PKR "+n.toLocaleString("en-US");
+  }
+  function digits(s){return String(s).replace(/[,\s]/g,"")}
+  function isMapLink(v){
+    try{
+      var u=new URL(v);if(!/^https?:$/.test(u.protocol))return false;
+      var h=u.hostname.replace(/^www\./,"").toLowerCase();
+      if(h==="maps.app.goo.gl"||h==="goo.gl"||h==="maps.google.com")return true;
+      if(/^google\.[a-z.]+$/.test(h)&&u.pathname.indexOf("/maps")===0)return true;
+      return false;
+    }catch(e){return false}
+  }
+
+  /* ---------- price read-out ---------- */
+  $("fPrice").addEventListener("input",function(){
+    var n=parseFloat(digits(this.value));
+    $("priceRead").textContent=n>0&&isFinite(n)?money(n):"";
+  });
+
+  /* ---------- bedrooms / bathrooms only for houses and apartments ---------- */
+  var ROOMY={"House":1,"Apartment / Flat":1};
+  function rooms(){
+    var on=!!ROOMY[$("fType").value];
+    $("roomsRow").classList.toggle("is-hidden",!on&&$("fType").value!=="");
+    if(!on){err("fBeds","eBeds","");err("fBaths","eBaths","")}
+    return on;
+  }
+  $("fType").addEventListener("change",rooms);rooms();
+
+  /* ---------- uploads ---------- */
+  function key(file){return file.name+"|"+file.size+"|"+file.lastModified}
+  function render(kind){
+    var list=kind==="photo"?photos:videos,box=$(kind==="photo"?"photoThumbs":"videoThumbs");
+    box.innerHTML="";
+    list.forEach(function(file,i){
+      var url=URL.createObjectURL(file);urls.push(url);
+      var d=document.createElement("div");d.className="th";
+      var m=document.createElement(kind==="photo"?"img":"video");
+      if(kind==="photo"){m.src=url;m.alt="Property photo "+(i+1)}
+      else{m.src=url+"#t=0.5";m.preload="metadata";m.muted=true;m.setAttribute("playsinline","")}
+      var x=document.createElement("button");x.type="button";x.className="x";x.innerHTML="&times;";
+      x.setAttribute("aria-label","Remove "+file.name);
+      x.addEventListener("click",function(){list.splice(i,1);render(kind);if(kind==="photo")err("fPhotos","ePhotos","");else err("fVideos","eVideos","")});
+      var t=document.createElement("span");t.className="tag";t.textContent=mb(file.size);
+      d.appendChild(m);d.appendChild(x);d.appendChild(t);box.appendChild(d);
+    });
+    $(kind==="photo"?"photoCount":"videoCount").textContent=list.length+" added";
+  }
+  function add(kind,files){
+    var list=kind==="photo"?photos:videos,max=kind==="photo"?CONFIG.maxPhotos:CONFIG.maxVideos,
+        limit=(kind==="photo"?CONFIG.maxPhotoMB:CONFIG.maxVideoMB)*1048576,
+        eid=kind==="photo"?"ePhotos":"eVideos",iid=kind==="photo"?"fPhotos":"fVideos",
+        okType=kind==="photo"?/^image\/(jpeg|png|webp)$/:/^video\/(mp4|quicktime|webm)$/,
+        problems=[];
+    [].slice.call(files).forEach(function(file){
+      if(!okType.test(file.type)){problems.push(file.name+" is not a supported "+kind+" format.");return}
+      if(file.size>limit){problems.push(file.name+" is larger than "+(limit/1048576)+" MB.");return}
+      if(list.some(function(o){return key(o)===key(file)}))return;
+      if(list.length>=max){if(problems.indexOf("You can add up to "+max+" "+kind+"s.")<0)problems.push("You can add up to "+max+" "+kind+"s.");return}
+      list.push(file);
+    });
+    render(kind);
+    err(iid,eid,problems.join(" "));
+  }
+  [["photo","fPhotos","photoDrop"],["video","fVideos","videoDrop"]].forEach(function(c){
+    var inp=$(c[1]),drop=$(c[2]);
+    inp.addEventListener("change",function(){add(c[0],inp.files);inp.value=""});
+    ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+    ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+    drop.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files)add(c[0],e.dataTransfer.files)});
+  });
+
+  /* ---------- validation ---------- */
+  function validate(){
+    var v={
+      name:$("fName").value.trim(),phone:$("fPhone").value.trim(),mail:$("fEmail").value.trim(),
+      type:$("fType").value,city:$("fCity").value,loc:$("fLoc").value.trim(),
+      area:parseFloat($("fArea").value),price:parseFloat(digits($("fPrice").value)),
+      beds:$("fBeds").value,baths:$("fBaths").value,desc:$("fDesc").value.trim(),map:$("fMap").value.trim()
+    };
+    var bad=[];
+    function chk(cond,id,eid,msg){if(err(id,eid,cond?"":msg))bad.push(id)}
+    chk(v.name.length>=2,"fName","eName","Please enter your full name.");
+    chk(/^[+()\d][\d\s()-]{6,}$/.test(v.phone),"fPhone","ePhone","Enter a valid phone number.");
+    chk(!v.mail||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.mail),"fEmail","eEmail","Enter a valid email address.");
+    chk(!!v.type,"fType","eType","Please select the property type.");
+    chk(!!v.city,"fCity","eCity","Please select the city.");
+    chk(v.loc.length>=5,"fLoc","eLoc","Please enter the location or society and address.");
+    chk(v.area>0&&isFinite(v.area),"fArea","eArea","Enter the area size.");
+    chk(v.price>0&&isFinite(v.price),"fPrice","ePrice","Enter your expected price in PKR.");
+    if(rooms()){
+      chk(v.beds!==""&&+v.beds>=0,"fBeds","eBeds","Enter the number of bedrooms.");
+      chk(v.baths!==""&&+v.baths>=0,"fBaths","eBaths","Enter the number of bathrooms.");
+    }
+    chk(v.desc.length>=15,"fDesc","eDesc","Please describe the property (at least a short sentence).");
+    chk(isMapLink(v.map),"fMap","eMap","Paste a valid Google Maps link (maps.app.goo.gl or google.com/maps).");
+    if(photos.length<CONFIG.minPhotos){err("fPhotos","ePhotos","Please add at least "+CONFIG.minPhotos+" photos.");bad.push("photoDrop")}
+    else if(!$("ePhotos").textContent)err("fPhotos","ePhotos","");
+    if(videos.length<CONFIG.minVideos){err("fVideos","eVideos","Please add at least "+CONFIG.minVideos+" video.");bad.push("videoDrop")}
+    else if(!$("eVideos").textContent)err("fVideos","eVideos","");
+    chk($("fOwn").checked,"fOwn","eOwn","Please confirm that you are the owner or authorised to sell.");
+    return bad.length?{bad:bad}:{ok:true,v:v};
+  }
+  ["fName","fPhone","fEmail","fType","fCity","fLoc","fArea","fPrice","fBeds","fBaths","fDesc","fMap"].forEach(function(id){
+    var el=$(id);el.addEventListener("input",function(){if(el.getAttribute("aria-invalid"))el.removeAttribute("aria-invalid")});
+  });
+
+  /* ---------- submit ---------- */
+  function nextRef(){
+    var n=0;try{n=parseInt(localStorage.getItem(SKEY)||"0",10)||0}catch(e){}
+    n++;try{localStorage.setItem(SKEY,String(n))}catch(e){}
+    return CONFIG.refPrefix+String(n).padStart(4,"0");
+  }
+  function showDone(ref){
+    f.hidden=true;$("doneRef").textContent="Reference: "+ref;
+    var d=$("done");d.hidden=false;d.focus({preventScroll:true});
+    d.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+    urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];
+  }
+  function fail(m){var el=$("sfMsg");el.textContent=m;el.hidden=false}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();$("sfMsg").hidden=true;
+    var r=validate();
+    if(!r.ok){
+      var first=$(r.bad[0]);
+      if(first){first.scrollIntoView({behavior:"smooth",block:"center"});if(first.focus)setTimeout(function(){try{first.focus({preventScroll:true})}catch(x){}},350)}
+      return;
+    }
+    var v=r.v,ref=nextRef(),btn=$("sfBtn");
+    var rec={ref:ref,createdAt:new Date().toISOString(),name:v.name,phone:v.phone,email:v.mail,
+      propertyType:v.type,city:v.city,location:v.loc,area:v.area,areaUnit:$("fUnit").value,expectedPrice:v.price,
+      bedrooms:ROOMY[v.type]?+v.beds:null,bathrooms:ROOMY[v.type]?+v.baths:null,
+      description:v.desc,googleMapsLink:v.map,ownerConfirmed:true};
+    if(!CONFIG.webhookUrl){
+      rec.photos=photos.map(function(p){return{name:p.name,size:p.size}});
+      rec.videos=videos.map(function(p){return{name:p.name,size:p.size}});
+      try{var a=JSON.parse(localStorage.getItem(RKEY)||"[]");if(!Array.isArray(a))a=[];a.push(rec);localStorage.setItem(RKEY,JSON.stringify(a))}catch(x){}
+      showDone(ref);return;
+    }
+    var fd=new FormData();
+    Object.keys(rec).forEach(function(k){fd.append(k,rec[k]==null?"":rec[k])});
+    photos.forEach(function(p){fd.append("photos",p,p.name)});
+    videos.forEach(function(p){fd.append("videos",p,p.name)});
+    btn.disabled=true;btn.textContent="Uploading… please keep this page open";
+    fetch(CONFIG.webhookUrl,{method:"POST",body:fd}).then(function(res){
+      if(!res.ok)throw new Error("HTTP "+res.status);
+      showDone(ref);
+    }).catch(function(){
+      btn.disabled=false;btn.textContent="Submit my property";
+      fail("We could not send your property right now. Please check your connection and try again, or WhatsApp us on +92 318 111 8989.");
+    });
+  });
+})();
+</script>
+<script src="listings-data.js"></script>
+<script src="homy-chat.js" defer></script>
+</body>
+</html>
