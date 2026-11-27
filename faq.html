@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQs | Homy Properties</title>
+<meta name="description" content="Answers to common questions about buying, selling, renting, installment plans and paperwork with Homy Properties in Islamabad, Rawalpindi and Lahore.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero-house.webp" media="(min-width:641px)">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--b:#1E5FA8;--b-dark:#174f8f;--t:#2EC4B6;--t-dark:#138f84;--tint:#e9f9f7;--grey-bg:#F3F6FA;--grey:#5f6f82;--line:#e3eaf2;--navy:#0b1b3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--grey);background:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sec{padding:80px 0 96px}
+.sec.alt{background:var(--grey-bg)}
+/* faq */
+.faq{display:grid;gap:14px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;transition:box-shadow .3s,border-color .3s}
+.faq details[open]{border-color:rgba(46,196,182,.6);box-shadow:0 10px 28px rgba(30,95,168,.09)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;font-size:17px;font-weight:600;color:#17427a}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--t-dark);font-size:20px;font-weight:500;transition:transform .3s,background .3s,color .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--t);color:#fff}
+.faq summary:focus-visible{outline:2px solid var(--b);outline-offset:-2px;border-radius:16px}
+/* question hover + smooth open / close (see script at the bottom of the page) */
+.faq summary{transition:color .25s ease}
+.faq summary::after{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+@media (hover:hover){
+  .faq details:hover{border-color:rgba(46,196,182,.45);box-shadow:0 8px 24px rgba(30,95,168,.07)}
+  .faq summary:hover{color:var(--b)}
+  .faq summary:hover::after{background:var(--t);color:#fff}
+}
+/* while an item is animating shut, show it as closed straight away */
+.faq details.closing{border-color:var(--line);box-shadow:none}
+.faq details.closing summary::after{transform:none;background:var(--tint);color:var(--t-dark)}
+.faq .ans{padding:0 26px 24px;font-size:15.5px;line-height:1.65}
+
+
+.fq-cat{scroll-margin-top:100px;margin-bottom:48px}
+.fq-cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--line)}
+.fq-cat-head h2{margin:0;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.02em;color:var(--b)}
+.fq-count{font-size:13.5px;font-weight:600;color:var(--t-dark)}
+.lg-toc a.on{background:var(--tint);color:var(--t-dark);font-weight:600}
+.lg-toc{top:110px}
+.fq-more{margin-top:8px;padding:30px;border-radius:20px;background:#fff;border:1px solid var(--line);text-align:center}
+.fq-more h2{margin:0 0 8px;font-size:24px;color:var(--b);letter-spacing:-.015em}
+.fq-more p{margin:0 auto 20px;max-width:460px;font-size:16px;line-height:1.6}
+.fq-more .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.fq-lead{margin:0 0 30px;font-size:16.5px;line-height:1.6;max-width:640px}
+@media (max-width:900px){.lg-toc{position:static}.lg-toc ol{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.sec{padding:56px 0 72px}.faq summary{padding:18px 20px;font-size:16px}.faq .ans{padding:0 20px 20px}.fq-more{padding:26px 20px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a fee to browse properties or book a viewing?", "acceptedAnswer": {"@type": "Answer", "text": "Browsing listings and booking a viewing is free. If any service charge applies to a deal, we explain it clearly before you commit to anything."}}, {"@type": "Question", "name": "How do I find properties that fit my budget?", "acceptedAnswer": {"@type": "Answer", "text": "Use the filters on the Listings page (area, type, price, bedrooms and status), or tell our chatbot your budget and, if you like, the area and property type, and it lists matching available properties. You can also share your needs with our team and we will shortlist options that genuinely match."}}, {"@type": "Question", "name": "How do I book a viewing?", "acceptedAnswer": {"@type": "Answer", "text": "Open any property and tap Book a Viewing, message us on WhatsApp, or call our office. Pick a time that suits you; we accompany you and answer questions on the spot."}}, {"@type": "Question", "name": "Are the properties on your site verified?", "acceptedAnswer": {"@type": "Answer", "text": "We check ownership documents before you commit to a purchase, and a property marked Reserved or Sold is shown that way on the site. If anything about a listing is unclear, ask us and we will find out for you."}}, {"@type": "Question", "name": "Can I save properties and compare them?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tap the heart on a listing to save it, and add two or three properties to Compare to see them side by side."}}, {"@type": "Question", "name": "Is the property valuation really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We assess your property and advise a realistic asking price at no cost. We explain any service charges clearly before you commit to anything."}}, {"@type": "Question", "name": "What do I need to send to list my property?", "acceptedAnswer": {"@type": "Answer", "text": "The property details, at least three photos, at least one short video and a Google Maps link to the exact location. Good photos and a walkthrough video help serious buyers decide faster."}}, {"@type": "Question", "name": "What happens after I submit the seller form?", "acceptedAnswer": {"@type": "Answer", "text": "Our team reviews your submission and contacts you to confirm details and arrange a visit. We then agree the asking price with you before your property is promoted."}}, {"@type": "Question", "name": "Do I need to upload ownership documents now?", "acceptedAnswer": {"@type": "Answer", "text": "No. We ask for ownership documents when we verify your property, and we help with the paperwork and transfer when a buyer is found."}}, {"@type": "Question", "name": "How do you find buyers?", "acceptedAnswer": {"@type": "Answer", "text": "Your property is promoted through our listings, videos and channels. We speak to buyers first, so the viewings you give are with serious, verified people."}}, {"@type": "Question", "name": "How long will it take to sell?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the location, the price, the condition of the property and market demand, so we do not promise a date. After the valuation visit we give you an honest estimate and keep you updated on enquiries and offers."}}, {"@type": "Question", "name": "Can I sell a plot or a commercial property, not just a house?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We handle houses, apartments, residential and commercial plots, shops, offices and buildings."}}, {"@type": "Question", "name": "How do I find a rental?", "acceptedAnswer": {"@type": "Answer", "text": "Open Listings and choose Rentals, or tell us your budget, area and move-in date and we will suggest matching homes and offices. We visit with you and give honest notes on each one."}}, {"@type": "Question", "name": "Who negotiates the rent, deposit and lease terms?", "acceptedAnswer": {"@type": "Answer", "text": "We do, on your behalf. We help you agree rent, deposit and lease conditions fairly, so both sides know what is expected before anything is signed."}}, {"@type": "Question", "name": "I own a property and want to rent it out. Can you help?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Call or message us on WhatsApp with the property details and our team will explain how we can help you find a suitable tenant."}}, {"@type": "Question", "name": "What support do I get after I move in?", "acceptedAnswer": {"@type": "Answer", "text": "After the lease is signed and the keys are handed over, you can still reach us for support. Just call or message the team."}}, {"@type": "Question", "name": "How do installment plans work?", "acceptedAnswer": {"@type": "Answer", "text": "On selected properties you can pay in installments over an agreed period. Ask our team and we will go through the options, the amounts and the dates in writing before you decide."}}, {"@type": "Question", "name": "Which properties are available on installments?", "acceptedAnswer": {"@type": "Answer", "text": "Business Square units can be booked with a small amount, then paid over 18 monthly installments, with the balance due on possession. Pasban Business Centre offices start from PKR 80 lac on a 2-year plan. Other properties are marked on their listing, or ask our team."}}, {"@type": "Question", "name": "What do I pay to book a unit?", "acceptedAnswer": {"@type": "Answer", "text": "A small booking amount reserves your unit while it is confirmed and allocated. The exact amount depends on the unit, and we confirm it before you pay anything."}}, {"@type": "Question", "name": "Will I get a receipt for my payments?", "acceptedAnswer": {"@type": "Answer", "text": "Always ask for a written receipt for every payment, whatever the amount, and keep it safe. If you are unsure about a payment, check with our office before you make it."}}, {"@type": "Question", "name": "Can I pay off my plan early?", "acceptedAnswer": {"@type": "Answer", "text": "Ask our team before you book. Terms depend on the property, and we will explain them clearly so there are no surprises later."}}, {"@type": "Question", "name": "Can you help with the paperwork and legal checks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We help verify ownership documents, prepare the agreement and guide you through the transfer, so nothing is missed and you always know what comes next."}}, {"@type": "Question", "name": "Which documents will I need?", "acceptedAnswer": {"@type": "Answer", "text": "This depends on the property type and the city, but you will generally need your CNIC and the ownership documents of the property. We give you a clear checklist for your case."}}, {"@type": "Question", "name": "Who handles the transfer?", "acceptedAnswer": {"@type": "Answer", "text": "We prepare the paperwork and support the transfer until payment is complete, so you are not left to chase offices on your own."}}, {"@type": "Question", "name": "How is my personal information used?", "acceptedAnswer": {"@type": "Answer", "text": "We use your details to answer your enquiry and run your viewing or booking. You only receive property updates if you tick the box that allows it, and you can ask us to stop at any time. Full details are in our Privacy Policy."}}, {"@type": "Question", "name": "Which cities do you cover?", "acceptedAnswer": {"@type": "Answer", "text": "We list properties across Islamabad, Rawalpindi and Lahore, in both residential and commercial segments."}}, {"@type": "Question", "name": "Where is your office and when are you open?", "acceptedAnswer": {"@type": "Answer", "text": "Office 101, Square 5, Gate 1, B-17, Islamabad. We are open Saturday to Thursday, 9:00 AM to 6:00 PM, and closed on Friday."}}, {"@type": "Question", "name": "What is the quickest way to reach you?", "acceptedAnswer": {"@type": "Answer", "text": "Call +92 318 111 8989 or message us on WhatsApp at the same number. You can also use the chat button on any page and our assistant will help or pass you to an agent."}}, {"@type": "Question", "name": "What are Pasban Business Centre and Business Square?", "acceptedAnswer": {"@type": "Answer", "text": "They are two commercial developments we represent in Rawalpindi. Pasban Business Centre is a multi-storey centre on 6th Road with shops, offices and more, and Business Square offers compact units on easy installments. See the Properties page for details."}}]}</script>
+</head>
+<body>
+<div id="siteHeader"></div>
+<div id="pageHero" data-eyebrow="FAQs" data-heading="Questions we hear often" data-description="Quick answers about buying, selling, renting, installment plans and paperwork. Can&rsquo;t find yours? Call or message us."></div>
+
+<main class="pg">
+<section class="sec alt">
+  <div class="wrap"><div class="lg">
+    <nav class="lg-toc" aria-label="FAQ categories"><h2>Browse by topic</h2><ol><li><a href="#buying">Buying</a></li><li><a href="#selling">Selling</a></li><li><a href="#renting">Renting</a></li><li><a href="#payments">Installments & payments</a></li><li><a href="#paperwork">Paperwork & legal</a></li><li><a href="#about">About Homy</a></li></ol></nav>
+    <div class="lg-faq">
+    <section class="fq-cat" id="buying" aria-labelledby="h-buying">
+      <div class="fq-cat-head"><h2 id="h-buying">Buying</h2><span class="fq-count">5 questions</span></div>
+      <div class="faq"><details><summary>Is there a fee to browse properties or book a viewing?</summary><div class="ans">Browsing listings and booking a viewing is free. If any service charge applies to a deal, we explain it clearly before you commit to anything.</div></details><details><summary>How do I find properties that fit my budget?</summary><div class="ans">Use the filters on the Listings page (area, type, price, bedrooms and status), or tell our chatbot your budget and, if you like, the area and property type, and it lists matching available properties. You can also share your needs with our team and we will shortlist options that genuinely match.</div></details><details><summary>How do I book a viewing?</summary><div class="ans">Open any property and tap Book a Viewing, message us on WhatsApp, or call our office. Pick a time that suits you; we accompany you and answer questions on the spot.</div></details><details><summary>Are the properties on your site verified?</summary><div class="ans">We check ownership documents before you commit to a purchase, and a property marked Reserved or Sold is shown that way on the site. If anything about a listing is unclear, ask us and we will find out for you.</div></details><details><summary>Can I save properties and compare them?</summary><div class="ans">Yes. Tap the heart on a listing to save it, and add two or three properties to Compare to see them side by side.</div></details></div>
+    </section>
+    <section class="fq-cat" id="selling" aria-labelledby="h-selling">
+      <div class="fq-cat-head"><h2 id="h-selling">Selling</h2><span class="fq-count">7 questions</span></div>
+      <div class="faq"><details><summary>Is the property valuation really free?</summary><div class="ans">Yes. We assess your property and advise a realistic asking price at no cost. We explain any service charges clearly before you commit to anything.</div></details><details><summary>What do I need to send to list my property?</summary><div class="ans">The property details, at least three photos, at least one short video and a Google Maps link to the exact location. Good photos and a walkthrough video help serious buyers decide faster.</div></details><details><summary>What happens after I submit the seller form?</summary><div class="ans">Our team reviews your submission and contacts you to confirm details and arrange a visit. We then agree the asking price with you before your property is promoted.</div></details><details><summary>Do I need to upload ownership documents now?</summary><div class="ans">No. We ask for ownership documents when we verify your property, and we help with the paperwork and transfer when a buyer is found.</div></details><details><summary>How do you find buyers?</summary><div class="ans">Your property is promoted through our listings, videos and channels. We speak to buyers first, so the viewings you give are with serious, verified people.</div></details><details><summary>How long will it take to sell?</summary><div class="ans">It depends on the location, the price, the condition of the property and market demand, so we do not promise a date. After the valuation visit we give you an honest estimate and keep you updated on enquiries and offers.</div></details><details><summary>Can I sell a plot or a commercial property, not just a house?</summary><div class="ans">Yes. We handle houses, apartments, residential and commercial plots, shops, offices and buildings.</div></details></div>
+    </section>
+    <section class="fq-cat" id="renting" aria-labelledby="h-renting">
+      <div class="fq-cat-head"><h2 id="h-renting">Renting</h2><span class="fq-count">4 questions</span></div>
+      <div class="faq"><details><summary>How do I find a rental?</summary><div class="ans">Open Listings and choose Rentals, or tell us your budget, area and move-in date and we will suggest matching homes and offices. We visit with you and give honest notes on each one.</div></details><details><summary>Who negotiates the rent, deposit and lease terms?</summary><div class="ans">We do, on your behalf. We help you agree rent, deposit and lease conditions fairly, so both sides know what is expected before anything is signed.</div></details><details><summary>I own a property and want to rent it out. Can you help?</summary><div class="ans">Yes. Call or message us on WhatsApp with the property details and our team will explain how we can help you find a suitable tenant.</div></details><details><summary>What support do I get after I move in?</summary><div class="ans">After the lease is signed and the keys are handed over, you can still reach us for support. Just call or message the team.</div></details></div>
+    </section>
+    <section class="fq-cat" id="payments" aria-labelledby="h-payments">
+      <div class="fq-cat-head"><h2 id="h-payments">Installments &amp; payments</h2><span class="fq-count">5 questions</span></div>
+      <div class="faq"><details><summary>How do installment plans work?</summary><div class="ans">On selected properties you can pay in installments over an agreed period. Ask our team and we will go through the options, the amounts and the dates in writing before you decide.</div></details><details><summary>Which properties are available on installments?</summary><div class="ans">Business Square units can be booked with a small amount, then paid over 18 monthly installments, with the balance due on possession. Pasban Business Centre offices start from PKR 80 lac on a 2-year plan. Other properties are marked on their listing, or ask our team.</div></details><details><summary>What do I pay to book a unit?</summary><div class="ans">A small booking amount reserves your unit while it is confirmed and allocated. The exact amount depends on the unit, and we confirm it before you pay anything.</div></details><details><summary>Will I get a receipt for my payments?</summary><div class="ans">Always ask for a written receipt for every payment, whatever the amount, and keep it safe. If you are unsure about a payment, check with our office before you make it.</div></details><details><summary>Can I pay off my plan early?</summary><div class="ans">Ask our team before you book. Terms depend on the property, and we will explain them clearly so there are no surprises later.</div></details></div>
+    </section>
+    <section class="fq-cat" id="paperwork" aria-labelledby="h-paperwork">
+      <div class="fq-cat-head"><h2 id="h-paperwork">Paperwork &amp; legal</h2><span class="fq-count">4 questions</span></div>
+      <div class="faq"><details><summary>Can you help with the paperwork and legal checks?</summary><div class="ans">Yes. We help verify ownership documents, prepare the agreement and guide you through the transfer, so nothing is missed and you always know what comes next.</div></details><details><summary>Which documents will I need?</summary><div class="ans">This depends on the property type and the city, but you will generally need your CNIC and the ownership documents of the property. We give you a clear checklist for your case.</div></details><details><summary>Who handles the transfer?</summary><div class="ans">We prepare the paperwork and support the transfer until payment is complete, so you are not left to chase offices on your own.</div></details><details><summary>How is my personal information used?</summary><div class="ans">We use your details to answer your enquiry and run your viewing or booking. You only receive property updates if you tick the box that allows it, and you can ask us to stop at any time. Full details are in our <a href="privacy-policy.html">Privacy Policy</a>.</div></details></div>
+    </section>
+    <section class="fq-cat" id="about" aria-labelledby="h-about">
+      <div class="fq-cat-head"><h2 id="h-about">About Homy</h2><span class="fq-count">4 questions</span></div>
+      <div class="faq"><details><summary>Which cities do you cover?</summary><div class="ans">We list properties across Islamabad, Rawalpindi and Lahore, in both residential and commercial segments.</div></details><details><summary>Where is your office and when are you open?</summary><div class="ans">Office 101, Square 5, Gate 1, B-17, Islamabad. We are open Saturday to Thursday, 9:00 AM to 6:00 PM, and closed on Friday.</div></details><details><summary>What is the quickest way to reach you?</summary><div class="ans">Call +92 318 111 8989 or message us on WhatsApp at the same number. You can also use the chat button on any page and our assistant will help or pass you to an agent.</div></details><details><summary>What are Pasban Business Centre and Business Square?</summary><div class="ans">They are two commercial developments we represent in Rawalpindi. Pasban Business Centre is a multi-storey centre on 6th Road with shops, offices and more, and Business Square offers compact units on easy installments. See the <a href="properties.html">Properties</a> page for details.</div></details></div>
+    </section>
+    <div class="fq-more"><h2>Still have a question?</h2><p>Our team is happy to help. Call or message us and we will get back to you.</p>
+      <div class="row"><a class="pg-btn" href="tel:+923181118989">Call +92 318 111 8989</a><a class="pg-btn wa" href="https://wa.me/923181118989" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<div id="siteFooter"></div>
+<script src="nav.js"></script>
+<script src="site.js"></script>
+<script>
+/* FAQ accordion: questions start closed; opening one slides it open and slides any other open answer in the same topic shut.
+   Without JS the native <details> behaviour is kept; with reduced motion the answers open instantly but still one at a time. */
+(function(){
+  var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canAnim=!calm&&!!Element.prototype.animate;
+  var EASE="cubic-bezier(.2,.7,.2,1)",MS=380;
+  [].slice.call(document.querySelectorAll(".faq")).forEach(function(group){
+    var items=[].slice.call(group.querySelectorAll("details"));
+    items.forEach(function(d){
+      var sum=d.querySelector("summary"),ans=d.querySelector(".ans"),boxAnim=null,ansAnim=null,wantOpen=d.open;
+      function finish(open){
+        d.open=open;d.classList.remove("closing");
+        if(boxAnim){boxAnim.cancel();boxAnim=null}
+        if(ansAnim){ansAnim.cancel();ansAnim=null}
+        d.style.overflow="";
+      }
+      function play(from,to,open){
+        if(boxAnim)boxAnim.cancel();
+        if(ansAnim)ansAnim.cancel();
+        d.style.overflow="hidden";
+        boxAnim=d.animate({height:[from+"px",to+"px"]},{duration:MS,easing:EASE,fill:"forwards"});
+        ansAnim=ans.animate(open?[{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}]
+                                :[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-8px)"}],
+                            {duration:MS,easing:EASE,fill:"forwards"});
+        boxAnim.onfinish=function(){finish(open)};
+      }
+      function setOpen(open){
+        if(open===wantOpen)return;
+        wantOpen=open;
+        if(!canAnim){d.open=open;return}
+        var from=d.offsetHeight,border=d.offsetHeight-d.clientHeight;
+        d.classList.toggle("closing",!open);
+        if(open){d.open=true;play(from,sum.offsetHeight+ans.offsetHeight+border,true)}
+        else play(from,sum.offsetHeight+border,false);
+      }
+      d._faq={isOpen:function(){return wantOpen},setOpen:setOpen};
+      sum.addEventListener("click",function(e){
+        e.preventDefault();
+        var open=!wantOpen;
+        if(open)items.forEach(function(o){if(o!==d&&o._faq.isOpen())o._faq.setOpen(false)});
+        setOpen(open);
+      });
+    });
+  });
+  /* open the question named in the link (faq.html#selling opens the topic; faq.html#selling-1 not needed) and highlight the topic being read */
+  var links=[].slice.call(document.querySelectorAll(".lg-toc a"));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))});
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}});
+    },{rootMargin:"-20% 0px -65% 0px"});
+    secs.forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+<script src="listings-data.js"></script>
+<script src="homy-chat.js" defer></script>
+</body>
+</html>

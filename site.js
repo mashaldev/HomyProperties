@@ -8,27 +8,12 @@
     social:{youtube:"https://www.youtube.com/@HomyTeampakistan",facebook:"https://www.facebook.com/homyproperties",instagram:"https://www.instagram.com/homy_properties/",whatsapp:"https://wa.me/923181118989"},
     whatsappLabel:"+92 318 1118989"
   };
-  var path=(location.pathname.split("/").pop()||"index.html").toLowerCase();
-  var cur=function(f){return path===f?' aria-current="page"':''};
-  var PROJECTS=[["pasban-business-centre.html","Pasban Business Centre"],["business-square.html","Business Square"]];
-  var links=[["index.html","Home"],["how-it-works.html","How It Works"],["listings.html","Listings"],["sell.html","Sell Your Property"],["projects.html","Projects",PROJECTS],["about.html","About Us"],["contact.html","Contact Us"]];
-  var inProjects=path==="projects.html"||PROJECTS.some(function(p){return p[0]===path});
-  var isCur=function(l){return l[2]?inProjects:path===l[0]};
+  var NAV=window.HOMY_NAV; /* menu links live in nav.js */
   var logo='<img src="logo.png" alt="Homy Properties - Connecting Dots">';
 
   var hd=document.getElementById("siteHeader");
   if(hd){
-    var CUR=' aria-current="page"';
-    var li=links.map(function(l){
-      if(!l[2])return '<li><a href="'+l[0]+'"'+(isCur(l)?CUR:'')+'>'+l[1]+'</a></li>';
-      var sub=l[2].map(function(c){return '<a href="'+c[0]+'"'+(path===c[0]?CUR:'')+'>'+c[1]+'</a>'}).join("");
-      return '<li class="sp-dd"><a href="'+l[0]+'"'+(isCur(l)?CUR:'')+' aria-haspopup="true">'+l[1]+'<svg class="sp-chev" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></a><div class="sp-dd-menu">'+sub+'</div></li>';
-    }).join("");
-    var ml=links.map(function(l){
-      var a='<a href="'+l[0]+'"'+(isCur(l)?CUR:'')+'>'+l[1]+'</a>';
-      if(l[2])a+=l[2].map(function(c){return '<a class="sub" href="'+c[0]+'"'+(path===c[0]?CUR:'')+'>'+c[1]+'</a>'}).join("");
-      return a;
-    }).join("");
+    var li=NAV.desktop(),ml=NAV.mobile();
     hd.className="sp-header";
     hd.innerHTML='<div class="sp-bar"><a class="sp-logo" href="index.html" aria-label="Homy Properties home">'+logo+'</a>'+
       '<ul class="sp-links">'+li+'</ul>'+
@@ -63,7 +48,7 @@
       '<div class="hy-brand"><a class="hy-logo" href="index.html" aria-label="Homy Properties home">'+logo+'</a>'+
       '<p class="hy-about">Connecting people with the right homes and commercial spaces across Islamabad, Rawalpindi and Lahore \u2014 with honest advice at every step.</p>'+
       '<div class="hy-social"><a href="'+s.youtube+'" target="_blank" rel="noopener" aria-label="YouTube">'+I.yt+'</a><a href="'+s.facebook+'" target="_blank" rel="noopener" aria-label="Facebook">'+I.fb+'</a><a href="'+s.instagram+'" target="_blank" rel="noopener" aria-label="Instagram">'+I.ig+'</a><a href="'+s.whatsapp+'" target="_blank" rel="noopener" aria-label="WhatsApp ('+SITE.whatsappLabel+')">'+I.wa+'</a></div></div>'+
-      '<div class="hy-col"><h4>Explore</h4><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="listings.html">All Listings</a></li><li><a href="sell.html">Sell Your Property</a></li><li><a href="projects.html">Projects</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>'+
+      '<div class="hy-col"><h4>Explore</h4><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="properties.html">Properties</a></li><li><a href="sell.html">Sell Your Property</a></li><li><a href="faq.html">FAQs</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>'+
       '<div class="hy-col"><h4>Properties</h4><ul><li><a href="listings.html?type=residential">Residential</a></li><li><a href="listings.html?type=commercial">Commercial</a></li><li><a href="listings.html?type=rentals">Rentals</a></li><li><a href="pasban-business-centre.html">Pasban Business Centre</a></li><li><a href="business-square.html">Business Square</a></li></ul></div>'+
       '<div class="hy-col hy-contact-col"><h4>Contact</h4><ul class="hy-contact">'+
         '<li>'+I.ph+'<span class="hy-lines">'+SITE.phones.slice(0,1).map(function(p){return '<a href="'+p.href+'">'+p.label+'</a>'}).join('')+'</span></li>'+

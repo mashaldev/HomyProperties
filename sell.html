@@ -26,43 +26,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 .head{text-align:center;margin-bottom:48px}
 .head h2{margin:14px 0 0;font-size:clamp(30px,3.4vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.022em;color:var(--b)}
 .head p{margin:14px auto 0;max-width:600px;font-size:16.5px;line-height:1.55}
-
-/* ---- reused from how-it-works.html (Sell tab) ---- */
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s;position:relative}
-.steps::before{content:"";position:absolute;top:34px;left:12%;right:12%;height:2px;background:repeating-linear-gradient(90deg,rgba(30,95,168,.28) 0 8px,transparent 8px 16px)}
-.step{position:relative;text-align:center;padding:0 6px;animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.08s)}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.num{position:relative;width:68px;height:68px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--t);color:var(--b);font-size:24px;font-weight:700;box-shadow:0 8px 22px rgba(30,95,168,.12)}
-.step h3{margin:0 0 10px;font-size:19px;font-weight:600;color:#17427a;letter-spacing:-.012em}
-.step p{margin:0;font-size:15.5px;line-height:1.6}
-.cta-row{display:flex;justify-content:center;margin-top:52px}
-.btn{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 28px;border-radius:99px;background:var(--b);color:#fff;font-weight:600;font-size:15.5px;text-decoration:none;transition:background .25s,transform .25s}
-.btn:hover{background:var(--b-dark);transform:translateY(-2px)}
-
-/* faq */
-.faq{max-width:820px;margin:0 auto;display:grid;gap:14px}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;transition:box-shadow .3s,border-color .3s}
-.faq details[open]{border-color:rgba(46,196,182,.6);box-shadow:0 10px 28px rgba(30,95,168,.09)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;font-size:17px;font-weight:600;color:#17427a}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--t-dark);font-size:20px;font-weight:500;transition:transform .3s,background .3s,color .3s}
-.faq details[open] summary::after{transform:rotate(45deg);background:var(--t);color:#fff}
-.faq summary:focus-visible{outline:2px solid var(--b);outline-offset:-2px;border-radius:16px}
-/* question hover + smooth open / close (see script at the bottom of the page) */
-.faq summary{transition:color .25s ease}
-.faq summary::after{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
-@media (hover:hover){
-  .faq details:hover{border-color:rgba(46,196,182,.45);box-shadow:0 8px 24px rgba(30,95,168,.07)}
-  .faq summary:hover{color:var(--b)}
-  .faq summary:hover::after{background:var(--t);color:#fff}
-}
-/* while an item is animating shut, show it as closed straight away */
-.faq details.closing{border-color:var(--line);box-shadow:none}
-.faq details.closing summary::after{transform:none;background:var(--tint);color:var(--t-dark)}
-.faq .ans{padding:0 26px 24px;font-size:15.5px;line-height:1.65}
-
-.steps{grid-template-columns:repeat(4,1fr)}
+.head p a{color:var(--b);font-weight:600}
 
 /* ---- seller form ---- */
 .sf{max-width:900px;margin:0 auto;background:#fff;border-radius:20px;padding:40px;box-shadow:0 10px 32px rgba(30,95,168,.1);border:1px solid var(--line)}
@@ -126,7 +90,6 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 .done .ref{display:inline-block;margin:14px 0 22px;padding:8px 18px;border-radius:99px;background:var(--grey-bg);border:1px solid var(--line);font-weight:700;color:#17427a;letter-spacing:.04em}
 .done .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
-@media (max-width:1000px){.steps{grid-template-columns:repeat(2,1fr);gap:44px 22px}.steps::before{display:none}}
 @media (max-width:700px){
   .sf{padding:26px 18px;border-radius:16px}
   .sf-two,.sf-three{grid-template-columns:1fr;gap:0}
@@ -135,12 +98,9 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
   .done{padding:36px 22px}
 }
 @media (max-width:620px){
-  .sec{padding:72px 0}.steps{grid-template-columns:1fr;gap:34px}
-  .step{display:grid;grid-template-columns:56px 1fr;gap:0 18px;text-align:left;padding:0}
-  .num{width:56px;height:56px;margin:0;font-size:20px;grid-row:span 2}.step h3{margin-top:4px}
-  .faq summary{padding:18px 20px;font-size:16px}.faq .ans{padding:0 20px 20px}
+  .sec{padding:72px 0}
 }
-@media (prefers-reduced-motion:reduce){.step{animation:none}.pg-btn,.drop{transition:none}}
+@media (prefers-reduced-motion:reduce){.pg-btn,.drop{transition:none}}
 </style>
 </head>
 <body>
@@ -150,16 +110,9 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 
 <main class="pg">
 
-<section class="sec alt" aria-labelledby="stepsTitle">
+<section class="sec alt" id="sellForm" aria-labelledby="formTitle">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">Our Process</span><h2 id="stepsTitle">How selling with Homy works</h2></div>
-    <div class="steps" id="steps"></div>
-  </div>
-</section>
-
-<section class="sec" id="sellForm" aria-labelledby="formTitle">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">Seller Enquiry</span><h2 id="formTitle">Tell us about your property</h2><p>The more complete your details, photos and video, the faster we can value your property and find the right buyer. All fields are required unless marked optional.</p></div>
+    <div class="head"><span class="eyebrow">Seller Enquiry</span><h2 id="formTitle">Tell us about your property</h2><p>The more complete your details, photos and video, the faster we can value your property and find the right buyer. All fields are required unless marked optional. New to selling? See <a href="how-it-works.html#sell">how it works</a> or read the <a href="faq.html#selling">selling FAQs</a>.</p></div>
 
     <form class="sf" id="sf" novalidate>
       <fieldset class="sf-grp">
@@ -245,83 +198,11 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
   </div>
 </section>
 
-<section class="sec alt" aria-labelledby="faqTitle">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">FAQ</span><h2 id="faqTitle">Selling questions, answered</h2></div>
-    <div class="faq">
-      <details><summary>Is the property valuation really free?</summary><div class="ans">Yes. We assess your property and advise a realistic asking price at no cost. We explain any service charges clearly before you commit to anything.</div></details>
-      <details><summary>What do I need to send?</summary><div class="ans">The property details, at least three photos, at least one short video and a Google Maps link to the exact location. Good photos and a walkthrough video help serious buyers decide faster.</div></details>
-      <details><summary>What happens after I submit the form?</summary><div class="ans">Our team reviews your submission and contacts you to confirm details and arrange a visit. We then agree the asking price with you before your property is promoted.</div></details>
-      <details><summary>Do I need to upload ownership documents now?</summary><div class="ans">No. We ask for ownership documents when we verify your property, and we help with the paperwork and transfer when a buyer is found.</div></details>
-      <details><summary>How do you find buyers?</summary><div class="ans">Your property is promoted through our listings, videos and channels. We speak to buyers first, so the viewings you give are with serious, verified people.</div></details>
-      <details><summary>Which cities and property types do you cover?</summary><div class="ans">We work across Islamabad, Rawalpindi and Lahore, with houses, apartments, plots, shops, offices and other commercial properties.</div></details>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <div id="siteFooter"></div>
+<script src="nav.js"></script>
 <script src="site.js"></script>
-<script>
-(function(){
-  /* ---------- process steps: same content as the Sell tab on how-it-works.html ---------- */
-  var STEPS=[
-    ["Free property evaluation","We visit, assess your property and advise a realistic asking price."],
-    ["List & promote","Professional photos and listings reach serious buyers through our channels."],
-    ["Manage viewings & offers","We handle enquiries, schedule viewings and negotiate offers for you."],
-    ["Close the deal","We prepare the paperwork and support the transfer until payment is complete."]
-  ];
-  document.getElementById("steps").innerHTML=STEPS.map(function(s,i){
-    return '<div class="step" style="--i:'+i+'"><div class="num">'+(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>';
-  }).join("");
-})();
-</script>
-<script>
-/* FAQ accordion: every question starts closed. Opening one slides it open and, at the same time, slides any other open answer shut.
-   Without JS the native <details> behaviour is kept; with reduced motion the answers open instantly but still one at a time. */
-(function(){
-  var items=[].slice.call(document.querySelectorAll(".faq details"));
-  var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var canAnim=!calm&&!!Element.prototype.animate;
-  var EASE="cubic-bezier(.2,.7,.2,1)",MS=380;
-  items.forEach(function(d){
-    var sum=d.querySelector("summary"),ans=d.querySelector(".ans"),boxAnim=null,ansAnim=null,wantOpen=d.open;
-    function finish(open){
-      d.open=open;d.classList.remove("closing");
-      if(boxAnim){boxAnim.cancel();boxAnim=null}
-      if(ansAnim){ansAnim.cancel();ansAnim=null}
-      d.style.overflow="";
-    }
-    function play(from,to,open){
-      if(boxAnim)boxAnim.cancel();
-      if(ansAnim)ansAnim.cancel();
-      d.style.overflow="hidden";
-      boxAnim=d.animate({height:[from+"px",to+"px"]},{duration:MS,easing:EASE,fill:"forwards"});
-      ansAnim=ans.animate(open?[{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}]
-                              :[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-8px)"}],
-                          {duration:MS,easing:EASE,fill:"forwards"});
-      boxAnim.onfinish=function(){finish(open)};
-    }
-    function setOpen(open){
-      if(open===wantOpen)return;
-      wantOpen=open;
-      if(!canAnim){d.open=open;return}
-      var from=d.offsetHeight,border=d.offsetHeight-d.clientHeight;
-      d.classList.toggle("closing",!open);
-      if(open){d.open=true;play(from,sum.offsetHeight+ans.offsetHeight+border,true)}
-      else play(from,sum.offsetHeight+border,false);
-    }
-    d._faq={isOpen:function(){return wantOpen},setOpen:setOpen};
-    sum.addEventListener("click",function(e){
-      e.preventDefault();
-      var open=!wantOpen;
-      if(open)items.forEach(function(o){if(o!==d&&o._faq.isOpen())o._faq.setOpen(false)});
-      setOpen(open);
-    });
-  });
-})();
-</script>
 <script>
 /* =====================================================================
    SELLER FORM
