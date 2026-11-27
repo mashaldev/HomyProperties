@@ -492,3 +492,6 @@ html.cmp-lock{overflow:hidden}
   .pp .pj-stand .pj-copy{padding-bottom:36px}
   .pp .pj-cut{justify-self:center;max-width:420px}
 }
+
+/* Business Square intro: square corners, no shadow */
+.bs .pj-photo{border-radius:0;box-shadow:none}
