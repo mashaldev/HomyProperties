@@ -68,6 +68,10 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 .th .x:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .th .tag{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 12px);padding:3px 8px;border-radius:99px;background:rgba(11,27,58,.78);color:#fff;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .count{font-size:13px;font-weight:600;color:var(--t-dark)}
+.doc-note{margin:0 0 10px;font-size:14px;line-height:1.55;color:#17427a;background:var(--tint);border-left:3px solid var(--t);padding:10px 14px}
+.th.doc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;text-align:center;background:#fff}
+.th.doc b{font-size:18px;color:var(--b);letter-spacing:.04em}
+.th.doc i{font-style:normal;font-size:11.5px;color:#5f6f82;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .check{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#44556a;cursor:pointer}
 .check input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--b)}
@@ -154,22 +158,31 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
       </fieldset>
 
       <fieldset class="sf-grp">
-        <legend><span class="n">4</span>Photos &amp; videos</legend>
+        <legend><span class="n">4</span>Photos, videos &amp; documents</legend>
         <div class="pg-field">
-          <span class="lbl">Photos <span class="count" id="photoCount">0 added</span></span>
+          <span class="lbl">Property photos <span class="count" id="photoCount">0 added</span></span>
           <label class="drop" id="photoDrop"><input id="fPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photoHint">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 9"/></svg>
-            <strong>Add photos</strong><span id="photoHint">At least 3, up to 15 · JPG, PNG or WebP · max 8 MB each</span></label>
+            <strong>Add property photos</strong><span id="photoHint">At least 3, up to 15 · JPG, PNG or WebP · max 8 MB each</span></label>
           <div class="thumbs" id="photoThumbs"></div>
           <span class="pg-err" id="ePhotos" role="alert"></span>
         </div>
         <div class="pg-field">
-          <span class="lbl">Videos <span class="count" id="videoCount">0 added</span></span>
+          <span class="lbl">Property videos <span class="count" id="videoCount">0 added</span></span>
           <label class="drop" id="videoDrop"><input id="fVideos" type="file" accept="video/mp4,video/quicktime,video/webm" multiple aria-describedby="videoHint">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
-            <strong>Add videos</strong><span id="videoHint">At least 1, up to 3 · MP4, MOV or WebM · max 100 MB each</span></label>
+            <strong>Add property videos</strong><span id="videoHint">At least 1, up to 3 · MP4, MOV or WebM · max 100 MB each</span></label>
           <div class="thumbs" id="videoThumbs"></div>
           <span class="pg-err" id="eVideos" role="alert"></span>
+        </div>
+        <div class="pg-field">
+          <span class="lbl">Property documents <span class="count" id="docCount">0 added</span></span>
+          <p class="doc-note" id="docNote">Documents must clearly show the property name and its details (such as the owner&rsquo;s name, address or plot number, and area), so we can verify them.</p>
+          <label class="drop" id="docDrop"><input id="fDocs" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,.doc,.docx" multiple aria-describedby="docNote docHint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            <strong>Add property documents</strong><span id="docHint">Up to 10 &middot; PDF, JPG, PNG, WebP or Word &middot; max 10 MB each</span></label>
+          <div class="thumbs" id="docThumbs"></div>
+          <span class="pg-err" id="eDocs" role="alert"></span>
         </div>
       </fieldset>
 
@@ -188,7 +201,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
     <div class="done" id="done" hidden tabindex="-1">
       <div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
       <h2>Thank you, we have your property</h2>
-      <p>Our team will review your details, photos and video and contact you on the phone number you gave us.</p>
+      <p>Our team will review your details, photos, video and documents and contact you on the phone number you gave us.</p>
       <div class="ref" id="doneRef"></div>
       <div class="row">
         <a class="pg-btn" href="index.html">Back to home</a>
@@ -209,18 +222,19 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
    DEMO MODE (default): the enquiry is saved in this browser's localStorage (text details and file names
    only, not the photos or videos), so you can test the whole flow. For the real version set
    CONFIG.webhookUrl to your n8n (or any backend) webhook: the form is POSTed there as multipart/form-data
-   with the text fields plus every photo (field "photos") and video (field "videos").
+   with the text fields plus every photo (field "photos"), video (field "videos") and document (field "documents").
    ===================================================================== */
 (function(){
   var CONFIG={
     webhookUrl:"",            /* e.g. "https://YOUR-N8N/webhook/sell"; leave empty for demo mode */
     minPhotos:3,maxPhotos:15,maxPhotoMB:8,
     minVideos:1,maxVideos:3,maxVideoMB:100,
+    minDocs:0,maxDocs:10,maxDocMB:10,
     refPrefix:"SELL-"
   };
   var RKEY="homy:sell-requests",SKEY="homy:sell-seq";
   var $=function(id){return document.getElementById(id)};
-  var f=$("sf"),photos=[],videos=[],urls=[];
+  var f=$("sf"),photos=[],videos=[],docs=[],urls=[];
 
   /* ---------- helpers ---------- */
   function err(id,eid,msg){var el=$(id),e=$(eid);if(e)e.textContent=msg||"";if(el){if(msg)el.setAttribute("aria-invalid","true");else el.removeAttribute("aria-invalid")}return !!msg}
@@ -259,45 +273,55 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 
   /* ---------- uploads ---------- */
   function key(file){return file.name+"|"+file.size+"|"+file.lastModified}
+  var K={
+    photo:{list:photos,box:"photoThumbs",count:"photoCount",inp:"fPhotos",err:"ePhotos",drop:"photoDrop",max:CONFIG.maxPhotos,mb:CONFIG.maxPhotoMB,ok:/^image\/(jpeg|png|webp)$/,name:"photo"},
+    video:{list:videos,box:"videoThumbs",count:"videoCount",inp:"fVideos",err:"eVideos",drop:"videoDrop",max:CONFIG.maxVideos,mb:CONFIG.maxVideoMB,ok:/^video\/(mp4|quicktime|webm)$/,name:"video"},
+    doc:{list:docs,box:"docThumbs",count:"docCount",inp:"fDocs",err:"eDocs",drop:"docDrop",max:CONFIG.maxDocs,mb:CONFIG.maxDocMB,ok:/^(application\/pdf|image\/(jpeg|png|webp)|application\/msword|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document)$/,name:"document"}
+  };
   function render(kind){
-    var list=kind==="photo"?photos:videos,box=$(kind==="photo"?"photoThumbs":"videoThumbs");
+    var k=K[kind],list=k.list,box=$(k.box);
     box.innerHTML="";
     list.forEach(function(file,i){
-      var url=URL.createObjectURL(file);urls.push(url);
-      var d=document.createElement("div");d.className="th";
-      var m=document.createElement(kind==="photo"?"img":"video");
-      if(kind==="photo"){m.src=url;m.alt="Property photo "+(i+1)}
-      else{m.src=url+"#t=0.5";m.preload="metadata";m.muted=true;m.setAttribute("playsinline","")}
+      var d=document.createElement("div");d.className="th";var m;
+      if(kind==="doc"&&!/^image\//.test(file.type)){
+        d.className="th doc";m=document.createElement("div");
+        var ext=(file.name.split(".").pop()||"file").slice(0,4).toUpperCase();
+        m.innerHTML="<b></b><i></i>";m.firstChild.textContent=ext;m.lastChild.textContent=file.name;
+        m.style.cssText="display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%";
+      }else{
+        var url=URL.createObjectURL(file);urls.push(url);
+        m=document.createElement(kind==="video"?"video":"img");
+        if(kind==="video"){m.src=url+"#t=0.5";m.preload="metadata";m.muted=true;m.setAttribute("playsinline","")}
+        else{m.src=url;m.alt="Property "+k.name+" "+(i+1)}
+      }
       var x=document.createElement("button");x.type="button";x.className="x";x.innerHTML="&times;";
       x.setAttribute("aria-label","Remove "+file.name);
-      x.addEventListener("click",function(){list.splice(i,1);render(kind);if(kind==="photo")err("fPhotos","ePhotos","");else err("fVideos","eVideos","")});
+      x.addEventListener("click",function(){list.splice(i,1);render(kind);err(k.inp,k.err,"")});
       var t=document.createElement("span");t.className="tag";t.textContent=mb(file.size);
       d.appendChild(m);d.appendChild(x);d.appendChild(t);box.appendChild(d);
     });
-    $(kind==="photo"?"photoCount":"videoCount").textContent=list.length+" added";
+    $(k.count).textContent=list.length+" added";
   }
   function add(kind,files){
-    var list=kind==="photo"?photos:videos,max=kind==="photo"?CONFIG.maxPhotos:CONFIG.maxVideos,
-        limit=(kind==="photo"?CONFIG.maxPhotoMB:CONFIG.maxVideoMB)*1048576,
-        eid=kind==="photo"?"ePhotos":"eVideos",iid=kind==="photo"?"fPhotos":"fVideos",
-        okType=kind==="photo"?/^image\/(jpeg|png|webp)$/:/^video\/(mp4|quicktime|webm)$/,
-        problems=[];
+    var k=K[kind],list=k.list,limit=k.mb*1048576,problems=[];
     [].slice.call(files).forEach(function(file){
-      if(!okType.test(file.type)){problems.push(file.name+" is not a supported "+kind+" format.");return}
-      if(file.size>limit){problems.push(file.name+" is larger than "+(limit/1048576)+" MB.");return}
+      var okDoc=kind==="doc"&&/\.(pdf|docx?|jpe?g|png|webp)$/i.test(file.name);
+      if(!k.ok.test(file.type)&&!okDoc){problems.push(file.name+" is not a supported "+k.name+" format.");return}
+      if(file.size>limit){problems.push(file.name+" is larger than "+k.mb+" MB.");return}
       if(list.some(function(o){return key(o)===key(file)}))return;
-      if(list.length>=max){if(problems.indexOf("You can add up to "+max+" "+kind+"s.")<0)problems.push("You can add up to "+max+" "+kind+"s.");return}
+      var cap="You can add up to "+k.max+" "+k.name+"s.";
+      if(list.length>=k.max){if(problems.indexOf(cap)<0)problems.push(cap);return}
       list.push(file);
     });
     render(kind);
-    err(iid,eid,problems.join(" "));
+    err(k.inp,k.err,problems.join(" "));
   }
-  [["photo","fPhotos","photoDrop"],["video","fVideos","videoDrop"]].forEach(function(c){
-    var inp=$(c[1]),drop=$(c[2]);
-    inp.addEventListener("change",function(){add(c[0],inp.files);inp.value=""});
+  Object.keys(K).forEach(function(kind){
+    var k=K[kind],inp=$(k.inp),drop=$(k.drop);
+    inp.addEventListener("change",function(){add(kind,inp.files);inp.value=""});
     ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
     ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
-    drop.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files)add(c[0],e.dataTransfer.files)});
+    drop.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files)add(kind,e.dataTransfer.files)});
   });
 
   /* ---------- validation ---------- */
@@ -328,6 +352,8 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
     else if(!$("ePhotos").textContent)err("fPhotos","ePhotos","");
     if(videos.length<CONFIG.minVideos){err("fVideos","eVideos","Please add at least "+CONFIG.minVideos+" video.");bad.push("videoDrop")}
     else if(!$("eVideos").textContent)err("fVideos","eVideos","");
+    if(docs.length<CONFIG.minDocs){err("fDocs","eDocs","Please add at least "+CONFIG.minDocs+" document.");bad.push("docDrop")}
+    else if(!$("eDocs").textContent)err("fDocs","eDocs","");
     chk($("fOwn").checked,"fOwn","eOwn","Please confirm that you are the owner or authorised to sell.");
     return bad.length?{bad:bad}:{ok:true,v:v};
   }
@@ -364,6 +390,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
     if(!CONFIG.webhookUrl){
       rec.photos=photos.map(function(p){return{name:p.name,size:p.size}});
       rec.videos=videos.map(function(p){return{name:p.name,size:p.size}});
+      rec.documents=docs.map(function(p){return{name:p.name,size:p.size}});
       try{var a=JSON.parse(localStorage.getItem(RKEY)||"[]");if(!Array.isArray(a))a=[];a.push(rec);localStorage.setItem(RKEY,JSON.stringify(a))}catch(x){}
       showDone(ref);return;
     }
@@ -371,6 +398,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
     Object.keys(rec).forEach(function(k){fd.append(k,rec[k]==null?"":rec[k])});
     photos.forEach(function(p){fd.append("photos",p,p.name)});
     videos.forEach(function(p){fd.append("videos",p,p.name)});
+    docs.forEach(function(p){fd.append("documents",p,p.name)});
     btn.disabled=true;btn.textContent="Uploading… please keep this page open";
     fetch(CONFIG.webhookUrl,{method:"POST",body:fd}).then(function(res){
       if(!res.ok)throw new Error("HTTP "+res.status);
