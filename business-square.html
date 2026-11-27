@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="hero-house.webp" media="(min-width:641px)">
 <link rel="stylesheet" href="site.css">
 <style>body{margin:0;background:#fff}*{box-sizing:border-box}</style>
@@ -73,6 +73,7 @@
     2:{label:"2nd floor",units:[[38,275,6,80000],[38,275,6,80000],[30,234,4,75000],[30,234,4,75000],[30,241,4,75000],[30,241,4,75000],[38,290,6,0],[30,240,4,0],[38,290,6,0]]},
     3:{label:"3rd floor",units:[[35,275,6,80000],[35,275,6,80000],[29,234,4,75000],[29,234,4,75000],[29,241,4,75000],[29,241,4,75000],[35,290,6,80000],[29,240,4,0],[35,290,6,80000]]}
   };
+  var DIM=["15'-5\" x 14'-8\"","15'-5\" x 14'-6\"","16'-8\" x 10'-0\"","16'-8\" x 10'-0\"","11'-4\" x 14'-0\"","11'-4\" x 14'-0\"","12'-6\" x 18'-2\"","13'-3\" x 14'-4\"","12'-6\" x 18'-2\""];
   var WA="923170701616",NS="http://www.w3.org/2000/svg";
   var floor=3,sel=null,svg=document.getElementById("fpSvg"),card=document.getElementById("fpCard"),
       body=document.getElementById("ptBody"),tabs=document.getElementById("fpTabs");
@@ -125,8 +126,8 @@
     var u=FLOORS[floor].units[sel],sold=!u[3],n=num(floor,sel);
     var msg=encodeURIComponent(sold?"Hi, I'd like to know about available units at Business Square ("+FLOORS[floor].label+")."
                                    :"Hi, I'm interested in Business Square, Flat "+n+" ("+FLOORS[floor].label+", "+u[1]+" sq ft).");
-    card.innerHTML='<span class="k">'+FLOORS[floor].label+'</span><h3>Flat '+n+'</h3><span class="st'+(sold?" sold":"")+'">'+(sold?"Sold":"Available")+'</span>'+
-      '<dl><div><dt>Size</dt><dd>'+u[1]+' sq ft</dd></div><div><dt>Price</dt><dd>PKR '+u[0]+' lac</dd></div>'+
+    card.innerHTML='<img class="fp-photo" src="business-square-building.webp" width="894" height="740" alt="Business Square building" loading="lazy"><span class="k">'+FLOORS[floor].label+'</span><h3>Flat '+n+'</h3><span class="st'+(sold?" sold":"")+'">'+(sold?"Sold":"Available")+'</span>'+
+      '<dl><div><dt>Dimensions</dt><dd>'+DIM[sel]+'</dd></div><div><dt>Gross area</dt><dd>'+u[1]+' sq ft</dd></div><div><dt>Price</dt><dd>PKR '+u[0]+' lac</dd></div>'+
       (sold?'':'<div><dt>Booking</dt><dd>'+u[2]+' lac</dd></div><div><dt>Confirmation</dt><dd>'+u[2]+' lac</dd></div><div><dt>Allocation</dt><dd>'+u[2]+' lac</dd></div>'+
         '<div><dt>18 monthly instalments</dt><dd>PKR '+u[3].toLocaleString("en-US")+'</dd></div><div><dt>Balance on possession*</dt><dd>PKR '+fmt(balance(u))+' lac</dd></div>')+'</dl>'+
       '<a class="pg-btn" href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">'+(sold?"Ask about similar units":"Ask about this unit")+'</a>';

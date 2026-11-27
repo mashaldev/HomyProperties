@@ -507,3 +507,35 @@ html.cmp-lock{overflow:hidden}
 .fp-u:focus{outline:none}.fp-u:focus-visible polygon{stroke:var(--b)}
 .fp-note a{color:var(--b);font-weight:600}
 @media (max-width:900px){.fp-card{position:sticky;bottom:10px;top:auto;max-height:46vh;overflow:auto}}
+
+/* Business Square floor plan: premium navy + copper treatment (scoped to the plan section) */
+.bs #plan{--cu:#d9a074;--cu-d:#b9824f;--nv:#0a1a3a;background:var(--nv);color:#b9c4d8}
+.bs #plan .pg-eyebrow{color:var(--cu)}
+.bs #plan .pg-head h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;color:#fff;letter-spacing:-.01em}
+.bs #plan .pg-head p{color:#b9c4d8}
+.bs #plan .fp-tab{background:transparent;border:1px solid rgba(217,160,116,.5);color:var(--cu);border-radius:4px;letter-spacing:.06em;text-transform:uppercase;font-size:13.5px}
+.bs #plan .fp-tab:hover{border-color:var(--cu)}
+.bs #plan .fp-tab[aria-selected="true"]{background:var(--cu);border-color:var(--cu);color:var(--nv)}
+.bs #plan .fp-stage{background:transparent;box-shadow:none;border:1px solid rgba(217,160,116,.35);border-radius:6px;padding:26px}
+.bs #plan .fp-svg{background:#fffdf8;border-radius:4px;padding:10px}
+.bs #plan .fp-u polygon{stroke-width:4}
+.bs #plan .fp-u:hover polygon,.bs #plan .fp-u:focus polygon{fill:rgba(217,160,116,.3);stroke:var(--cu-d)}
+.bs #plan .fp-u.on polygon{fill:rgba(217,160,116,.45);stroke:var(--cu-d)}
+.bs #plan .fp-u.sold:hover polygon,.bs #plan .fp-u.sold.on polygon{fill:rgba(120,130,150,.3);stroke:#8a96a6}
+.bs #plan .fp-u:focus-visible polygon{stroke:var(--nv)}
+.bs #plan .fp-legend,.bs #plan .fp-note{color:#b9c4d8}
+.bs #plan .fp-legend i{background:rgba(217,160,116,.45);border-color:var(--cu)}
+.bs #plan .fp-legend i.s{background:rgba(120,130,150,.4);border-color:#8a96a6}
+.bs #plan .fp-note a{color:var(--cu)}
+.bs #plan .fp-card{background:#fffdf8;border-radius:6px;border:1px solid rgba(217,160,116,.5);box-shadow:none;padding:0 0 26px;overflow:hidden;color:var(--grey)}
+.bs #plan .fp-card>*:not(.fp-photo){margin-left:28px;margin-right:28px}
+.bs #plan .fp-card .fp-photo{display:block;width:100%;height:170px;object-fit:cover;margin:0 0 22px}
+.bs #plan .fp-card .k{color:var(--cu-d)}
+.bs #plan .fp-card h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:34px;color:var(--cu-d)}
+.bs #plan .fp-card .st{background:rgba(217,160,116,.18);color:var(--cu-d);border-radius:4px}
+.bs #plan .fp-card .st.sold{background:#eceff3;color:#6b7a8c}
+.bs #plan .fp-card dl>div{border-top-color:#e8dccd}
+.bs #plan .fp-card .pg-btn{width:calc(100% - 56px);background:var(--cu-d);border-radius:4px}
+.bs #plan .fp-card .pg-btn:hover{background:var(--cu)}
+.bs #plan .fp-card>p{margin-top:22px}
+@media (max-width:900px){.bs #plan .fp-card{bottom:10px}.bs #plan .fp-card .fp-photo{height:120px}}
