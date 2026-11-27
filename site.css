@@ -481,3 +481,14 @@ html.cmp-lock{overflow:hidden}
   .pr-facts-in{grid-template-columns:1fr;gap:14px;padding-top:64px;padding-bottom:64px}
   .pr-d{width:24px;height:24px}.pr-d.d3{width:42px}
 }
+
+/* Cut-out building standing on the section edge (same idea as the CEO portrait on About) */
+.pp .pj-stand{padding-bottom:0;overflow:hidden}
+.pp .pj-stand .pj-split{align-items:end}
+.pp .pj-stand .pj-copy{align-self:center;padding-bottom:88px}
+.pp .pj-cut{display:block;width:100%;max-width:520px;height:auto;justify-self:end;margin-bottom:-1px}
+@media (max-width:900px){
+  .pp .pj-stand .pj-split{gap:0}
+  .pp .pj-stand .pj-copy{padding-bottom:36px}
+  .pp .pj-cut{justify-self:center;max-width:420px}
+}
