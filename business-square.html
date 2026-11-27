@@ -27,7 +27,7 @@
     <figure class="pj-photo" style="margin:0"><img src="business-square-building.webp" width="894" height="740" alt="Business Square building with a glass front and signage" loading="eager"></figure>
     <div class="pj-copy">
       <h2 id="bsOv">Own a unit at Business Square</h2>
-      <p>Compact units on the <strong>2nd and 3rd floors</strong>. Book with a small amount, then pay <strong>18 monthly instalments</strong>. The balance is paid on possession.</p>
+      <p>Business Square offers compact studio units on the <strong>2nd and 3rd floors</strong>, with <strong>9 units on each floor</strong> ranging from <strong>234 to 290 sq ft</strong> and prices starting from <strong>PKR 29 lac</strong>. Book with a small amount, confirm and allocate your unit, then pay <strong>18 monthly instalments</strong>. Whatever remains is paid on possession.</p>
       <div class="pj-cta"><a class="pg-btn" href="tel:+923181118989">Call +92 318 111 8989</a><a class="pg-btn line" href="#plan">Explore the floor plan</a></div>
     </div>
   </div>
@@ -39,9 +39,9 @@
     <div class="fp-tabs" role="tablist" aria-label="Choose a floor" id="fpTabs"></div>
     <div class="fp">
       <div class="fp-stage">
-        <svg class="fp-svg" id="fpSvg" viewBox="0 0 760 440" role="group" aria-label="Schematic floor layout"></svg>
+        <svg class="fp-svg" id="fpSvg" viewBox="0 0 953 1600" role="group" aria-label="Floor plan"></svg>
         <div class="fp-legend"><span><i></i>Available</span><span><i class="s"></i>Sold</span></div>
-        <p class="fp-note">Schematic layout, not to scale. Unit widths follow their sizes. The architectural floor plan can replace this drawing once it is available.</p>
+        <p class="fp-note">Hover or tap a unit on the plan to see its details. <a id="fpFull" href="business-square-3rd-floor.webp" target="_blank" rel="noopener">Open the full-size plan</a></p>
       </div>
       <aside class="fp-card" id="fpCard" aria-live="polite"></aside>
     </div>
@@ -70,8 +70,8 @@
    Edit UNITS to change sizes / prices / sold units. Each row: [price in lac, size sq ft, booking lac, instalment PKR (0 = sold)]. */
 (function(){
   var FLOORS={
-    2:{label:"2nd floor",units:[[38,275,6,80000],[38,275,6,80000],[30,234,4,75000],[30,234,4,75000],[30,241,4,75000],[30,241,4,75000],[38,290,6,0],[30,240,4,75000],[38,290,6,0]]},
-    3:{label:"3rd floor",units:[[35,275,6,80000],[35,275,6,80000],[29,234,4,75000],[29,234,4,75000],[29,241,4,75000],[29,241,4,75000],[35,290,6,80000],[29,240,4,75000],[35,290,6,80000]]}
+    2:{label:"2nd floor",units:[[38,275,6,80000],[38,275,6,80000],[30,234,4,75000],[30,234,4,75000],[30,241,4,75000],[30,241,4,75000],[38,290,6,0],[30,240,4,0],[38,290,6,0]]},
+    3:{label:"3rd floor",units:[[35,275,6,80000],[35,275,6,80000],[29,234,4,75000],[29,234,4,75000],[29,241,4,75000],[29,241,4,75000],[35,290,6,80000],[29,240,4,0],[35,290,6,80000]]}
   };
   var WA="923170701616",NS="http://www.w3.org/2000/svg";
   var floor=3,sel=null,svg=document.getElementById("fpSvg"),card=document.getElementById("fpCard"),
@@ -81,31 +81,32 @@
   function balance(u){return u[0]-3*u[2]-18*u[3]/100000}
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 
+  /* Hotspots are polygons over the floor plan image (pixel coordinates of the image, in unit order 01..09). */
+  var HOT=[
+    "70,120 405,120 405,425 70,425",
+    "570,120 910,120 910,425 570,425",
+    "75,435 430,435 430,650 185,650 185,740 75,740",
+    "545,435 910,435 910,740 795,740 795,650 545,650",
+    "185,650 430,650 430,960 75,960 75,740 185,740",
+    "545,650 795,650 795,740 910,740 910,960 545,960",
+    "70,970 335,970 335,1380 70,1380",
+    "340,1040 640,1040 640,1380 340,1380",
+    "645,970 910,970 910,1380 645,1380"
+  ];
+  var IMG={2:"business-square-2nd-floor.webp",3:"business-square-3rd-floor.webp"};
   function drawPlan(){
     svg.innerHTML="";
-    var U=FLOORS[floor].units,top=U.slice(0,5),bot=U.slice(5);
-    var sum=function(a){return a.reduce(function(s,u){return s+u[1]},0)};
-    var k=680/sum(top),coreW=680-sum(bot)*k;
-    el("rect",{"class":"fp-wall",x:20,y:20,width:720,height:400,rx:14},svg);
-    el("rect",{"class":"fp-hall",x:40,y:190,width:680,height:60},svg);
-    var t=el("text",{"class":"fp-t",x:400,y:226,"text-anchor":"middle"},svg);t.textContent="Corridor";
-    el("rect",{"class":"fp-core",x:40,y:250,width:coreW,height:150,rx:6},svg);
-    var ct=el("text",{"class":"fp-t",x:40+coreW/2,y:330,"text-anchor":"middle"},svg);ct.textContent="Lifts";
-    var ct2=el("text",{"class":"fp-t",x:40+coreW/2,y:350,"text-anchor":"middle"},svg);ct2.textContent="& stairs";
-    function unit(u,i,x,y,w){
+    var im=el("image",{href:IMG[floor],x:0,y:0,width:floor===2?953:954,height:1600},svg);
+    document.getElementById("fpFull").setAttribute("href",IMG[floor]);
+    FLOORS[floor].units.forEach(function(u,i){
       var n=num(floor,i),sold=!u[3];
       var g=el("g",{"class":"fp-u"+(sold?" sold":""),tabindex:0,role:"button","data-i":i,"aria-label":"Flat "+n+", "+u[1]+" square feet, "+(sold?"sold":"PKR "+u[0]+" lac")},svg);
-      el("rect",{x:x+3,y:y,width:w-6,height:150,rx:6},g);
-      var a=el("text",{"class":"n",x:x+w/2,y:y+72},g);a.textContent=n;
-      var b=el("text",{"class":"z",x:x+w/2,y:y+96},g);b.textContent=sold?"Sold":u[1]+" sq ft";
+      el("polygon",{points:HOT[i]},g);
       g.addEventListener("mouseenter",function(){pick(i)});
       g.addEventListener("focus",function(){pick(i)});
       g.addEventListener("click",function(){pick(i)});
       g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(i)}});
-    }
-    var x=40;top.forEach(function(u,j){var w=u[1]*k;unit(u,j,x,40,w);x+=w});
-    x=40+coreW;bot.forEach(function(u,j){var w=u[1]*k;unit(u,j+5,x,250,w);x+=w});
-    var en=el("text",{"class":"fp-t",x:30,y:226,"text-anchor":"start",style:"font-size:11px"},svg);en.textContent="";
+    });
   }
 
   function drawTable(){
