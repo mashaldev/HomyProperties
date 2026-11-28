@@ -41,7 +41,7 @@
         </div>
         <div class="ct-two">
           <div class="pg-field"><label for="cEmail">Email <span style="font-weight:400">(optional)</span></label><input id="cEmail" name="email" type="email" autocomplete="email"><span class="pg-err" id="eEmail" role="alert"></span></div>
-          <div class="pg-field"><label for="cTopic">I want to</label><select id="cTopic" name="topic"><option value="buy">Buy a property</option><option value="sell">Sell a property</option><option value="rent">Rent a property</option><option value="viewing">Book a viewing</option><option value="details">Ask about a listing</option><option value="installment">Discuss an installment plan</option><option value="other">Something else</option></select></div>
+          <div class="pg-field"><label for="cTopic">I want to</label><select id="cTopic" name="topic"><option value="buy">Buy a property</option><option value="sell">Sell a property</option><option value="rent">Rent a property</option><option value="viewing">Book a visit</option><option value="details">Ask about a listing</option><option value="installment">Discuss an installment plan</option><option value="other">Something else</option></select></div>
         </div>
         <div class="pg-field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" required></textarea><span class="pg-err" id="eMsg" role="alert"></span></div>
         <div class="ct-actions">
@@ -61,12 +61,12 @@
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)},f=$("cf"),via="wa";
-  var TOPICS={buy:"Buying a property",sell:"Selling a property",rent:"Renting a property",viewing:"Booking a viewing",details:"Question about a listing",installment:"Installment plan",other:"General enquiry"};
+  var TOPICS={buy:"Buying a property",sell:"Selling a property",rent:"Renting a property",viewing:"Booking a visit",details:"Question about a listing",installment:"Installment plan",other:"General enquiry"};
   /* prefill from links on the listings page */
   var u=new URLSearchParams(location.search),prop=u.get("property"),it=u.get("intent"),msg=u.get("message");
   if(it&&TOPICS[it])$("cTopic").value=it;
   if(msg)$("cMsg").value=msg;
-  else if(prop)$("cMsg").value=(it==="viewing"?"I would like to book a viewing for: ":"I would like more details about: ")+prop;
+  else if(prop)$("cMsg").value=(it==="viewing"?"I would like to book a visit for: ":"I would like more details about: ")+prop;
   [].slice.call(f.querySelectorAll("button[type=submit]")).forEach(function(b){b.addEventListener("click",function(){via=b.dataset.via})});
   function bad(id,eid,m){var el=$(id);$(eid).textContent=m;m?el.setAttribute("aria-invalid","true"):el.removeAttribute("aria-invalid");return !!m}
   f.addEventListener("submit",function(e){

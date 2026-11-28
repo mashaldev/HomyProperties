@@ -1,4 +1,4 @@
-/* Homy Bot: books viewings inside the chat, answers questions about a listing and captures the lead.
+/* Homy Bot: books visits inside the chat, answers questions about a listing and captures the lead.
    Drop-in: <script src="homy-chat.js" defer></script> before </body> on every page.
    Reads HOMY_LISTINGS (index.html inline list or listings-data.js).
 
@@ -319,7 +319,7 @@
       out.push(f.length ? "Features: " + f.join(", ") + "." : "I don't have a features list for this property yet.");
     }
     if (/install?ment|down ?payment|advance|kist|kisht|payment plan|mortgage|loan/.test(t))
-      out.push("Payment and instalment plans depend on the owner. Our team will share the exact options when they call. Would you like to book a viewing?");
+      out.push("Payment and instalment plans depend on the owner. Our team will share the exact options when they call. Would you like to book a visit?");
     if (/price|cost|qeemat|kitna|kitni|rate|how much|rent|kiraya/.test(t) && !/installment|instalment/.test(t)) out.push(l.title + " is " + priceText(l) + ".");
     if (/fair|reasonable|expensive|cheap|overpriced|costly|worth|good (price|deal)|value for money|sasta|sasti|mehng|mahng/.test(t) && window.HomyFairPrice) out.push(window.HomyFairPrice.answer(l));
     var asking = QWORDS.test(t) || t.split(/\s+/).length <= 4;
@@ -334,7 +334,7 @@
   function menu() {
     state.step = "idle"; state.lead = {}; state.focus = null;
     chips([
-      { label: "Book a viewing", go: startBooking },
+      { label: "Book a visit", go: startBooking },
       { label: "Find a property", go: function () { say("Tell me what you are looking for, for example \"3 bed apartment in Bahria Town\" or \"office in Blue Area under 10 crore\". Roman Urdu and Urdu work too."); state.step = "search"; } },
       { label: "Ask about a property", go: startAsk },
       { label: "Talk to an agent", go: agent }
@@ -347,7 +347,7 @@
   function greet() {
     if (state.greeted) return; state.greeted = true;
     say("Assalam o Alaikum! I'm Homy Bot, here to help.\nAsk me anything in English or Urdu.\n\u0645\u06cc\u06ba \u06c1\u0648\u0645\u06cc \u0628\u0648\u0679 \u06c1\u0648\u06ba\u060c \u0645\u062f\u062f \u06a9\u06d2 \u0644\u06cc\u06d2 \u062d\u0627\u0636\u0631 \u06c1\u0648\u06ba\u06d4 \u0622\u067e \u0627\u0646\u06af\u0631\u06cc\u0632\u06cc \u06cc\u0627 \u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u06a9\u0686\u06be \u0628\u06be\u06cc \u067e\u0648\u0686\u06be \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4");
-    say("I can book a viewing, find a property, or answer questions about a listing.");
+    say("I can book a visit, find a property, or answer questions about a listing.");
     menu();
   }
 
@@ -373,13 +373,13 @@
       { label: "What features does it have?", go: function () { respondAbout(l, "what features"); } },
       { label: "What's nearby?", go: function () { respondAbout(l, "what is nearby"); } },
       { label: "Is the price fair?", go: function () { respondAbout(l, "is the price fair"); } },
-      { label: "Book a viewing", go: function () { startBooking(l); } },
+      { label: "Book a visit", go: function () { startBooking(l); } },
       { label: "Other properties", go: menu }
     ]);
   }
   function respondAbout(l, t) {
     var a = answerAbout(l, t);
-    if (!a) { say("I don't have that detail for this property. Our team can confirm it when they call. Would you like a viewing?"); }
+    if (!a) { say("I don't have that detail for this property. Our team can confirm it when they call. Would you like a visit?"); }
     else say(a);
     state.focus = l; state.step = "idle";
     askChips(l);
@@ -418,7 +418,7 @@
   function confirm() {
     state.step = "confirm";
     var L = state.lead;
-    say("Please confirm your viewing:\n\u2022 " + L.property.title + ", " + L.property.location + "\n\u2022 " + L.day + " (" + L.date + ") at " + L.slot + "\n\u2022 " + L.name + ", " + L.phone);
+    say("Please confirm your visit:\n\u2022 " + L.property.title + ", " + L.property.location + "\n\u2022 " + L.day + " (" + L.date + ") at " + L.slot + "\n\u2022 " + L.name + ", " + L.phone);
     chips([
       { label: "Confirm booking", go: submit },
       { label: "Change time", go: askDay },
@@ -449,7 +449,7 @@
     }, function () { return { token: null, failed: true }; }).then(function (r) {
       w.done(); state.busy = false;
       var token = r.token || nextToken();
-      say("Your viewing is booked. Your reference is:", "ok", true, function (m) {
+      say("Your visit is booked. Your reference is:", "ok", true, function (m) {
         m.appendChild(make("span", "tok", token));
         m.appendChild(document.createTextNode(L.property.title + "\n" + L.day + " at " + L.slot + "\nWe will call " + L.phone + " to confirm."));
       });
@@ -495,7 +495,7 @@
       case "time":
         var s = parseSlot(t);
         if (s) return pickSlot(s);
-        say("Our viewing slots are " + CONFIG.SLOTS.join(", ") + ". Which works?"); return;
+        say("Our visit slots are " + CONFIG.SLOTS.join(", ") + ". Which works?"); return;
       case "name":
         var nm = text.trim().replace(/\s+/g, " ");
         if (nm.length < 2 || nm.length > 60 || /\d{3,}/.test(nm)) { say("Please type your name."); return; }
@@ -543,7 +543,7 @@
       }, function () { w.done(); say("Sorry, I could not reach our system just now.", "", true); agent(); });
       return;
     }
-    say("I can book a viewing, find a property, answer questions about a listing, or connect you with our team. What would you like?");
+    say("I can book a visit, find a property, answer questions about a listing, or connect you with our team. What would you like?");
     menu();
   }
 

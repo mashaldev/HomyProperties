@@ -207,7 +207,7 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
       '<h1>'+esc(l.title)+'</h1>'+
       '<p class="pd-loc">'+ic(P.pin)+esc(l.location)+'</p>'+
       '<div class="pd-price"><b>'+money(l.price)+(l.period?'<small>/ '+esc(l.period)+'</small>':'')+'</b><span class="pd-tag">'+(rent?"Available now":"Installments available")+'</span></div>'+
-      '<div class="pd-acts"><a class="pd-btn" href="'+enq+'&intent=viewing" data-book="'+esc(full)+'">Book Viewing</a><a class="pd-btn wa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+
+      '<div class="pd-acts"><a class="pd-btn" href="'+enq+'&intent=viewing" data-book="'+esc(full)+'">Book Visit</a><a class="pd-btn wa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+
       '<section class="pd-sec" aria-labelledby="pdOv"><h2 id="pdOv">Overview</h2><ul class="pd-facts">'+
         facts.map(function(f){return '<li>'+ic(f[0])+'<div><small>'+f[1]+'</small><strong>'+esc(f[2])+'</strong></div></li>'}).join("")+
       '</ul></section>'+
@@ -218,7 +218,7 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
       '<div class="pd-stage" id="pdStage" aria-live="polite"></div>'+
       '<ul class="pd-thumbs" id="pdThumbs" aria-label="Property photos and videos"></ul>'+
       '<template id="pdHeartTpl"><button class="pd-heart" id="pdHeart" type="button" aria-pressed="'+isFav+'" aria-label="'+(isFav?"Remove from":"Save to")+' favourites">'+HEART+'</button></template>'+
-      '<div class="pd-help"><b>Want to see it in person?</b> Our team will arrange a viewing at a time that suits you. Call <a href="tel:+923181118989">+92 318 111 8989</a> or <a href="'+enq+'&intent=viewing" data-book="'+esc(full)+'">book a viewing</a>.</div>'+
+      '<div class="pd-help"><b>Want to see it in person?</b> Our team will arrange a viewing at a time that suits you. Call <a href="tel:+923181118989">+92 318 111 8989</a> or <a href="'+enq+'&intent=viewing" data-book="'+esc(full)+'">book a visit</a>.</div>'+
     '</aside>'+
   '</div>';
 

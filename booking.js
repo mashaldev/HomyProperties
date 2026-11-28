@@ -185,7 +185,7 @@
   function render(){
     var h='<button class="hb-x" type="button" data-close aria-label="Close booking window">&times;</button>';
     if(S.step==="pick"){
-      h+='<h2 id="hbTitle">Book a viewing</h2><p class="hb-for">'+(S.label?'For <b>'+esc(S.label)+'</b>':'Choose a day and time that suits you.')+'</p>'+
+      h+='<h2 id="hbTitle">Book a visit</h2><p class="hb-for">'+(S.label?'For <b>'+esc(S.label)+'</b>':'Choose a day and time that suits you.')+'</p>'+
          '<div class="hb-two">'+calendarHTML()+slotsHTML()+'</div>'+
          '<div class="hb-foot"><button class="hb-btn" type="button" data-go="details"'+(S.date&&S.time?"":" disabled")+'>Continue</button></div>';
     }else if(S.step==="details"){
