@@ -339,6 +339,7 @@ html.cmp-lock{overflow:hidden}
 .pj-photo{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#dcebfa;box-shadow:0 18px 44px rgba(30,95,168,.16)}
 .pj-photo img{display:block;width:100%;height:auto}
 .pj-photo.pasban{max-width:480px;width:100%;justify-self:center}
+.pj-cut{display:block;width:100%;max-width:560px;height:auto;justify-self:center;align-self:center}
 .pj-photo figcaption{position:absolute;left:14px;bottom:14px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.93);font-size:13.5px;font-weight:600;color:#17427a}
 .pj-facts{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .pj-facts li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -454,11 +455,12 @@ html.cmp-lock{overflow:hidden}
 .pp .pj-copy{align-self:center}
 .pp .pj-photo{position:relative;border-radius:0;box-shadow:none;min-height:340px;background:#dfe6ee}
 .pp .pj-photo img{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover}
-.pp .pj-photo.pasban{max-width:none;justify-self:stretch}
+.pp .pj-photo.pasban{max-width:560px;width:100%;min-height:0;justify-self:center;align-self:center;aspect-ratio:630/740}
+.pp .pj-photo.pasban img{object-position:center bottom}
 .pp .pj-photo figcaption{border-radius:0}
 @media (max-width:900px){
   .pp .pj-photo{min-height:0;aspect-ratio:4/3}
-  .pp .pj-photo.pasban{max-width:none;aspect-ratio:4/5}
+  .pp .pj-photo.pasban{max-width:480px;aspect-ratio:630/740}
 }
 
 /* Blue torn-paper notes (Properties facts + How It Works FAQ link) */
