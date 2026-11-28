@@ -1,23 +1,56 @@
-/* Homy Bot: books visits inside the chat, answers questions about a listing and captures the lead.
+/* Homy Bot: books visits inside the chat, answers questions about a listing, runs a guided budget search
+   and captures leads for the CRM (Automation 1).
    Drop-in: <script src="homy-chat.js" defer></script> before </body> on every page.
-   Reads HOMY_LISTINGS (index.html inline list or listings-data.js).
+   Reads HOMY_LISTINGS (index.html inline list or listings-data.js). Each listing may carry
+   status: "Available" | "Reserved" | "Sold" (from inventory). The bot only lists and books Available units.
 
-   n8n: set WEBHOOK below (or window.HOMY_CHAT_WEBHOOK before this script loads).
-   The widget POSTs JSON: { event:"viewing_booked", lead:{...} } on booking and
-   { event:"message", text, context } for questions it cannot answer itself.
-   n8n may reply { token:"HOMY-0042" } for the booking and { reply:"..." } for messages.
-   With no webhook set it runs in demo mode (local token, no lead sent). */
+   n8n: set CONFIG.WEBHOOK (or window.HOMY_CHAT_WEBHOOK before this script loads).
+   The widget POSTs JSON { event, lead:{...} } for these events:
+     viewing_booked  a visit was booked (reply { token:"..." } with the POS queue token; no token = none shown)
+     lead_captured   saved search / budget search lead (name, phone, consent, budget, area, property_type)
+     handoff         "Talk to an agent": same lead fields + lead.context { property, search, last_questions }
+     opt_out         visitor typed STOP / unsubscribe: put lead.phone on the do-not-contact list
+   and { event:"message", text, context } for questions it cannot answer (reply { reply:"..." }).
+   Every lead carries: name, phone, email (null), budget, area, property_type, property_id, property,
+   interest (Buy | Rent | Installment), source ("Chatbot"), consent (true/false), consent_date, consent_source.
+   With no webhook set nothing is sent: the bot tells the visitor to call or WhatsApp instead. */
 (function () {
   "use strict";
   var CONFIG = {
     WEBHOOK: window.HOMY_CHAT_WEBHOOK || "",   /* e.g. "https://YOUR-N8N/webhook/homy-chat" */
     WHATSAPP: "https://wa.me/923181118989",
     PHONE: "+92 318 111 8989",
+    PRIVACY_URL: "privacy-policy.html",
     OPEN_DAYS: [6, 0, 1, 2, 3, 4],             /* Sat-Thu; Friday (5) closed */
-    SLOTS: ["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM"]
+    SLOTS: ["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM"],
+    /* budget chips for the guided search (client content: replace with the approved ranges) */
+    BUDGETS: {
+      buy:  [{ label: "Under 3 Crore", max: 30000000 }, { label: "Under 5 Crore", max: 50000000 }, { label: "Under 8 Crore", max: 80000000 }, { label: "Under 10 Crore", max: 100000000 }],
+      rent: [{ label: "Under 1 Lakh", max: 100000 }, { label: "Under 2 Lakh", max: 200000 }, { label: "Under 4 Lakh", max: 400000 }]
+    }
+  };
+  /* wording the client can edit without touching the logic */
+  var SCRIPT = {
+    welcome: "Assalam o Alaikum! I'm Homy Bot, here to help.\nAsk me anything in English or Urdu.\n\u0645\u06cc\u06ba \u06c1\u0648\u0645\u06cc \u0628\u0648\u0679 \u06c1\u0648\u06ba\u060c \u0645\u062f\u062f \u06a9\u06d2 \u0644\u06cc\u06d2 \u062d\u0627\u0636\u0631 \u06c1\u0648\u06ba\u06d4 \u0622\u067e \u0627\u0646\u06af\u0631\u06cc\u0632\u06cc \u06cc\u0627 \u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u06a9\u0686\u06be \u0628\u06be\u06cc \u067e\u0648\u0686\u06be \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4",
+    welcome2: "I can book a visit, find a property, or answer questions about a listing.",
+    consent: "I agree to receive property updates from Homy Properties by WhatsApp, SMS or email. Reply STOP anytime to unsubscribe.",
+    consentYes: "Yes, I agree",
+    consentNo: "No, thanks",
+    consentThanks: "Thank you. You will receive property updates, and you can reply STOP anytime.",
+    consentDeclined: "No problem. We will only use your details for this request.",
+    hours: "Our team is available Sat\u2013Thu, 9 AM to 6 PM.",
+    agentAsk: "I can pass your details to an agent, or you can call or WhatsApp us.",
+    handoffDone: "Thank you, {name}. An agent will contact you shortly.",
+    leadDone: "Thank you, {name}. We have saved your request and our team will be in touch.",
+    saveSearch: "I can save your search and have our team contact you when a match comes up. I will ask for your name, phone and your consent to receive updates.",
+    noMatch: "I could not find a close match. Try another area or budget, or talk to our team.",
+    teamConfirm: "Our team can confirm it when they call. Would you like a visit?",
+    sendFailed: "I could not send this to our team just now, so it has not been recorded.",
+    optOutDone: "Done. You are unsubscribed and will not receive property updates or campaign messages from us. We will still answer enquiries you send us.",
+    notSure: "I'm not sure about that. Would you like to talk to our team?",
+    fallback: "I can book a visit, find a property, answer questions about a listing, or connect you with our team. What would you like?"
   };
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  var SEQ_KEY = "homy:chat-seq";
 
   function listings() { return (typeof HOMY_LISTINGS !== "undefined" && HOMY_LISTINGS) || []; }
 
@@ -106,7 +139,7 @@
 
   var STOP = /^(a|an|the|ghar|house|flat|in|mein|me|ka|ki|ke|ko|to|see|dekhna|dekh|view|viewing|book|visit|want|i|chahiye|chahta|chahti|hai|hain|for|aur|or|and|town|phase|bed|beds|bedroom|marla|budget|tak|under|near|sale|rent|rental|area|with|within|mujhe|apni|apna|koi|kuch|show|find|looking|need)$/;
   /* score listings against free text; returns best-first array */
-  function matchListings(text, ignoreBudget) {
+  function matchListings(text, ignoreBudget, includeAll) {
     var t = text.toLowerCase(), words = t.split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !STOP.test(w); });
     var wantRent = /\b(rent|rental|kiraya|kiray)\b/.test(t);
     var kw = [
@@ -121,7 +154,7 @@
     var marla = t.match(/\b(\d+)\s*marla\b/);
     var budget = parseBudget(t);
     var cities = ["islamabad", "rawalpindi", "lahore"];
-    return listings().map(function (l) {
+    return (includeAll ? listings() : listings().filter(isAvail)).map(function (l) {
       var s = 0, hay = (l.title + " " + l.location + " " + l.id).toLowerCase();
       words.forEach(function (w) { if (hay.indexOf(w) > -1) s += 2; });
       kw.forEach(function (k) { if (k[0].test(t) && k[1](l)) s += 2; });
@@ -137,14 +170,6 @@
       .sort(function (a, b) { return b.s - a.s; })
       .filter(function (x, i, arr) { return x.s >= arr[0].s * 0.4; })
       .map(function (x) { return x.l; });
-  }
-
-  function nextToken() {
-    var n = 0;
-    try { n = parseInt(localStorage.getItem(SEQ_KEY) || "0", 10) || 0; } catch (e) {}
-    n++;
-    try { localStorage.setItem(SEQ_KEY, String(n)); } catch (e) {}
-    return "HOMY-" + ("000" + n).slice(-4);
   }
 
   /* ---------- UI ---------- */
@@ -174,6 +199,8 @@
     ".hc-chip{border:1px solid var(--b);background:#fff;color:var(--b);padding:9px 14px;border-radius:999px;font:500 14.5px/1.2 inherit;font-family:inherit;cursor:pointer;text-align:left}" +
     ".hc-chip:hover{background:var(--b);color:#fff}" +
     ".hc-card{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14.5px;color:var(--grey);max-width:92%}" +
+    ".hc-card a{color:var(--b);font-weight:600;font-size:13.5px;text-decoration:none}.hc-card a:hover{text-decoration:underline}" +
+    ".hc-m a{color:var(--b);font-weight:600}" +
     ".hc-card b{display:block;color:var(--navy);font-size:15.5px}.hc-card em{font-style:normal;color:var(--b);font-weight:600}" +
     ".hc-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}" +
     ".hc-in{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:400 15.5px/1.2 inherit;font-family:inherit;color:var(--navy);outline:none;min-width:0}.hc-in:focus{border-color:var(--b);box-shadow:0 0 0 3px rgba(30,95,168,.15)}" +
@@ -193,7 +220,7 @@
 
   var MASCOT = "<svg class=\"hc-mascot\" viewBox=\"0 0 100 96\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(0,3)\"><g class=\"hc-ant\"><line x1=\"50\" y1=\"14\" x2=\"50\" y2=\"8\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle class=\"hc-antdot\" cx=\"50\" cy=\"6.5\" r=\"3.6\" fill=\"#7DF2E8\"/></g><rect x=\"22\" y=\"44\" width=\"56\" height=\"42\" rx=\"10\" fill=\"#fff\"/><path d=\"M13 49 L50 15 L87 49 Z\" fill=\"#2EC4B6\" stroke=\"#2EC4B6\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M27 46 L50 25 L73 46\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"30\" cy=\"75\" r=\"4\" fill=\"#2EC4B6\" fill-opacity=\".4\"/><circle cx=\"70\" cy=\"75\" r=\"4\" fill=\"#2EC4B6\" fill-opacity=\".4\"/><g class=\"hc-eyes\"><ellipse cx=\"38.5\" cy=\"65\" rx=\"4.6\" ry=\"5.6\" fill=\"#1E5FA8\"/><ellipse cx=\"61.5\" cy=\"65\" rx=\"4.6\" ry=\"5.6\" fill=\"#1E5FA8\"/><circle cx=\"40.2\" cy=\"62.8\" r=\"1.7\" fill=\"#fff\"/><circle cx=\"63.2\" cy=\"62.8\" r=\"1.7\" fill=\"#fff\"/></g><path d=\"M43 75 Q50 81.5 57 75\" fill=\"none\" stroke=\"#1E5FA8\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><g class=\"hc-arm\"><path d=\"M77 73 Q87 73 90 63\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"60.5\" r=\"4.8\" fill=\"#fff\"/></g></g></svg>";
 
-  var el = {}, state = { step: "idle", lead: {}, open: false, greeted: false, busy: false, focus: null };
+  var el = {}, state = { step: "idle", lead: {}, open: false, greeted: false, busy: false, focus: null, search: null, known: {}, history: [], installment: false, flow: null };
 
   function make(tag, cls, text) {
     var n = document.createElement(tag);
@@ -255,7 +282,10 @@
     c.appendChild(make("b", null, l.title));
     c.appendChild(document.createTextNode(l.location + " \u00b7 " + l.area + (l.beds ? " \u00b7 " + l.beds + " beds" : "")));
     c.appendChild(document.createElement("br"));
-    c.appendChild(make("em", null, priceText(l)));
+    c.appendChild(make("em", null, priceText(l) + (isAvail(l) ? "" : " \u00b7 " + status(l))));
+    c.appendChild(document.createElement("br"));
+    var a = make("a", null, "View property"); a.href = pageUrl(l);
+    c.appendChild(a);
     el.log.appendChild(c);
   }
   /* ---------- Urdu script -> Roman keywords, so the same matching works for both ---------- */
@@ -319,7 +349,7 @@
       out.push(f.length ? "Features: " + f.join(", ") + "." : "I don't have a features list for this property yet.");
     }
     if (/install?ment|down ?payment|advance|kist|kisht|payment plan|mortgage|loan/.test(t))
-      out.push("Payment and instalment plans depend on the owner. Our team will share the exact options when they call. Would you like to book a visit?");
+      out.push("On selected properties you can pay in installments. Business Square units are booked with a small amount, then paid over 18 monthly installments with the balance on possession. Pasban Business Centre offices start from PKR 80 lac on a 2-year plan. Our team will confirm the plan for this property in writing. Would you like an agent to contact you?");
     if (/price|cost|qeemat|kitna|kitni|rate|how much|rent|kiraya/.test(t) && !/installment|instalment/.test(t)) out.push(l.title + " is " + priceText(l) + ".");
     if (/fair|reasonable|expensive|cheap|overpriced|costly|worth|good (price|deal)|value for money|sasta|sasti|mehng|mahng/.test(t) && window.HomyFairPrice) out.push(window.HomyFairPrice.answer(l));
     var asking = QWORDS.test(t) || t.split(/\s+/).length <= 4;
@@ -331,32 +361,154 @@
   }
 
   /* ---------- conversation ---------- */
+  var QWORDS = /\?|^(does|do|is|are|what|how|where|which|can|any|kya|kitna|kitni|kahan)\b|\b(kya|kitna|kitni|kahan)\b/;
+  var OPTOUT = /^\s*(stop|unsubscribe|opt[\s-]?out|band kar ?(o|do)|band kro|\u0628\u0646\u062f \u06a9\u0631\u0648)\s*[.!]*\s*$/i;
+  var CITIES = [{ k: "islamabad", v: "Islamabad" }, { k: "rawalpindi", v: "Rawalpindi" }, { k: "lahore", v: "Lahore" }];
+
+  function status(l) { return l.status || "Available"; }
+  function isAvail(l) { return status(l) === "Available"; }
+  function availableList() { return listings().filter(isAvail); }
+  function propInfo(l) {
+    return { id: l.id, title: l.title, location: l.location, price: l.price, period: l.period || null, type: l.type, rental: isRental(l), status: status(l) };
+  }
+  function pageUrl(l) { return "property.html?id=" + encodeURIComponent(l.id); }
+
+  /* the structured search: every filter is optional; only Available units are returned */
+  function searchListings(c) {
+    var a = c.area ? String(c.area).toLowerCase() : "";
+    return availableList().filter(function (l) {
+      if (c.rent != null && c.rent !== isRental(l)) return false;
+      if (c.type && l.type !== c.type) return false;
+      if (c.budget && l.price > c.budget) return false;
+      if (a && l.location.toLowerCase().indexOf(a) < 0) return false;
+      return true;
+    }).sort(function (x, y) { return x.price - y.price; });
+  }
+  function searchFromText(t) {
+    var type = /\b(commercial|office|shop|showroom|retail)\b/.test(t) ? "commercial" : /\b(residential|ghar|house|home|apartment|flat|villa|bed|marla)\b/.test(t) ? "residential" : null, area = null;
+    CITIES.forEach(function (c) { if (t.indexOf(c.k) > -1) area = c.v; });
+    return { rent: /\b(rent|rental|kiraya|kiray)\b/.test(t), type: type, budget: parseBudget(t), area: area };
+  }
+  function parseAmount(t, rent) {
+    var b = parseBudget(t);
+    if (b) return b;
+    var n = t.replace(/,/g, "").match(/\b(\d{4,9})\b/);
+    return n && rent ? parseInt(n[1], 10) : null;
+  }
+  function budgetLabel(c) { return c.budget ? money(c.budget) : "any budget"; }
+
   function menu() {
-    state.step = "idle"; state.lead = {}; state.focus = null;
+    state.step = "idle"; state.lead = {}; state.focus = null; state.search = null; state.installment = false; state.flow = null;
     chips([
       { label: "Book a visit", go: startBooking },
-      { label: "Find a property", go: function () { say("Tell me what you are looking for, for example \"3 bed apartment in Bahria Town\" or \"office in Blue Area under 10 crore\". Roman Urdu and Urdu work too."); state.step = "search"; } },
+      { label: "Find a property", go: startSearch },
       { label: "Ask about a property", go: startAsk },
       { label: "Talk to an agent", go: agent }
     ]);
   }
-  function agent() {
-    say("Our team is available Sat\u2013Thu, 9 AM to 6 PM.\nCall " + CONFIG.PHONE + " or chat on WhatsApp: " + CONFIG.WHATSAPP);
-    menu();
-  }
   function greet() {
     if (state.greeted) return; state.greeted = true;
-    say("Assalam o Alaikum! I'm Homy Bot, here to help.\nAsk me anything in English or Urdu.\n\u0645\u06cc\u06ba \u06c1\u0648\u0645\u06cc \u0628\u0648\u0679 \u06c1\u0648\u06ba\u060c \u0645\u062f\u062f \u06a9\u06d2 \u0644\u06cc\u06d2 \u062d\u0627\u0636\u0631 \u06c1\u0648\u06ba\u06d4 \u0622\u067e \u0627\u0646\u06af\u0631\u06cc\u0632\u06cc \u06cc\u0627 \u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u06a9\u0686\u06be \u0628\u06be\u06cc \u067e\u0648\u0686\u06be \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4");
-    say("I can book a visit, find a property, or answer questions about a listing.");
+    say(SCRIPT.welcome);
+    say(SCRIPT.welcome2);
     menu();
   }
+  function failMsg() {
+    say(SCRIPT.sendFailed + "\nCall " + CONFIG.PHONE + " or WhatsApp us: " + CONFIG.WHATSAPP);
+  }
 
+  /* ---- sending to n8n: events viewing_booked, lead_captured, handoff, opt_out ---- */
+  function deliver(event, lead) {
+    if (!CONFIG.WEBHOOK) {
+      try { console.info("[Homy Bot] CONFIG.WEBHOOK is empty, nothing was sent:", event, lead); } catch (e) {}
+      return Promise.resolve({ ok: false, offline: true });
+    }
+    return post({ event: event, lead: lead }).then(function (res) {
+      return { ok: true, token: res && res.token ? String(res.token) : null };
+    }, function () { return { ok: false }; });
+  }
+  function buildLead(kind) {
+    var L = state.lead, S = state.search || {}, p = L.property || null;
+    var interest = state.installment ? "Installment" : p ? (p.rental ? "Rent" : "Buy") : S.rent === true ? "Rent" : S.rent === false ? "Buy" : null;
+    var lead = {
+      name: L.name, phone: L.phone, email: null,
+      budget: S.budget || null,
+      area: S.area || (p ? p.location : null),
+      property_type: S.type || (p ? p.type : null),
+      property_id: p ? p.id : null,
+      property: p,
+      interest: interest,
+      source: "Chatbot",
+      consent: L.consent === true,
+      consent_date: L.consent_date || null,
+      consent_source: "chatbot",
+      page: location.pathname,
+      submitted_at: new Date().toISOString()
+    };
+    if (kind === "viewing_booked") { lead.viewing_date = L.date; lead.viewing_day = L.day; lead.viewing_slot = L.slot; }
+    if (kind === "handoff") lead.context = { property: p, search: state.search || null, last_questions: state.history.slice(-3) };
+    return lead;
+  }
+
+  /* ---- guided budget search ---- */
+  function startSearch() {
+    state.search = {}; state.step = "intent";
+    say("Let's find your property. Are you looking to buy or rent?");
+    chips([{ label: "Buy", go: function () { setIntent(false); } }, { label: "Rent", go: function () { setIntent(true); } }]);
+  }
+  function setIntent(rent) {
+    state.search.rent = rent; state.step = "type";
+    say("What type of property?");
+    chips([
+      { label: "Residential", go: function () { setType("residential"); } },
+      { label: "Commercial", go: function () { setType("commercial"); } },
+      { label: "Any type", go: function () { setType(null); } }
+    ]);
+  }
+  function setType(t) {
+    state.search.type = t; state.step = "budget";
+    var ranges = state.search.rent ? CONFIG.BUDGETS.rent : CONFIG.BUDGETS.buy;
+    say("What is your budget? Pick a range or type an amount, for example \"2 crore\"" + (state.search.rent ? " or \"80000\"." : "."));
+    chips(ranges.map(function (r) { return { label: r.label, go: function () { setBudget(r.max); } }; })
+      .concat([{ label: "No limit", go: function () { setBudget(null); } }]));
+  }
+  function setBudget(b) {
+    state.search.budget = b; state.step = "area";
+    say("Any preferred area? This is optional.");
+    chips(CITIES.map(function (c) { return { label: c.v, go: function () { setArea(c.v); } }; })
+      .concat([{ label: "Any area", go: function () { setArea(null); } }]));
+  }
+  function setArea(a) { state.search.area = a; runSearch(); }
+  function runSearch() {
+    var S = state.search; state.step = "idle";
+    var found = searchListings(S), what = (S.type || "") + (S.rent ? " rental" : " property");
+    if (found.length) return showResults(found, "Here are available " + what.trim() + " options within " + budgetLabel(S) + (S.area ? " in " + S.area : "") + ":");
+    var near = searchListings({ rent: S.rent, type: S.type, area: S.area }).slice(0, 2);
+    if (!near.length && S.area) near = searchListings({ rent: S.rent, type: S.type }).slice(0, 2);
+    say("Nothing available matches " + budgetLabel(S) + (S.area ? " in " + S.area : "") + " right now.");
+    if (near.length) { say("The closest available options are:"); near.forEach(card); }
+    say(SCRIPT.saveSearch);
+    chips(near.map(function (l) { return { label: "Ask or book: " + l.title, go: function () { focusOn(l); } }; })
+      .concat([{ label: "Save my search", go: function () { startCapture("lead_captured"); } }, { label: "Talk to an agent", go: agent }]));
+  }
+  function showResults(found, intro) {
+    if (!found.length) {
+      say(SCRIPT.noMatch);
+      chips([{ label: "Save my search", go: function () { startCapture("lead_captured"); } }, { label: "Browse all listings", go: function () { location.href = "listings.html"; } }, { label: "Talk to an agent", go: agent }]);
+      return;
+    }
+    say(intro || "Here is what I found:");
+    var top = found.slice(0, 3);
+    top.forEach(card);
+    chips(top.map(function (l) { return { label: "Ask or book: " + l.title, go: function () { focusOn(l); } }; })
+      .concat([{ label: "Save this search", go: function () { startCapture("lead_captured"); } }, { label: "See all listings", go: function () { location.href = "listings.html"; } }]));
+  }
+
+  /* ---- property questions ---- */
   function propertyChips(cb) {
-    chips(listings().slice(0, 6).map(function (l) {
+    chips(availableList().slice(0, 6).map(function (l) {
       return { label: l.title + " \u2013 " + l.location.split(",")[0], go: function () { cb(l); } };
     }));
   }
-
   function startAsk() {
     state.step = "askprop";
     say("Which property would you like to ask about? Pick one or type its name or area.");
@@ -365,7 +517,8 @@
   function focusOn(l) {
     state.focus = l; state.step = "idle";
     card(l);
-    say("Ask me anything about it, for example \"Is it near a school?\" or \"What features does it have?\"");
+    if (!isAvail(l)) say("This property is currently " + status(l) + ". You can still ask about it, but I can't book a visit for it.");
+    else say("Ask me anything about it, for example \"Is it near a school?\" or \"What features does it have?\"");
     askChips(l);
   }
   function askChips(l) {
@@ -379,21 +532,36 @@
   }
   function respondAbout(l, t) {
     var a = answerAbout(l, t);
-    if (!a) { say("I don't have that detail for this property. Our team can confirm it when they call. Would you like a visit?"); }
+    if (!a) say("I don't have that detail for this property. " + SCRIPT.teamConfirm);
     else say(a);
     state.focus = l; state.step = "idle";
     askChips(l);
   }
 
+  /* a Reserved or Sold unit cannot be booked: say so and offer similar Available ones */
+  function unavailable(l) {
+    var alt = availableList().filter(function (x) { return x.id !== l.id && isRental(x) === isRental(l) && x.type === l.type; })
+      .sort(function (a, b) { return Math.abs(a.price - l.price) - Math.abs(b.price - l.price); }).slice(0, 2);
+    state.step = "idle"; state.lead = {};
+    say(l.title + " is currently " + status(l) + ", so I can't book a visit for it.");
+    if (!alt.length) { say("Would you like to see other properties or talk to our team?"); return menu(); }
+    say("These similar properties are available:");
+    alt.forEach(card);
+    chips(alt.map(function (x) { return { label: "Book: " + x.title, go: function () { startBooking(x); } }; }).concat([{ label: "Talk to an agent", go: agent }]));
+  }
+
+  /* ---- booking ---- */
   function startBooking(prefilled) {
-    state.lead = {};
+    state.lead = {}; state.flow = "viewing_booked";
     if (prefilled && prefilled.id) return pickProperty(prefilled);
     state.step = "property";
     say("Which property would you like to see? Pick one or type its name or area.");
     propertyChips(pickProperty);
   }
   function pickProperty(l) {
-    state.lead.property = { id: l.id, title: l.title, location: l.location, price: l.price, period: l.period || null };
+    if (!isAvail(l)) return unavailable(l);
+    state.flow = "viewing_booked";
+    state.lead = { property: propInfo(l) };
     state.step = "day";
     card(l);
     askDay();
@@ -409,12 +577,50 @@
     say("What time on " + d.label + "?");
     chips(CONFIG.SLOTS.map(function (s) { return { label: s, go: function () { pickSlot(s); } }; }));
   }
-  function pickSlot(s) {
-    state.lead.slot = s;
-    state.step = "name";
-    say("Great. May I have your name?");
+  function pickSlot(s) { state.lead.slot = s; askName(); }
+
+  /* ---- name -> phone -> consent, shared by booking, saved searches and agent hand-off ---- */
+  function startCapture(kind, opts) {
+    var prop = (opts && opts.property) || state.focus;
+    state.flow = kind;
+    state.lead = { property: prop ? propInfo(prop) : (state.lead && state.lead.property) || null };
+    askName();
   }
-  function askPhone() { state.step = "phone"; say("Thanks, " + state.lead.name + ". What is your phone number? Our agent will call to confirm.\n(e.g. 0300 1234567)"); }
+  function askName() {
+    var k = state.known;
+    if (k.name && k.phone) {
+      state.lead.name = k.name; state.lead.phone = k.phone;
+      if (k.consent !== undefined) { state.lead.consent = k.consent; state.lead.consent_date = k.consent_date; }
+      return afterContact();
+    }
+    state.step = "name";
+    say(state.flow === "viewing_booked" ? "Great. May I have your name?" : "May I have your name so our team can reach you?");
+  }
+  function askPhone() {
+    state.step = "phone";
+    say("Thanks, " + state.lead.name + ". What is your phone number? Our agent will use it to contact you.\n(e.g. 0300 1234567)");
+  }
+  function afterContact() {
+    if (state.lead.consent === undefined) return askConsent();
+    proceed();
+  }
+  function askConsent() {
+    state.step = "consent";
+    say(SCRIPT.consent, "", false, function (m) {
+      m.appendChild(document.createElement("br"));
+      var a = make("a", null, "Privacy Policy"); a.href = CONFIG.PRIVACY_URL; a.target = "_blank"; a.rel = "noopener";
+      m.appendChild(a);
+    });
+    chips([{ label: SCRIPT.consentYes, go: function () { setConsent(true); } }, { label: SCRIPT.consentNo, go: function () { setConsent(false); } }]);
+  }
+  function setConsent(v) {
+    var L = state.lead, k = state.known;
+    L.consent = v; L.consent_date = new Date().toISOString();
+    k.consent = v; k.consent_date = L.consent_date;
+    say(v ? SCRIPT.consentThanks : SCRIPT.consentDeclined);
+    proceed();
+  }
+  function proceed() { if (state.flow === "viewing_booked") confirm(); else finishCapture(); }
   function confirm() {
     state.step = "confirm";
     var L = state.lead;
@@ -438,55 +644,106 @@
 
   function submit() {
     if (state.busy) return; state.busy = true;
-    var L = state.lead;
-    var lead = {
-      name: L.name, phone: L.phone, property: L.property, viewing_date: L.date, viewing_day: L.day, viewing_slot: L.slot,
-      source: "website-chatbot", page: location.pathname, submitted_at: new Date().toISOString()
-    };
+    var L = state.lead, lead = buildLead("viewing_booked");
+    state.known.name = L.name; state.known.phone = L.phone;
     var w = wait();
-    post({ event: "viewing_booked", lead: lead }).then(function (res) {
-      return { token: res && res.token };
-    }, function () { return { token: null, failed: true }; }).then(function (r) {
+    deliver("viewing_booked", lead).then(function (r) {
       w.done(); state.busy = false;
-      var token = r.token || nextToken();
-      say("Your visit is booked. Your reference is:", "ok", true, function (m) {
-        m.appendChild(make("span", "tok", token));
-        m.appendChild(document.createTextNode(L.property.title + "\n" + L.day + " at " + L.slot + "\nWe will call " + L.phone + " to confirm."));
-      });
-      if (r.failed) say("Note: I could not reach our booking system just now, so please keep your reference. You can also WhatsApp us: " + CONFIG.WHATSAPP);
-      try { window.dispatchEvent(new CustomEvent("homy:viewing-booked", { detail: { token: token, lead: lead } })); } catch (e) {}
-      state.step = "idle"; state.lead = {};
-      chips([{ label: "Find another property", go: function () { say("What are you looking for?"); state.step = "search"; } }, { label: "I'm done", go: function () { say("Thank you! See you soon."); } }]);
+      if (!r.ok) {
+        failMsg();
+      } else if (r.token) {
+        /* a token is shown only when the POS issued one */
+        say("Your visit is booked. Your reference is:", "ok", true, function (m) {
+          m.appendChild(make("span", "tok", r.token));
+          m.appendChild(document.createTextNode(L.property.title + "\n" + L.day + " at " + L.slot + "\nWe will call " + L.phone + " to confirm."));
+        });
+      } else {
+        say("Request received. We will confirm your visit shortly.\n" + L.property.title + "\n" + L.day + " at " + L.slot + "\nWe will call " + L.phone + ".", "ok", true);
+      }
+      if (r.ok) { try { window.dispatchEvent(new CustomEvent("homy:viewing-booked", { detail: { token: r.token, lead: lead } })); } catch (e) {} }
+      state.step = "idle"; state.lead = {}; state.flow = null;
+      chips([{ label: "Find another property", go: startSearch }, { label: "I'm done", go: function () { say("Thank you! See you soon."); } }]);
     });
   }
 
-  function showResults(found, intro) {
-    if (!found.length) {
-      say("I could not find a close match. Try another area or budget, or talk to our team.");
-      chips([{ label: "Browse all listings", go: function () { location.href = "listings.html"; } }, { label: "Talk to an agent", go: agent }]);
-      return;
-    }
-    say(intro || "Here is what I found:");
-    var top = found.slice(0, 3);
-    top.forEach(card);
-    chips(top.map(function (l) { return { label: "Ask or book: " + l.title, go: function () { focusOn(l); } }; })
-      .concat([{ label: "See all listings", go: function () { location.href = "listings.html"; } }]));
+  /* saved search / agent hand-off: lead_captured and handoff events */
+  function finishCapture() {
+    if (state.busy) return; state.busy = true;
+    var kind = state.flow, L = state.lead, lead = buildLead(kind);
+    state.known.name = L.name; state.known.phone = L.phone;
+    var w = wait();
+    deliver(kind, lead).then(function (r) {
+      w.done(); state.busy = false;
+      if (!r.ok) failMsg();
+      else if (kind === "handoff") { say(SCRIPT.handoffDone.replace("{name}", L.name)); say("Need us sooner? Call " + CONFIG.PHONE + " or WhatsApp: " + CONFIG.WHATSAPP); }
+      else say(SCRIPT.leadDone.replace("{name}", L.name));
+      try { window.dispatchEvent(new CustomEvent("homy:lead-captured", { detail: { event: kind, lead: lead } })); } catch (e) {}
+      state.step = "idle";
+      menu();
+    });
+  }
+  function agent() {
+    say(SCRIPT.hours + "\n" + SCRIPT.agentAsk);
+    chips([
+      { label: "Have an agent contact me", go: function () { startCapture("handoff"); } },
+      { label: "Call or WhatsApp", go: function () { say("Call " + CONFIG.PHONE + " or chat on WhatsApp: " + CONFIG.WHATSAPP); menu(); } }
+    ]);
   }
 
-  var QWORDS = /\?|^(does|do|is|are|what|how|where|which|can|any|kya|kitna|kitni|kahan)\b|\b(kya|kitna|kitni|kahan)\b/;
+  /* STOP / unsubscribe: tells the CRM to put this person on the do-not-contact list */
+  function optOut() {
+    clearChips();
+    state.flow = null; state.lead = {};
+    if (state.known.phone) return sendOptOut(state.known.phone);
+    state.step = "optphone";
+    say("I'm sorry to see you go. Please type the phone number you gave us so I can stop all messages to it.");
+  }
+  function sendOptOut(phone) {
+    if (state.busy) return; state.busy = true;
+    var now = new Date().toISOString();
+    var lead = { phone: phone, name: state.known.name || null, source: "Chatbot", consent: false, consent_date: now, consent_source: "chatbot", reason: "STOP", page: location.pathname, submitted_at: now };
+    var w = wait();
+    deliver("opt_out", lead).then(function (r) {
+      w.done(); state.busy = false;
+      state.known.consent = false; state.known.consent_date = now;
+      if (r.ok) say(SCRIPT.optOutDone);
+      else say("I could not record that just now. Please WhatsApp us the word STOP at " + CONFIG.WHATSAPP + " and we will stop all messages.");
+      state.step = "idle"; menu();
+    });
+  }
 
   function handle(text) {
     var t = text.toLowerCase();
+    if (/install?ment|kist|kisht|payment plan/.test(t)) state.installment = true;
     if (/^(hi|hello|hey|salam|assalam|aoa|slam)/.test(t) && t.length < 25 && state.step === "idle") { say("Assalam o Alaikum! How can I help you today?"); return menu(); }
-    if (/\b(agent|human|call me|talk to|whatsapp|contact)\b/.test(t)) return agent();
+    if (/\b(agent|human|call me|talk to|whatsapp|contact)\b/.test(t) && state.step !== "name" && state.step !== "phone") return agent();
 
     switch (state.step) {
       case "property":
       case "askprop":
-        var f = matchListings(t), pick = state.step === "askprop" ? focusOn : pickProperty;
+        var f = matchListings(t, false, true), pick = state.step === "askprop" ? focusOn : pickProperty;
         if (f.length === 1) return pick(f[0]);
         if (f.length) { say("Which one do you mean?"); chips(f.slice(0, 3).map(function (l) { return { label: l.title + " \u2013 " + l.location.split(",")[0], go: function () { pick(l); } }; })); return; }
         say("I could not match that. Please pick from the options or tell me the area (e.g. Bahria Town, DHA, Blue Area)."); return;
+      case "intent":
+        if (/rent|kiraya|kiray/.test(t)) return setIntent(true);
+        if (/buy|sale|purchase|kharid|khareed/.test(t)) return setIntent(false);
+        say("Please choose Buy or Rent."); return;
+      case "type":
+        if (/commercial|office|shop|showroom|retail/.test(t)) return setType("commercial");
+        if (/resid|ghar|house|home|apartment|flat|villa/.test(t)) return setType("residential");
+        if (/any|both|koi|all/.test(t)) return setType(null);
+        say("Please choose Residential, Commercial or Any type."); return;
+      case "budget":
+        if (/\b(any|no limit|unlimited|koi|nahi|nahin)\b/.test(t)) return setBudget(null);
+        var bd = parseAmount(t, state.search && state.search.rent);
+        if (bd) return setBudget(bd);
+        say("Please pick a range, or type an amount like \"2 crore\" or \"50 lakh\"."); return;
+      case "area":
+        if (/\b(any|anywhere|koi|no)\b/.test(t)) return setArea(null);
+        var ar = null;
+        CITIES.forEach(function (c) { if (t.indexOf(c.k) > -1) ar = c.v; });
+        return setArea(ar || text.trim().replace(/\s+/g, " ").slice(0, 40));
       case "day":
         var d = parseDay(t);
         if (d === "closed") { say("We are closed on Friday. Please choose another day, Saturday to Thursday."); return; }
@@ -503,23 +760,33 @@
       case "phone":
         var p = normPhone(text);
         if (!p) { say("That doesn't look like a Pakistani mobile number. Please enter it like 0300 1234567 or +92 300 1234567."); return; }
-        state.lead.phone = p; return confirm();
+        state.lead.phone = p; state.known.name = state.lead.name; state.known.phone = p;
+        return afterContact();
+      case "optphone":
+        var op = normPhone(text);
+        if (!op) { say("That doesn't look like a Pakistani mobile number. Please enter it like 0300 1234567."); return; }
+        return sendOptOut(op);
+      case "consent":
+        if (/^(yes|y|ok|okay|agree|i agree|haan|han|ji|theek)\b/.test(t)) return setConsent(true);
+        if (/^(no|nope|nahi|nahin|n)\b/.test(t)) return setConsent(false);
+        say("Please tap \"" + SCRIPT.consentYes + "\" or \"" + SCRIPT.consentNo + "\" (or type yes or no). Choosing No still lets us handle your request."); return;
       case "confirm":
         if (/^(yes|y|ok|okay|confirm|haan|han|ji|theek)/.test(t)) return submit();
         if (/^(no|cancel|nahi|nahin)/.test(t)) { say("No problem, nothing was booked."); return menu(); }
         say("Tap \"Confirm booking\" or type yes to confirm."); return;
     }
 
-    /* idle / search */
+    /* idle */
     var wantsView = /\b(view|viewing|visit|see|book|appointment|dekh|dekhna|dikhao|dikhana|mulaqat)\b/.test(t);
     if (state.focus) {
       if (wantsView) return startBooking(state.focus);
       var a = answerAbout(state.focus, t);
       if (a) { say(a); return askChips(state.focus); }
     }
-    var found = matchListings(t);
+    var found = matchListings(t), every = matchListings(t, false, true);
+    if (every.length && !isAvail(every[0]) && (!found.length || every[0].id !== found[0].id) && !wantsView) return unavailable(every[0]);
     if (wantsView) {
-      if (found.length === 1) return startBooking(found[0]);
+      if (every.length === 1) return startBooking(every[0]);
       if (found.length > 1) return showResults(found.slice(0, 3), "Which one would you like to see?");
       return startBooking();
     }
@@ -527,23 +794,27 @@
       var a2 = answerAbout(found[0], t);
       if (a2) { state.focus = found[0]; card(found[0]); say(a2); return askChips(found[0]); }
     }
-    if (found.length) return showResults(found);
+    if (found.length) { state.search = searchFromText(t); return showResults(found); }
+    var gone = matchListings(t, true, true).filter(function (l) { return !isAvail(l); });
+    if (gone.length) return unavailable(gone[0]);
     var over = parseBudget(t) ? matchListings(t, true) : [];
     if (over.length) {
+      state.search = searchFromText(t);
       say("Nothing matches within " + money(parseBudget(t)) + ", but these are the closest options in that area:");
       var near = over.slice().sort(function (a, b) { return a.price - b.price; }).slice(0, 2);
       near.forEach(card);
-      return chips(near.map(function (l) { return { label: "Ask or book: " + l.title, go: function () { focusOn(l); } }; }).concat([{ label: "Talk to an agent", go: agent }]));
+      say(SCRIPT.saveSearch);
+      return chips(near.map(function (l) { return { label: "Ask or book: " + l.title, go: function () { focusOn(l); } }; }).concat([{ label: "Save my search", go: function () { startCapture("lead_captured"); } }, { label: "Talk to an agent", go: agent }]));
     }
 
     if (CONFIG.WEBHOOK) {
       var w = wait();
       post({ event: "message", text: text, context: { page: location.pathname, step: state.step, property: state.focus || null } }).then(function (res) {
-        w.done(); say((res && res.reply) || "I'm not sure about that. Would you like to talk to our team?", "", true); menu();
+        w.done(); say((res && res.reply) || SCRIPT.notSure, "", true); menu();
       }, function () { w.done(); say("Sorry, I could not reach our system just now.", "", true); agent(); });
       return;
     }
-    say("I can book a visit, find a property, answer questions about a listing, or connect you with our team. What would you like?");
+    say(SCRIPT.fallback);
     menu();
   }
 
@@ -553,6 +824,8 @@
     if (!v || state.busy) return;
     el.input.value = "";
     clearChips(); me(v.slice(0, 500));
+    if (OPTOUT.test(v)) return optOut();
+    if (/^(idle|property|askprop|search|intent|type|budget|area)$/.test(state.step)) { state.history.push(v.slice(0, 200)); if (state.history.length > 10) state.history.shift(); }
     handle(normalizeUrdu(v.slice(0, 500)));
   }
 
@@ -633,6 +906,6 @@
     });
   }
 
-  window.HomyChat = { open: function () { if (el.box) openChat(); }, _t: { answerAbout: answerAbout, normalizeUrdu: normalizeUrdu, parseBudget: parseBudget, normPhone: normPhone, parseDay: parseDay, parseSlot: parseSlot, matchListings: matchListings, money: money } };
+  window.HomyChat = { open: function () { if (el.box) openChat(); }, _t: { answerAbout: answerAbout, normalizeUrdu: normalizeUrdu, parseBudget: parseBudget, normPhone: normPhone, parseDay: parseDay, parseSlot: parseSlot, matchListings: matchListings, money: money, searchListings: searchListings, buildLead: buildLead, state: state, CONFIG: CONFIG } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
