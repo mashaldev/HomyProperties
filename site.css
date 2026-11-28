@@ -455,12 +455,12 @@ html.cmp-lock{overflow:hidden}
 .pp .pj-copy{align-self:center}
 .pp .pj-photo{position:relative;border-radius:0;box-shadow:none;min-height:340px;background:#dfe6ee}
 .pp .pj-photo img{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover}
-.pp .pj-photo.pasban{max-width:560px;width:100%;min-height:0;justify-self:center;align-self:center;aspect-ratio:630/740}
-.pp .pj-photo.pasban img{object-position:center bottom}
+.pp .pj-photo.pasban{max-width:560px;width:100%;min-height:0;justify-self:center;align-self:center;aspect-ratio:624/664;background:transparent}
+.pp .pj-photo.pasban img{object-fit:contain;object-position:center bottom}
 .pp .pj-photo figcaption{border-radius:0}
 @media (max-width:900px){
   .pp .pj-photo{min-height:0;aspect-ratio:4/3}
-  .pp .pj-photo.pasban{max-width:480px;aspect-ratio:630/740}
+  .pp .pj-photo.pasban{max-width:480px;aspect-ratio:624/664}
 }
 
 /* Blue torn-paper notes (Properties facts + How It Works FAQ link) */
