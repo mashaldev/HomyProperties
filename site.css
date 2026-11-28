@@ -461,34 +461,30 @@ html.cmp-lock{overflow:hidden}
   .pp .pj-photo.pasban{max-width:none;aspect-ratio:4/5}
 }
 
-/* Properties page: animated fact blocks (heading left, text right, floating icons) */
-.pr-facts{position:relative;overflow:hidden;background:var(--grey-bg);font-family:"Instrument Sans",system-ui,sans-serif}
-.pr-facts-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-top:72px;padding-bottom:72px}
-.pr-h{margin:0;font-size:clamp(30px,3.6vw,46px);line-height:1.12;font-weight:700;letter-spacing:-.025em;color:var(--b)}
-.pr-p{margin:0;font-size:17px;line-height:1.7;color:var(--grey);max-width:520px}
-.pr-d{position:absolute;width:30px;height:30px;fill:none;stroke:var(--t);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85;animation:prFloat 6s ease-in-out infinite}
-.pr-d.d1{left:24px;top:22px}
-.pr-d.d2{right:24px;top:24px;animation-delay:-1.5s;stroke:var(--b)}
-.pr-d.d3{left:24px;bottom:20px;width:54px;animation-delay:-3s;stroke:var(--b)}
-.pr-d.d4{right:24px;bottom:22px;animation-delay:-4.5s}
-@keyframes prFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(6deg)}}
-.pr-js .pr-rv{opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.pr-js .pr-rv.l{transform:translateX(-36px)}
-.pr-js .pr-rv.r{transform:translateX(36px);transition-delay:.12s}
+/* Blue torn-paper notes (Properties facts + How It Works FAQ link) */
+.pr-facts{position:relative;overflow:hidden;background:#fff;padding:44px 0;font-family:"Instrument Sans",system-ui,sans-serif}
+.paper{box-sizing:border-box;max-width:1080px;margin:0 auto;color:#fff;
+  border:solid transparent;border-width:34px 52px 38px 52px;
+  border-image:url("paper-blue.webp") 46 70 50 70 fill/34px 52px 38px 52px stretch;
+  padding:26px 28px;filter:drop-shadow(0 16px 22px rgba(23,66,122,.22))}
+.paper-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:0}
+.pr-h{margin:0;padding-right:32px;font-size:clamp(26px,3vw,38px);line-height:1.12;font-weight:700;letter-spacing:-.025em;color:#fff}
+.pr-p{margin:0;padding-left:34px;border-left:1px solid rgba(255,255,255,.4);font-size:17px;line-height:1.65;color:rgba(255,255,255,.92)}
+.paper-grid.has-cta{grid-template-columns:minmax(0,1fr) auto;gap:28px}
+.paper-grid.has-cta .pr-p{border:0;padding:0;margin-top:6px}
+.paper .pr-btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 26px;border-radius:99px;background:#fff;color:var(--b);font-weight:700;font-size:15.5px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.paper .pr-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(10,40,80,.28)}
+.pr-js .paper{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.pr-js .pr-facts.in .paper{opacity:1;transform:none}
+.pr-js .pr-rv{opacity:0;transition:opacity .8s ease .15s,transform .8s cubic-bezier(.2,.7,.2,1) .15s}
+.pr-js .pr-rv.l{transform:translateX(-28px)}
+.pr-js .pr-rv.r{transform:translateX(28px);transition-delay:.28s}
 .pr-js .pr-facts.in .pr-rv{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.pr-d{animation:none}}
 @media (max-width:760px){
-  .pr-facts-in{grid-template-columns:1fr;gap:14px;padding-top:64px;padding-bottom:64px}
-  .pr-d{width:24px;height:24px}.pr-d.d3{width:42px}
-}
-
-/* Cut-out building standing on the section edge (same idea as the CEO portrait on About) */
-.pp .pj-stand{padding-bottom:0;overflow:hidden}
-.pp .pj-stand .pj-split{align-items:end}
-.pp .pj-stand .pj-copy{align-self:center;padding-bottom:88px}
-.pp .pj-cut{display:block;width:100%;max-width:520px;height:auto;justify-self:end;margin-bottom:-1px}
-@media (max-width:900px){
-  .pp .pj-stand .pj-split{gap:0}
-  .pp .pj-stand .pj-copy{padding-bottom:36px}
-  .pp .pj-cut{justify-self:center;max-width:420px}
+  .pr-facts{padding:32px 0}
+  .paper{border-width:26px 30px 30px 30px;border-image:url("paper-blue.webp") 46 70 50 70 fill/26px 30px 30px 30px stretch;padding:28px 16px 26px}
+  .paper-grid,.paper-grid.has-cta{grid-template-columns:1fr;gap:12px}
+  .pr-h{padding-right:0}
+  .pr-p{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.4);padding-top:14px}
+  .paper-grid.has-cta .pr-p{border:0;padding:0}
 }

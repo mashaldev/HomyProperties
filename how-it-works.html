@@ -57,9 +57,6 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 .why-card p{margin:0;font-size:15px;line-height:1.6}
 
 /* faq link strip */
-.fq-link{max-width:780px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px 26px;border-radius:16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--t)}
-.fq-link h2{margin:0;font-size:20px;color:#17427a;letter-spacing:-.012em}
-.fq-link p{margin:4px 0 0;font-size:15px;line-height:1.5}
 
 @media (max-width:1000px){.steps{grid-template-columns:repeat(2,1fr);gap:44px 22px}.steps::before{display:none}.why{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){
@@ -101,15 +98,22 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
   </div>
 </section>
 
-<section class="sec alt" aria-labelledby="faqLinkTitle" style="padding:56px 0">
+<section class="pr-facts" aria-labelledby="faqLinkTitle">
   <div class="wrap">
-    <div class="fq-link"><div><h2 id="faqLinkTitle">Questions about the process?</h2><p>Read answers on buying, selling, renting, installments and paperwork.</p></div><a class="btn" href="faq.html">Read the FAQs <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="paper"><div class="paper-grid has-cta"><div><h2 class="pr-h" id="faqLinkTitle" style="padding:0;font-size:clamp(24px,2.6vw,32px)">Questions about the process?</h2><p class="pr-p">Read answers on buying, selling, renting, installments and paperwork.</p></div><a class="pr-btn" href="faq.html">Read the FAQs <span aria-hidden="true">&rarr;</span></a></div></div>
   </div>
 </section>
 
 <div id="siteFooter"></div>
 <script src="nav.js"></script>
 <script src="site.js"></script>
+<script>
+(function(){var els=document.querySelectorAll(".pr-facts");
+if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+document.documentElement.classList.add("pr-js");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.35});
+els.forEach(function(el){io.observe(el)})})();
+</script>
 <script>
 (function(){
   var FLOWS={
