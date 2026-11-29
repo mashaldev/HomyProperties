@@ -206,7 +206,8 @@
       h+='<div class="hb-done"><div class="hb-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
          '<h2 id="hbTitle" style="margin-right:0;margin-bottom:14px">Booking confirmed</h2>'+
          '<p class="hb-note">To ensure the utmost security, your booking token will be shared with <b>'+esc(S.form.contact)+'</b> within 24 hours. If you do not receive it, kindly contact <a href="tel:+923181118989">+92 318 111 8989</a>.</p>'+
-         '<button class="hb-btn" type="button" data-close>Done</button></div>';
+         (window.HomySend&&S.wa?'<p class="hb-note" style="margin-bottom:14px">Want to confirm faster? Send your booking details to our team on WhatsApp.</p><a class="hb-btn" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:10px" target="_blank" rel="noopener" href="'+esc(HomySend.whatsappUrl(S.wa))+'">Send on WhatsApp</a><br>':'')+
+         '<button class="hb-btn line" type="button" data-close>Done</button></div>';
     }
     panel.innerHTML=h;
     var focus = panel.querySelector(S.step==="details"?"#hbName":".hb-day.sel,.hb-day:not(:disabled):not(.pad),.hb-btn,.hb-x");
@@ -234,6 +235,11 @@
     S.token=rec.token;
     if(CONFIG.webhookUrl){
       try{fetch(CONFIG.webhookUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec),keepalive:true}).catch(function(){})}catch(e){}
+    }
+    /* tell the team by email (EmailJS, set up in homy-send.js); the visitor never sees an error from this */
+    S.wa="Hello Homy Properties, I have booked a viewing.\nToken: "+rec.token+"\nProperty: "+(rec.listing||"Not selected")+"\nDate: "+nice(new Date(rec.date+"T00:00:00"))+"\nTime: "+t12(rec.time)+"\nName: "+rec.name+"\nPhone: "+rec.phone+"\nEmail: "+rec.email;
+    if(window.HomySend&&HomySend.emailReady()){
+      HomySend.email({name:rec.name,phone:rec.phone,email:rec.email,topic:"Viewing booking "+rec.token,message:S.wa.replace("Hello Homy Properties, I have booked a viewing.\n","")}).catch(function(){});
     }
     S.step="done";render();
   }

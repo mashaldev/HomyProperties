@@ -59,14 +59,10 @@
 <div id="siteFooter"></div>
 <script src="nav.js"></script>
 <script src="site.js"></script>
+<script src="homy-send.js"></script>
 <script>
 (function(){
-  /* ---------- EmailJS (emailjs.com) ----------
-     1. Create a free account, add an Email Service (Gmail etc.) and an Email Template.
-     2. Paste the three values below. Until you do, "Send message" falls back to opening the visitor's email app.
-     In the template use these variables: {{from_name}} {{phone}} {{from_email}} {{topic}} {{message}} {{page}}
-     and set the template's "To Email" to marketinghomy@gmail.com and "Reply To" to {{from_email}}. */
-  var EMAILJS={serviceId:"",templateId:"",publicKey:""};
+  /* EmailJS keys and the WhatsApp number are now set in homy-send.js (one place for the whole site). */
 
   var $=function(i){return document.getElementById(i)},f=$("cf"),via="wa";
   var TOPICS={buy:"Buying a property",sell:"Selling a property",rent:"Renting a property",viewing:"Booking a visit",details:"Question about a listing",installment:"Installment plan",other:"General enquiry"};
@@ -90,20 +86,15 @@
     var text="Hello Homy Properties,\n\n"+m+"\n\nTopic: "+topic+"\nName: "+name+"\nPhone: "+phone+(mail?"\nEmail: "+mail:"");
     var ok=$("ok");ok.hidden=false;ok.classList.remove("err");
     if(via==="mail"){
-      if(!(EMAILJS.serviceId&&EMAILJS.templateId&&EMAILJS.publicKey)){
+      if(!HomySend.emailReady()){
         /* EmailJS not set up yet: open the visitor's email app instead */
         ok.textContent="Opening your email app…";
-        location.href="mailto:marketinghomy@gmail.com?subject="+encodeURIComponent("Enquiry: "+topic)+"&body="+encodeURIComponent(text);
+        location.href=HomySend.mailtoUrl("Enquiry: "+topic,text);
         return;
       }
       var btn=$("cSend"),label=btn.textContent;
       btn.disabled=true;btn.textContent="Sending…";ok.textContent="Sending your message…";
-      fetch("https://api.emailjs.com/api/v1.0/email/send",{
-        method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({service_id:EMAILJS.serviceId,template_id:EMAILJS.templateId,user_id:EMAILJS.publicKey,
-          template_params:{from_name:name,phone:phone,from_email:mail||"Not provided",topic:topic,message:m,page:location.href}})
-      }).then(function(r){
-        if(!r.ok)throw new Error("HTTP "+r.status);
+      HomySend.email({name:name,phone:phone,email:mail,topic:topic,message:m}).then(function(){
         ok.textContent="Thank you, "+name.split(" ")[0]+". Your message has been sent and our team will contact you shortly.";
         f.reset();
       }).catch(function(){
@@ -112,7 +103,7 @@
       }).then(function(){btn.disabled=false;btn.textContent=label});
     }else{
       ok.textContent="Opening WhatsApp with your message…";
-      window.open("https://wa.me/923181118989?text="+encodeURIComponent(text),"_blank","noopener");
+      HomySend.whatsapp(text);
     }
   });
 })();
