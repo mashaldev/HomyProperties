@@ -564,8 +564,8 @@ function openReserve(id){var u=units().filter(function(x){return x.id===id})[0],
   +'<div class="sum"><div class="prow"><span>Unit</span><b>Flat '+u.id+' · '+fl+'</b></div><div class="prow"><span>Size</span><b>'+u.a+' sq ft</b></div>'+(r?'<div class="prow"><span>Price</span><b>PKR '+r[0]+' lac</b></div><div class="prow"><span>Booking amount</span><b>'+r[2]+' lac</b></div>':'')+'</div>'
   +'<label for="rvN">Your name</label><input id="rvN" autocomplete="name" maxlength="60">'
   +'<label for="rvP">WhatsApp / mobile number</label><input id="rvP" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" maxlength="20">'
-  +'<label for="rvEm">Email <span class="opt">(optional)</span></label><input id="rvEm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" maxlength="80">'
-  +'<label for="rvM">Message (optional)</label><textarea id="rvM" rows="2" maxlength="200"></textarea>'
+  +'<label for="rvEm">Email</label><input id="rvEm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" maxlength="80">'
+  +'<label for="rvM">Message (optional)</label><textarea id="rvM" rows="3" maxlength="200" placeholder="e.g. Please call me after 5 pm, or I would like to visit the unit this weekend."></textarea>'
   +'<label class="ck" for="rvC"><input type="checkbox" id="rvC"><span>Yes, send me the latest property updates from Homy Properties. You can unsubscribe at any time.</span></label>'
   +'<p class="err" id="rvE"></p><button type="button" class="go" data-rvsend="'+u.id+'">Send reservation request</button>'
   +'<p class="tiny">'+(AGENT?'Shared by '+esc(AGENT)+'. ':'')+'We will contact you on this number to confirm.</p>';
@@ -574,12 +574,12 @@ function closeReserve(){rv.hidden=true;if(EMB&&!grid.classList.contains('fs'))po
 function sendReserve(id){var u=units().filter(function(x){return x.id===id})[0],r=rowOf(id),n=$('rvN').value.trim(),ph=normPhone($('rvP').value),m=$('rvM').value.trim(),em=$('rvEm').value.trim().toLowerCase(),ok=$('rvC').checked,e=$('rvE');
  if(n.length<2){e.textContent='Please enter your name.';return}
  if(!ph){e.textContent='Please enter a Pakistani mobile number like 0300 1234567.';return}
- if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){e.textContent='That email address does not look right. Please check it, or leave it empty.';return}
- if(ok&&!em){e.textContent='Please add your email address to receive property updates, or untick the box.';return}
+ if(!em){e.textContent='Please enter your email address.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){e.textContent='That email address does not look right. Please check it.';return}
  var fl=(floor===2?'2nd':'3rd')+' floor',
- msg="Hi, I would like to reserve Business Square, Flat "+id+" ("+fl+", "+u.a+" sq ft"+(r?", PKR "+r[0]+" lac":"")+")."+(r?" Booking amount: "+r[2]+" lac.":"")+"\nName: "+n+"\nPhone: "+ph+(em?"\nEmail: "+em:"")+(m?"\nMessage: "+m:"")+"\nProperty updates: "+(ok?"Yes, please send me updates":"No")+(AGENT?"\nShared by: "+AGENT:""),
+ msg="Hi, I would like to reserve Business Square, Flat "+id+" ("+fl+", "+u.a+" sq ft"+(r?", PKR "+r[0]+" lac":"")+")."+(r?" Booking amount: "+r[2]+" lac.":"")+"\nName: "+n+"\nPhone: "+ph+"\nEmail: "+em+(m?"\nMessage: "+m:"")+"\nProperty updates: "+(ok?"Yes, please send me updates":"No")+(AGENT?"\nShared by: "+AGENT:""),
  url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
- if(window.BS_WEBHOOK){try{fetch(window.BS_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'reservation_request',project:'Business Square',unit:id,floor:floor,size_sqft:u.a,price_lac:r?r[0]:null,booking_lac:r?r[2]:null,name:n,phone:ph,email:em||null,marketing_consent:ok,consent_text:ok?'Send me the latest property updates from Homy Properties':null,consent_time:ok?new Date().toISOString():null,message:m,agent:AGENT||null,page:location.href,time:new Date().toISOString()}),keepalive:true}).catch(function(){})}catch(x){}}
+ if(window.BS_WEBHOOK){try{fetch(window.BS_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'reservation_request',project:'Business Square',unit:id,floor:floor,size_sqft:u.a,price_lac:r?r[0]:null,booking_lac:r?r[2]:null,notify_to:'+923181118989',notify_text:'New reservation request for Arshad Awan: '+n+' ('+ph+', '+em+') wants to reserve Flat '+id+' ('+fl+', '+u.a+' sq ft'+(r?', PKR '+r[0]+' lac':'')+').'+(r?' Booking amount: '+r[2]+' lac.':'')+(m?' Message: '+m:'')+(AGENT?' Shared by: '+AGENT+'.':''),name:n,phone:ph,email:em,marketing_consent:ok,consent_text:ok?'Send me the latest property updates from Homy Properties':null,consent_time:ok?new Date().toISOString():null,message:m,agent:AGENT||null,page:location.href,time:new Date().toISOString()}),keepalive:true}).catch(function(){})}catch(x){}}
  rvBody.innerHTML='<h3 id="rvT">Almost done</h3><p class="sub2">Tap the button below and press <b>Send</b> in WhatsApp to complete your reservation request for Flat '+id+'.</p><a class="go" target="_blank" rel="noopener" href="'+url+'">Open WhatsApp</a><button type="button" class="go" style="background:#fff;color:var(--cu)" data-rvx="1">Close</button><p class="tiny">Our team will contact you on '+esc(ph)+' to confirm.</p>';
  try{window.open(url,'_blank')}catch(x){}}
 window.addEventListener('message',function(e){if(e.data&&e.data.type==='bs-exit'&&!rv.hidden)closeReserve()});
