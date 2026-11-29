@@ -14,7 +14,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="hero-house.webp" media="(min-width:641px)">
 <link rel="stylesheet" href="site.css">
-<style>body{margin:0;background:#fff}*{box-sizing:border-box}</style>
+<style>body{margin:0;background:#fff}*{box-sizing:border-box}
+.fp-embed{height:900px}
+.fp-frame{display:block;width:100%;height:100%;border:0;background:transparent}
+.fp-frame.fs{position:fixed;inset:0;width:100%;height:100%;z-index:2147483000;background:#f2f6fc}</style>
 </head>
 <body>
 <div id="siteHeader"></div>
@@ -42,15 +45,7 @@
 <section class="pg-sec alt" id="plan" aria-labelledby="fpT">
   <div class="pg-wrap">
     <div class="pg-head"><span class="pg-eyebrow">Interactive floor plan</span><h2 id="fpT">Hover or tap a unit</h2><p>See each unit&rsquo;s size, price and payment plan. Pick a floor to switch.</p></div>
-    <div class="fp-tabs" role="tablist" aria-label="Choose a floor" id="fpTabs"></div>
-    <div class="fp">
-      <div class="fp-stage">
-        <svg class="fp-svg" id="fpSvg" viewBox="0 0 760 440" role="group" aria-label="Schematic floor layout"></svg>
-        <div class="fp-legend"><span><i></i>Available</span><span><i class="s"></i>Sold</span></div>
-        <p class="fp-note">Schematic layout, not to scale. Unit widths follow their sizes. The architectural floor plan can replace this drawing once it is available.</p>
-      </div>
-      <aside class="fp-card" id="fpCard" aria-live="polite"></aside>
-    </div>
+    <div class="fp-embed" id="fpEmbed"><iframe class="fp-frame" id="fpFrame" src="business-square-floor-plan.html?embed=1" title="Business Square interactive floor plan" loading="lazy"></iframe></div>
   </div>
 </section>
 
@@ -71,48 +66,17 @@
 <div id="siteFooter"></div>
 <script src="nav.js"></script>
 <script src="site.js"></script>
+<script src="business-square-units.js"></script>
 <script>
-/* Business Square: interactive floor plan + payment table.
-   Edit UNITS to change sizes / prices / sold units. Each row: [price in lac, size sq ft, booking lac, instalment PKR (0 = sold)]. */
+/* Business Square: payment table. It follows the interactive floor plan (the plan sits in the iframe above).
+   Prices, sizes and sold flats are edited in business-square-units.js (one place for both). */
 (function(){
-  var FLOORS={
-    2:{label:"2nd floor",units:[[38,275,6,80000],[38,275,6,80000],[30,234,4,75000],[30,234,4,75000],[30,241,4,75000],[30,241,4,75000],[38,290,6,0],[30,240,4,75000],[38,290,6,0]]},
-    3:{label:"3rd floor",units:[[35,275,6,80000],[35,275,6,80000],[29,234,4,75000],[29,234,4,75000],[29,241,4,75000],[29,241,4,75000],[35,290,6,80000],[29,240,4,75000],[35,290,6,80000]]}
-  };
-  var WA="923170701616",NS="http://www.w3.org/2000/svg";
-  var floor=3,sel=null,svg=document.getElementById("fpSvg"),card=document.getElementById("fpCard"),
-      body=document.getElementById("ptBody"),tabs=document.getElementById("fpTabs");
+  var FLOORS=window.BS_FLOORS;
+  var floor=3,sel=null,body=document.getElementById("ptBody"),
+      frame=document.getElementById("fpFrame"),box=document.getElementById("fpEmbed");
   var fmt=function(n){return String(Math.round(n*10)/10).replace(/\.0$/,"")};
   var num=function(f,i){return f*100+i+1};
   function balance(u){return u[0]-3*u[2]-18*u[3]/100000}
-  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
-
-  function drawPlan(){
-    svg.innerHTML="";
-    var U=FLOORS[floor].units,top=U.slice(0,5),bot=U.slice(5);
-    var sum=function(a){return a.reduce(function(s,u){return s+u[1]},0)};
-    var k=680/sum(top),coreW=680-sum(bot)*k;
-    el("rect",{"class":"fp-wall",x:20,y:20,width:720,height:400,rx:14},svg);
-    el("rect",{"class":"fp-hall",x:40,y:190,width:680,height:60},svg);
-    var t=el("text",{"class":"fp-t",x:400,y:226,"text-anchor":"middle"},svg);t.textContent="Corridor";
-    el("rect",{"class":"fp-core",x:40,y:250,width:coreW,height:150,rx:6},svg);
-    var ct=el("text",{"class":"fp-t",x:40+coreW/2,y:330,"text-anchor":"middle"},svg);ct.textContent="Lifts";
-    var ct2=el("text",{"class":"fp-t",x:40+coreW/2,y:350,"text-anchor":"middle"},svg);ct2.textContent="& stairs";
-    function unit(u,i,x,y,w){
-      var n=num(floor,i),sold=!u[3];
-      var g=el("g",{"class":"fp-u"+(sold?" sold":""),tabindex:0,role:"button","data-i":i,"aria-label":"Flat "+n+", "+u[1]+" square feet, "+(sold?"sold":"PKR "+u[0]+" lac")},svg);
-      el("rect",{x:x+3,y:y,width:w-6,height:150,rx:6},g);
-      var a=el("text",{"class":"n",x:x+w/2,y:y+72},g);a.textContent=n;
-      var b=el("text",{"class":"z",x:x+w/2,y:y+96},g);b.textContent=sold?"Sold":u[1]+" sq ft";
-      g.addEventListener("mouseenter",function(){pick(i)});
-      g.addEventListener("focus",function(){pick(i)});
-      g.addEventListener("click",function(){pick(i)});
-      g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(i)}});
-    }
-    var x=40;top.forEach(function(u,j){var w=u[1]*k;unit(u,j,x,40,w);x+=w});
-    x=40+coreW;bot.forEach(function(u,j){var w=u[1]*k;unit(u,j+5,x,250,w);x+=w});
-    var en=el("text",{"class":"fp-t",x:30,y:226,"text-anchor":"start",style:"font-size:11px"},svg);en.textContent="";
-  }
 
   function drawTable(){
     document.getElementById("ptFloor").textContent=FLOORS[floor].label;
@@ -121,40 +85,24 @@
       return '<tr data-i="'+i+'" class="'+(sold?"sold":"")+(sel===i?" on":"")+'"><td>'+n+'</td><td>'+u[0]+' lac</td><td>'+u[1]+'</td><td>'+u[2]+' lac</td><td>'+u[2]+' lac</td><td>'+u[2]+' lac</td><td>'+(sold?'<span class="pill">Sold</span>':u[3].toLocaleString("en-US"))+'</td><td>'+(sold?"\u2014":fmt(balance(u))+" lac")+'</td></tr>';
     }).join("");
   }
-
-  function drawCard(){
-    if(sel===null){
-      card.innerHTML='<span class="k">Unit details</span><h3>Choose a unit</h3><p style="margin:12px 0 0;font-size:15.5px;line-height:1.6">Hover over or tap any unit on the plan to see its size, price and payment plan.</p>';
-      return;
-    }
-    var u=FLOORS[floor].units[sel],sold=!u[3],n=num(floor,sel);
-    var msg=encodeURIComponent(sold?"Hi, I'd like to know about available units at Business Square ("+FLOORS[floor].label+")."
-                                   :"Hi, I'm interested in Business Square, Flat "+n+" ("+FLOORS[floor].label+", "+u[1]+" sq ft).");
-    card.innerHTML='<span class="k">'+FLOORS[floor].label+'</span><h3>Flat '+n+'</h3><span class="st'+(sold?" sold":"")+'">'+(sold?"Sold":"Available")+'</span>'+
-      '<dl><div><dt>Size</dt><dd>'+u[1]+' sq ft</dd></div><div><dt>Price</dt><dd>PKR '+u[0]+' lac</dd></div>'+
-      (sold?'':'<div><dt>Booking</dt><dd>'+u[2]+' lac</dd></div><div><dt>Confirmation</dt><dd>'+u[2]+' lac</dd></div><div><dt>Allocation</dt><dd>'+u[2]+' lac</dd></div>'+
-        '<div><dt>18 monthly instalments</dt><dd>PKR '+u[3].toLocaleString("en-US")+'</dd></div><div><dt>Balance on possession*</dt><dd>PKR '+fmt(balance(u))+' lac</dd></div>')+'</dl>'+
-      '<a class="pg-btn" href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">'+(sold?"Ask about similar units":"Ask about this unit")+'</a>';
-    card.classList.remove("swap");void card.offsetWidth;card.classList.add("swap");
-  }
-
   function mark(){
-    [].forEach.call(svg.querySelectorAll(".fp-u"),function(g){g.classList.toggle("on",+g.getAttribute("data-i")===sel)});
     [].forEach.call(body.querySelectorAll("tr"),function(r){r.classList.toggle("on",+r.getAttribute("data-i")===sel)});
   }
-  function pick(i){if(sel===i)return;sel=i;mark();drawCard()}
+  body.addEventListener("click",function(e){var r=e.target.closest("tr");if(r){sel=+r.getAttribute("data-i");mark()}});
 
-  function setFloor(f){
-    floor=f;sel=null;
-    [].forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",+b.getAttribute("data-f")===f)});
-    drawPlan();drawTable();drawCard();
-  }
-  Object.keys(FLOORS).forEach(function(f){
-    var b=document.createElement("button");b.type="button";b.className="fp-tab";b.setAttribute("role","tab");b.setAttribute("data-f",f);b.textContent=FLOORS[f].label.charAt(0).toUpperCase()+FLOORS[f].label.slice(1);
-    b.addEventListener("click",function(){setFloor(+f)});tabs.appendChild(b);
+  /* messages from the floor plan: chosen floor / unit, its height, full screen */
+  function fs(on){frame.classList.toggle("fs",on);document.documentElement.style.overflow=on?"hidden":""}
+  window.addEventListener("message",function(e){
+    if(!frame||e.source!==frame.contentWindow||!e.data)return;
+    var d=e.data;
+    if(d.type==="bs-state"&&FLOORS[d.floor]){floor=d.floor;sel=d.unit?d.unit%100-1:null;drawTable()}
+    else if(d.type==="bs-height"&&d.h>200){box.style.height=d.h+"px"}
+    else if(d.type==="bs-fs")fs(!!d.on);
   });
-  body.addEventListener("click",function(e){var r=e.target.closest("tr");if(r)pick(+r.getAttribute("data-i"))});
-  setFloor(3);
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&frame.classList.contains("fs")){fs(false);try{frame.contentWindow.postMessage({type:"bs-exit"},"*")}catch(x){}}
+  });
+  drawTable();
 })();
 </script>
 <script src="homy-chat.js" defer></script>
