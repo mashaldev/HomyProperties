@@ -5,7 +5,7 @@
 
    DEMO MODE (default): bookings are saved in this browser's localStorage, so two visitors do NOT see
    each other's bookings. For the real version set CONFIG.webhookUrl to your n8n webhook: every booking
-   is POSTed there as JSON (token, date, time, listing, name, phone, backupPhone, email) so n8n can save the lead
+   is POSTed there as JSON (token, date, time, listing, name, phone, backupPhone, email, marketing_consent) so n8n can save the lead
    in the CRM, mark the slot as taken and send the confirmation message. */
 (function(){
   "use strict";
@@ -89,6 +89,9 @@
   ".hb-field input:focus{outline:none;border-color:#1E5FA8;box-shadow:0 0 0 3px rgba(30,95,168,.15)}" +
   ".hb-field.bad input{border-color:#c4382b}" +
   ".hb-err{display:none;margin:5px 0 0;font-size:12.5px;color:#c4382b}.hb-field.bad .hb-err{display:block}" +
+  ".hb-ck{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1.5px solid #e3eaf2;border-radius:12px;font-size:13.5px;line-height:1.4;cursor:pointer}" +
+  ".hb-ck input{flex:none;width:22px;height:22px;margin:0;accent-color:#1E5FA8;cursor:pointer}" +
+  ".hb-ck:has(input:checked){border-color:#1E5FA8;background:#f2f7fd}" +
   ".hb-done{text-align:center;padding:8px 0 4px}" +
   ".hb-tick{width:60px;height:60px;margin:0 auto 14px;border-radius:50%;background:#2EC4B6;color:#fff;display:flex;align-items:center;justify-content:center}" +
   ".hb-tick svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}" +
@@ -131,7 +134,7 @@
     if(!root) build();
     lastFocus = document.activeElement;
     var now = sod(new Date());
-    S = {step:"pick", label:label||"", view:new Date(now.getFullYear(),now.getMonth(),1), date:null, time:null, token:null, form:{name:"",phone:"",backup:"",contact:""}};
+    S = {step:"pick", label:label||"", view:new Date(now.getFullYear(),now.getMonth(),1), date:null, time:null, token:null, form:{name:"",phone:"",backup:"",contact:"",updates:false}};
     root.hidden = false;
     document.documentElement.classList.add("hb-lock");
     render();
@@ -197,6 +200,7 @@
          '<div class="hb-field"><label for="hbPhone">Phone number</label><input id="hbPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+92 3XX XXXXXXX" value="'+esc(f.phone)+'"><p class="hb-err">Please enter a valid phone number.</p></div>'+
          '<div class="hb-field"><label for="hbBackup">Backup number <span style="font-weight:400;color:#5f6f82">(optional)</span></label><input id="hbBackup" name="backup" type="tel" inputmode="tel" autocomplete="off" placeholder="+92 3XX XXXXXXX" value="'+esc(f.backup)+'"><p class="hb-err">Please enter a valid backup number, or leave it empty.</p></div>'+
          '<div class="hb-field"><label for="hbContact">Email address</label><input id="hbContact" name="contact" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" value="'+esc(f.contact)+'"><p class="hb-err">Please enter a valid email address.</p></div>'+
+         '<label class="hb-ck" for="hbUpdates"><input type="checkbox" id="hbUpdates" name="updates"'+(f.updates?" checked":"")+'><span>Yes, send me the latest property updates from Homy Properties. You can unsubscribe at any time.</span></label>'+
          '<div class="hb-foot" style="justify-content:flex-start;margin-top:6px"><button class="hb-btn line" type="button" data-go="pick">Back</button><button class="hb-btn" type="submit" id="hbSubmit">Confirm booking</button></div></form>';
     }else{
       h+='<div class="hb-done"><div class="hb-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
@@ -223,6 +227,9 @@
   function submit(){
     if(isTaken(S.date,S.time)){S.time=null;S.step="pick";render();return}   /* slot got taken meanwhile */
     var rec={token:nextToken(),date:S.date,time:S.time,listing:S.label,name:S.form.name.trim(),phone:S.form.phone.trim(),backupPhone:S.form.backup.trim(),email:S.form.contact.trim(),createdAt:new Date().toISOString()};
+    rec.marketing_consent=!!S.form.updates;
+    rec.consent_text=S.form.updates?"Send me the latest property updates from Homy Properties":null;
+    rec.consent_time=S.form.updates?rec.createdAt:null;
     saveBooking(rec);
     S.token=rec.token;
     if(CONFIG.webhookUrl){
@@ -233,7 +240,7 @@
 
   function readForm(){
     var g=function(id){var el=panel.querySelector("#"+id);return el?el.value:""};
-    if(panel.querySelector("#hbForm")) S.form={name:g("hbName"),phone:g("hbPhone"),backup:g("hbBackup"),contact:g("hbContact")};
+    if(panel.querySelector("#hbForm")) S.form={name:g("hbName"),phone:g("hbPhone"),backup:g("hbBackup"),contact:g("hbContact"),updates:!!(panel.querySelector("#hbUpdates")||{}).checked};
   }
 
   function onClick(e){

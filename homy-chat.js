@@ -831,12 +831,14 @@
 
 
   /* proactive hello a few seconds after the page loads (once per browser session) */
-  var NUDGE_KEY = "homy:chat-nudged:" + location.pathname, NUDGE_DELAY = 4000;
-  function nudgeSeen() { try { return sessionStorage.getItem(NUDGE_KEY) === "1"; } catch (e) { return false; } }
-  function nudgeMark() { try { sessionStorage.setItem(NUDGE_KEY, "1"); } catch (e) {} }
+  /* a session cookie: shared by every page and tab, cleared when the browser session ends */
+  var NUDGE_KEY = "homy_chat_nudged", NUDGE_DELAY = 4000;
+  function nudgeSeen() { return document.cookie.split("; ").indexOf(NUDGE_KEY + "=1") > -1; }
+  function nudgeMark() { document.cookie = NUDGE_KEY + "=1; path=/; SameSite=Lax"; }
   function hideNudge() { if (el.nudge) el.nudge.hidden = true; if (el.btn) el.btn.classList.remove("hc-wave"); nudgeMark(); }
   function showNudge() {
     if (state.open || nudgeSeen() || !el.nudge) return;
+    nudgeMark();
     var n = el.nudge; n.hidden = false; n.textContent = ""; el.btn.classList.add("hc-wave");
     var x = make("button", "hc-nx", "\u00d7"); x.type = "button"; x.setAttribute("aria-label", "Dismiss");
     x.addEventListener("click", function (e) { e.stopPropagation(); hideNudge(); });
