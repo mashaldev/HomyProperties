@@ -4,7 +4,7 @@
    While it is empty, visitors are told sign-up is not active and nothing is saved. */
 (function(){
   "use strict";
-  var CONFIG={webhookUrl:"",delay:2500};
+  var CONFIG={webhookUrl:"",delay:10000};
   var TEXT="Send me the latest property updates from Homy Properties";
 
   if(window.top!==window.self) return;   /* never inside the embedded floor plan */

@@ -832,7 +832,7 @@
 
   /* proactive hello a few seconds after the page loads (once per browser session) */
   /* a session cookie: shared by every page and tab, cleared when the browser session ends */
-  var NUDGE_KEY = "homy_chat_nudged", NUDGE_DELAY = 4000;
+  var NUDGE_KEY = "homy_chat_nudged", NUDGE_DELAY = 1200;   /* plus 1.3s of typing dots: text shows at about 2.5s */
   function nudgeSeen() { return document.cookie.split("; ").indexOf(NUDGE_KEY + "=1") > -1; }
   function nudgeMark() { document.cookie = NUDGE_KEY + "=1; path=/; SameSite=Lax"; }
   function hideNudge() { if (el.nudge) el.nudge.hidden = true; if (el.btn) el.btn.classList.remove("hc-wave"); nudgeMark(); }
