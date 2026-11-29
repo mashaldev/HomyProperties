@@ -1,7 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Business Square – Interactive Floor Plan</title>
+<title>Business Square – Interactive Floor Plan | Homy Properties</title>
+<meta name="description" content="Explore Business Square in 3D, check sizes and payment plans, and reserve your unit online.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Homy Properties">
+<meta property="og:title" content="Business Square – Interactive Floor Plan">
+<meta property="og:description" content="View the building in 3D, see prices and payment plans, and reserve your unit.">
+<meta property="og:image" content="https://homypk.vercel.app/business-square-building.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2f6fc;--line:#d9e3f1;--tx:#0f2147;--mut:#6b7a99;--cu:#1f5fa8;--ok:#12b8a0;--rs:#f0a82c;--sd:#e0584b;--ink:#1e2b52;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -155,18 +161,59 @@ button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 @media(max-width:900px){.emb .stage{height:540px}}
 .emb .fs .stage{height:100%}
 html.emb{overflow:hidden}
+/* standalone (shared link) header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1180px;margin:0 auto;padding:12px 16px 0}
+.top img{display:block;height:36px;width:auto}
+.top a.call{font-weight:700;font-size:13px;text-decoration:none;color:#fff;background:var(--cu);border-radius:999px;padding:9px 16px;white-space:nowrap}
+.emb .top{display:none}
+/* buttons inside the unit card */
+.cta button{flex:1;text-align:center;padding:10px;border-radius:999px;font-weight:700;font-size:13px}
+.cta button.p{background:var(--cu);border-color:var(--cu);color:#fff}
+/* reserve window */
+.rv{position:fixed;inset:0;z-index:2147483100;display:flex;align-items:center;justify-content:center;padding:14px}.rv[hidden]{display:none}
+.rv-b{position:absolute;inset:0;background:rgba(11,27,58,.55)}
+.rv-p{position:relative;width:100%;max-width:460px;max-height:calc(100vh - 28px);overflow:auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 24px 70px rgba(11,27,58,.35)}
+.rv-x{position:absolute;top:10px;right:10px;width:38px;height:38px;padding:0;border-radius:50%;font-size:22px;line-height:1;background:var(--bg)}
+.rv h3{margin:0 40px 4px 0;font-size:21px;color:var(--cu)}
+.rv .sub2{margin:0 0 14px;color:var(--mut);font-size:13px}
+.rv .sum{background:var(--bg);border-radius:12px;padding:6px 12px;margin-bottom:14px}
+.rv label{display:block;font-size:12px;font-weight:700;color:var(--tx);margin:10px 0 4px}
+.rv input,.rv textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;color:var(--tx);background:#fff}
+.rv input:focus,.rv textarea:focus{outline:none;border-color:var(--cu)}
+.rv .err{color:#b3372b;font-size:12px;margin:6px 0 0;min-height:16px}
+.rv .go{display:block;width:100%;margin-top:12px;padding:13px;border-radius:999px;background:var(--cu);border-color:var(--cu);color:#fff;font-size:15px;font-weight:700;text-align:center;text-decoration:none}
+.rv .tiny{font-size:12px;color:var(--mut);margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1e2b52;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:2147483200;opacity:0;pointer-events:none;transition:opacity .25s}.toast.on{opacity:1}
+/* phones: tidy buttons, never on top of the plan */
+@media(max-width:700px){
+ .tools{left:8px;right:8px;top:8px;max-width:none;justify-content:center;gap:5px}
+ .tools button{padding:5px 9px;font-size:11.5px}
+ .zoomb{gap:5px}.zoomb button{width:30px;height:30px;font-size:16px}
+ .back{top:calc(var(--tb,56px) + 2px);left:6px;width:44px;height:36px}.back svg{width:36px;height:26px}
+ .ft{left:54px;right:10px;top:calc(var(--tb,56px) + 4px)}.ftt{font-size:19px}.fta{font-size:12px;margin-top:2px}
+ .mini{width:64px;padding:5px;bottom:56px}
+ .lg{bottom:58px}
+}
+/* phones, full screen: the whole screen scrolls, so the plan moves up like a normal page */
+@media(max-width:900px){
+ .grid.fs{display:block;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ .grid.fs .card{height:auto}
+ .grid.fs .stage{height:calc(100vh - 24px);height:calc(100dvh - 24px)}
+ .grid.fs .dcard{max-height:none;overflow:visible;margin-top:10px}
+}
 </style>
 <script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('emb')</script>
 </head><body>
+<div class="top"><a href="index.html" aria-label="Homy Properties"><img src="logo.png" alt="Homy Properties" onerror="this.style.display='none'"></a><a class="call" href="tel:+923181118989">Call 0318 111 8989</a></div>
 <div class="wrap">
-<div class="eyebrow">Interactive floor plan</div>
+<div class="eyebrow">Business Square · Interactive floor plan</div>
 <h1>Hover or tap a unit</h1>
-<p class="sub">See each unit’s size and availability. Pick a floor to switch.</p>
+<p class="sub">Tap a unit to see its size and payment plan, view the building in 3D, then reserve your unit.</p>
 <div class="pills" id="floors"></div>
 <div class="grid">
 <div class="card">
 <div class="stage" id="stage"><div class="info" id="info"></div><div class="plan" id="plan"></div>
-<div class="tools"><button data-v="top" class="on">Top view</button><button data-v="iso">3D view</button><button data-l="day">Daylight</button><button data-sc="1" class="on">Surroundings</button><span class="fsonly" id="floors2"></span><span class="zoomb"><button data-z="-1" aria-label="Zoom out" title="Zoom out">−</button><button data-z="1" aria-label="Zoom in" title="Zoom in">+</button></span></div>
+<div class="tools"><button data-v="top" class="on">Top view</button><button data-v="iso">3D view</button><button data-l="day">Daylight</button><button data-sc="1" class="on">Surroundings</button><button data-share="1">Share</button><span class="fsonly" id="floors2"></span><span class="zoomb"><button data-z="-1" aria-label="Zoom out" title="Zoom out">−</button><button data-z="1" aria-label="Zoom in" title="Zoom in">+</button></span></div>
 <button class="back" id="back" aria-label="Back to all units" title="Back to all units"><svg viewBox="0 0 64 40"><path d="M60 20H8"/><path d="M22 6L8 20l14 14"/></svg></button>
 <div class="ft fo"><div class="ftt" id="ftt"></div><div class="fta" id="fta"></div></div>
 <div class="mini fo" id="mini"></div>
@@ -182,6 +229,8 @@ html.emb{overflow:hidden}
 </div>
 </div>
 </div>
+<div class="rv" id="rv" hidden role="dialog" aria-modal="true" aria-labelledby="rvT"><div class="rv-b" data-rvx="1"></div><div class="rv-p"><button type="button" class="rv-x" data-rvx="1" aria-label="Close">&times;</button><div id="rvBody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
 <script src="business-square-units.js"></script>
 <script>
 var SMALL=!!(window.matchMedia&&(matchMedia('(max-width:900px)').matches||matchMedia('(pointer:coarse)').matches));
@@ -438,7 +487,7 @@ function fmt1(n){return String(Math.round(n*10)/10).replace(/\.0$/,'')}
 function payInfo(u){if(u.s==='sold')return '<p class="ph" style="margin-top:12px">This unit has been sold.</p>';
  var r=rowOf(u.id);if(!r)return '';
  var bal=r[0]-3*r[2]-18*r[3]/100000,row=function(a,b){return '<div class="prow"><span>'+a+'</span><b>'+b+'</b></div>'};
- return '<div class="pay"><h2>Payment plan</h2>'+row('Price','PKR '+r[0]+' lac')+row('Booking',r[2]+' lac')+row('Confirmation',r[2]+' lac')+row('Allocation',r[2]+' lac')+row('18 monthly instalments','PKR '+r[3].toLocaleString('en-US'))+row('Balance on possession*','PKR '+fmt1(bal)+' lac')+'<p class="note">*Please confirm final figures with our team.</p></div>'}
+ return '<div class="pay"><h2>Payment plan</h2>'+row('Price','PKR '+r[0]+' lac')+row('Booking',r[2]+' lac')+row('Confirmation',r[2]+' lac')+row('Allocation',r[2]+' lac')+row('18 monthly instalments','PKR '+r[3].toLocaleString('en-US'))+row('Balance on possession','PKR '+fmt1(bal)+' lac')+'</div>'}
 function simList(us,id){var s='';us.forEach(function(x){if(x.id!==id&&x.s==='available')s+='<button class="sim" data-id="'+x.id+'"><span>Studio Apart-'+x.id+'</span><b>'+x.a+' sq ft</b></button>'});return s||'<span class="mut">No other units available.</span>'}
 function faces(u){return u.n<=2?'Park & Margalla Hills view':u.n>=7?'Motorway side':'Side view ('+(u.id%2?'west':'east')+')'}
 function detail(){
@@ -447,16 +496,16 @@ function detail(){
  var T={available:'Available',reserved:'Reserved',sold:'Sold out'}[u.s],C={available:'Request a tour',reserved:'Ask about availability',sold:'Ask about similar units'}[u.s];
  $('detail').innerHTML='<h2>Unit details</h2><div class="price">Studio Apart-'+u.id+'<span class="chip '+u.s+'">'+T+'</span></div><div class="mut">Business Square · '+(floor===2?'2nd':'3rd')+' floor · '+faces(u)+'</div>'
  +'<div class="stats"><div><b>'+u.a+' sq ft</b><span>Gross area</span></div><div><b>'+u.d+'</b><span>Room size</span></div><div><b>1</b><span>Bath</span></div><div><b>'+(u.n>=7?'Yes':'No')+'</b><span>Balcony</span></div></div>'
- +payInfo(u)+dayInfo(u)+'<div class="cta"><a class="p" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(u.s==='sold'?"Hi, I'd like to know about available units at Business Square ("+(floor===2?'2nd':'3rd')+" floor).":"Hi, I'm interested in Business Square, Flat "+u.id+" ("+(floor===2?'2nd':'3rd')+" floor, "+u.a+" sq ft).")+'">'+C+'</a><a href="tel:+923181118989">Contact agent</a></div>';
+ +payInfo(u)+dayInfo(u)+'<div class="cta">'+(u.s==='sold'?'<a class="p" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Hi, I'd like to know about available units at Business Square ("+(floor===2?'2nd':'3rd')+" floor).")+'">Ask about similar units</a>':'<button type="button" class="p" data-reserve="'+u.id+'">Reserve this unit</button>')+'<a href="tel:+923181118989" target="_top">Call 0318 111 8989</a></div>';
 }
 function apply(){
- var Wd=stage.clientWidth-60,H=stage.clientHeight,ex=lv>=.95,tx=0,ty=0,s=view==='top'?(sur?Math.min(2.6,Wd/720,H/1230):Math.min(2.6,Wd/440,H/690)):Math.min(2.6,Wd/900,H/780);
+ var nw=window.innerWidth<=700,tl=stage.querySelector('.tools'),tb=nw&&tl?tl.offsetHeight+12:0,bt=nw?52:0,Wd=stage.clientWidth-60,H=stage.clientHeight-tb-bt,ex=lv>=.95,tx=0,ty=0,s=view==='top'?(sur?Math.min(2.6,Wd/720,H/1230):Math.min(2.6,Wd/440,H/690)):Math.min(2.6,Wd/900,H/780);
  if(foc&&UP[sel%100]){var p=UP[sel%100],x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;p.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
   var cx=(x0+x1)/2*S,cy=(y0+y1)/2*S,sz=Math.max(x1-x0,y1-y0)*S*(view==='top'?1.15:1.6),a=rz*Math.PI/180,b=rx*Math.PI/180,dx=cx-200,dy=cy-290;
-  s=Math.min(3.6,Math.min(stage.clientWidth*.62,H*.78)/sz);tx=-s*zm*(dx*Math.cos(a)-dy*Math.sin(a));ty=-s*zm*(dx*Math.sin(a)+dy*Math.cos(a))*Math.cos(b)}
+  s=Math.min(3.6,Math.min(stage.clientWidth*.62,H*(nw?.7:.78))/sz);tx=-s*zm*(dx*Math.cos(a)-dy*Math.sin(a));ty=-s*zm*(dx*Math.sin(a)+dy*Math.cos(a))*Math.cos(b)}
  if(!foc&&view==='top'&&sur){var ta=rz*Math.PI/180;tx=-s*zm*70*Math.sin(ta);ty=s*zm*70*Math.cos(ta)}
- s*=zm;
- plan.dataset.v=view;plan.dataset.s=sur?'on':'off';plan.style.setProperty('--rx',rx+'deg');plan.style.setProperty('--rz',rz+'deg');plan.dataset.m=ex?'ext':'int';plan.dataset.k=kon?'on':'';plan.style.setProperty('--k',lv);
+ ty+=(tb-bt)/2;s*=zm;
+ stage.style.setProperty('--tb',tb+'px');plan.dataset.v=view;plan.dataset.s=sur?'on':'off';plan.style.setProperty('--rx',rx+'deg');plan.style.setProperty('--rz',rz+'deg');plan.dataset.m=ex?'ext':'int';plan.dataset.k=kon?'on':'';plan.style.setProperty('--k',lv);
  plan.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+') rotateX('+rx+'deg) rotateZ('+rz+'deg)';
  $('lvf').style.height=(lv*100)+'%';$('cmpg').style.transform='rotate('+(rz+NORTH)+'deg)';
 }
@@ -493,18 +542,55 @@ function leave(){foc=0;zm=1;stage.classList.remove('foc');plan.classList.add('an
 function pick(id){sel=id;plan.querySelectorAll('.u').forEach(function(el){el.classList.toggle('sel',+el.dataset.id===id)});enter();report()}
 function setZ(d){zm=Math.max(.35,Math.min(3,zm*(d>0?1.25:.8)));apply()}
 var grid=document.querySelector('.grid');
+var AGENT=(function(){try{return (new URLSearchParams(location.search).get('agent')||'').replace(/[^\w .'-]/g,'').slice(0,40)}catch(e){return ''}})();
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2200)}
+function shareUrl(){var u=new URL(location.href);u.search='';u.hash='';if(AGENT)u.searchParams.set('agent',AGENT);return u.href}
+function shareLink(){var url=shareUrl(),d={title:'Business Square – Interactive Floor Plan',text:'View Business Square in 3D and reserve your unit:',url:url};
+ if(navigator.share){navigator.share(d).catch(function(){})}
+ else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('Link copied')},function(){window.prompt('Copy this link',url)})}
+ else window.prompt('Copy this link',url)}
+/* ---- reserve ---- */
+var rv=$('rv'),rvBody=$('rvBody');
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function normPhone(v){var d=String(v).replace(/[\s\-().]/g,'');if(/^\+?92/.test(d))d=d.replace(/^\+?92(0)?/,'0');else if(/^0092/.test(d))d=d.replace(/^0092/,'0');if(/^3\d{9}$/.test(d))d='0'+d;return /^03\d{9}$/.test(d)?'+92'+d.slice(1):null}
+function openReserve(id){var u=units().filter(function(x){return x.id===id})[0],r=rowOf(id);if(!u||u.s==='sold')return;
+ var fl=(floor===2?'2nd':'3rd')+' floor';
+ rvBody.innerHTML='<h3 id="rvT">Reserve Studio Apart-'+u.id+'</h3><p class="sub2">Leave your details and our team will confirm your reservation.</p>'
+  +'<div class="sum"><div class="prow"><span>Unit</span><b>Flat '+u.id+' · '+fl+'</b></div><div class="prow"><span>Size</span><b>'+u.a+' sq ft</b></div>'+(r?'<div class="prow"><span>Price</span><b>PKR '+r[0]+' lac</b></div><div class="prow"><span>Booking amount</span><b>'+r[2]+' lac</b></div>':'')+'</div>'
+  +'<label for="rvN">Your name</label><input id="rvN" autocomplete="name" maxlength="60">'
+  +'<label for="rvP">WhatsApp / mobile number</label><input id="rvP" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" maxlength="20">'
+  +'<label for="rvM">Message (optional)</label><textarea id="rvM" rows="2" maxlength="200"></textarea>'
+  +'<p class="err" id="rvE"></p><button type="button" class="go" data-rvsend="'+u.id+'">Send reservation request</button>'
+  +'<p class="tiny">'+(AGENT?'Shared by '+esc(AGENT)+'. ':'')+'We will contact you on this number to confirm.</p>';
+ rv.hidden=false;if(EMB)post({type:'bs-fs',on:true});setTimeout(function(){var n=$('rvN');if(n)n.focus()},60)}
+function closeReserve(){rv.hidden=true;if(EMB&&!grid.classList.contains('fs'))post({type:'bs-fs',on:false});setTimeout(sendH,250)}
+function sendReserve(id){var u=units().filter(function(x){return x.id===id})[0],r=rowOf(id),n=$('rvN').value.trim(),ph=normPhone($('rvP').value),m=$('rvM').value.trim(),e=$('rvE');
+ if(n.length<2){e.textContent='Please enter your name.';return}
+ if(!ph){e.textContent='Please enter a Pakistani mobile number like 0300 1234567.';return}
+ var fl=(floor===2?'2nd':'3rd')+' floor',
+ msg="Hi, I would like to reserve Business Square, Flat "+id+" ("+fl+", "+u.a+" sq ft"+(r?", PKR "+r[0]+" lac":"")+")."+(r?" Booking amount: "+r[2]+" lac.":"")+"\nName: "+n+"\nPhone: "+ph+(m?"\nMessage: "+m:"")+(AGENT?"\nShared by: "+AGENT:""),
+ url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+ if(window.BS_WEBHOOK){try{fetch(window.BS_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'reservation_request',project:'Business Square',unit:id,floor:floor,size_sqft:u.a,price_lac:r?r[0]:null,booking_lac:r?r[2]:null,name:n,phone:ph,message:m,agent:AGENT||null,page:location.href,time:new Date().toISOString()}),keepalive:true}).catch(function(){})}catch(x){}}
+ rvBody.innerHTML='<h3 id="rvT">Almost done</h3><p class="sub2">Tap the button below and press <b>Send</b> in WhatsApp to complete your reservation request for Flat '+id+'.</p><a class="go" target="_blank" rel="noopener" href="'+url+'">Open WhatsApp</a><button type="button" class="go" style="background:#fff;color:var(--cu)" data-rvx="1">Close</button><p class="tiny">Our team will contact you on '+esc(ph)+' to confirm.</p>';
+ try{window.open(url,'_blank')}catch(x){}}
+window.addEventListener('message',function(e){if(e.data&&e.data.type==='bs-exit'&&!rv.hidden)closeReserve()});
+
 function post(m){try{if(window.parent!==window)parent.postMessage(m,'*')}catch(e){}}
 function report(){if(EMB)post({type:'bs-state',floor:floor,unit:sel})}
 function sendH(){if(!EMB||grid.classList.contains('fs'))return;post({type:'bs-height',h:Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height)+4})}
 if(EMB){if(window.ResizeObserver)new ResizeObserver(sendH).observe(document.querySelector('.wrap'));window.addEventListener('load',sendH);
- window.addEventListener('message',function(e){if(e.data&&e.data.type==='bs-exit'&&grid.classList.contains('fs'))toggleFs(false)})}
+ window.addEventListener('message',function(e){if(e.data&&e.data.type==='bs-exit'&&rv.hidden&&grid.classList.contains('fs'))toggleFs(false)})}
 function fsOn(){return grid.classList.contains('fs')}
 function toggleFs(on){if(on===undefined)on=!fsOn();grid.classList.toggle('fs',on);document.documentElement.style.overflow=on?'hidden':'';zm=1;$('fsb').innerHTML=on?ICO_MIN:ICO_MAX;
  if(EMB){post({type:'bs-fs',on:on});if(!on)setTimeout(sendH,200)}else{try{if(on&&grid.requestFullscreen)grid.requestFullscreen().catch(function(){});else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(x){}}
  setTimeout(apply,80)}
 document.addEventListener('click',function(e){
  var b=e.target.closest('button'),u=e.target.closest('.u'),mn=e.target.closest('[data-mini]');
- if(b&&b.dataset.v)setView(b.dataset.v);
+ if(e.target.closest&&e.target.closest('[data-rvx]'))closeReserve();
+ else if(b&&b.dataset.rvsend)sendReserve(+b.dataset.rvsend);
+ else if(b&&b.dataset.reserve)openReserve(+b.dataset.reserve);
+ else if(b&&b.dataset.share)shareLink();
+ else if(b&&b.dataset.v)setView(b.dataset.v);
  else if(b&&b.id==='back')leave();
  else if(b&&b.id==='fsb')toggleFs();
  else if(b&&b.dataset.z)setZ(+b.dataset.z);
@@ -523,16 +609,18 @@ window.addEventListener('pointermove',function(e){
  if(!dr)return;var dx=e.clientX-dr.x,dy=e.clientY-dr.y;
  if(Math.abs(dx)+Math.abs(dy)>4){moved=1;plan.classList.remove('anim');rz+=dx*.4;rx=Math.max(0,Math.min(70,rx-dy*.3));dr={x:e.clientX,y:e.clientY};if(view==='top'){view='free';document.querySelectorAll('[data-v]').forEach(function(b){b.classList.remove('on')})}mvOn();sched()}
 });
+window.addEventListener('pointercancel',function(){dr=null});
 window.addEventListener('pointerup',function(){dr=null;setTimeout(function(){moved=0},0)});
 window.addEventListener('resize',apply);
 document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&fsOn())toggleFs(false);else setTimeout(apply,80)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(foc)leave();else if(fsOn())toggleFs(false)}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!rv.hidden)closeReserve();else if(foc)leave();else if(fsOn())toggleFs(false)}});
 stage.addEventListener('wheel',function(e){if(!fsOn())return;e.preventDefault();zm=Math.max(.35,Math.min(3,zm*(e.deltaY<0?1.1:.91)));mvOn(250);apply()},{passive:false});
 document.addEventListener('mouseover',function(e){var u=e.target.closest&&e.target.closest('.u'),id=u?+u.dataset.id:null;if(id!==hov){hov=id;detail()}});
 document.querySelectorAll('[data-r]').forEach(function(b){var d=+b.dataset.r,t=function(){plan.classList.add('anim');mvOn(900);rz+=d*45;apply()};b.addEventListener('pointerdown',function(e){press(e,t,function(){rz+=d*1.6;mvOn(300);apply()},16)});b.addEventListener('click',function(e){if(e.detail===0)t()})});
 document.querySelectorAll('[data-w]').forEach(function(b){var d=+b.dataset.w;b.addEventListener('pointerdown',function(e){press(e,function(){setLv(lv+d*.16)},function(){setLv(lv+d*.025)},40)});b.addEventListener('click',function(e){if(e.detail===0)setLv(lv+d*.16)})});
 
 units().forEach(function(u){UP[u.n]=u.p});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){apply()});
 if(SMALL)plan.classList.add('lite');
 var scb=document.querySelector('[data-sc]');if(scb)scb.classList.toggle('on',!!sur);
 build();plan.classList.add('anim');apply();note();

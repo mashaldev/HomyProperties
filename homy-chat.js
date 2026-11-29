@@ -831,7 +831,7 @@
 
 
   /* proactive hello a few seconds after the page loads (once per browser session) */
-  var NUDGE_KEY = "homy:chat-nudged", NUDGE_DELAY = 7000;
+  var NUDGE_KEY = "homy:chat-nudged:" + location.pathname, NUDGE_DELAY = 4000;
   function nudgeSeen() { try { return sessionStorage.getItem(NUDGE_KEY) === "1"; } catch (e) { return false; } }
   function nudgeMark() { try { sessionStorage.setItem(NUDGE_KEY, "1"); } catch (e) {} }
   function hideNudge() { if (el.nudge) el.nudge.hidden = true; if (el.btn) el.btn.classList.remove("hc-wave"); nudgeMark(); }

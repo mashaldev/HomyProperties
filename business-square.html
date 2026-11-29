@@ -74,6 +74,7 @@
   var FLOORS=window.BS_FLOORS;
   var floor=3,sel=null,body=document.getElementById("ptBody"),
       frame=document.getElementById("fpFrame"),box=document.getElementById("fpEmbed");
+  try{var ag=new URLSearchParams(location.search).get("agent");if(ag)frame.src=frame.getAttribute("src")+"&agent="+encodeURIComponent(ag)}catch(e){}
   var fmt=function(n){return String(Math.round(n*10)/10).replace(/\.0$/,"")};
   var num=function(f,i){return f*100+i+1};
   function balance(u){return u[0]-3*u[2]-18*u[3]/100000}

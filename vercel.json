@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/plan", "destination": "/business-square-floor-plan.html" }
+  ]
+}
