@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="hero-house.webp" media="(min-width:641px)">
 <link rel="stylesheet" href="site.css">
-<style>body{margin:0;background:#fff}*{box-sizing:border-box}</style>
+<style>body{margin:0;background:#fff}*{box-sizing:border-box}.ct-ok.err{background:#fdecea;color:#b3261e}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}</style>
 </head>
 <body>
 <div id="siteHeader"></div>
@@ -44,9 +44,10 @@
           <div class="pg-field"><label for="cTopic">I want to</label><select id="cTopic" name="topic"><option value="buy">Buy a property</option><option value="sell">Sell a property</option><option value="rent">Rent a property</option><option value="viewing">Book a visit</option><option value="details">Ask about a listing</option><option value="installment">Discuss an installment plan</option><option value="other">Something else</option></select></div>
         </div>
         <div class="pg-field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" required></textarea><span class="pg-err" id="eMsg" role="alert"></span></div>
+        <div class="hp" aria-hidden="true"><label for="cWebsite">Leave this empty</label><input id="cWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="ct-actions">
           <button class="pg-btn wa" type="submit" data-via="wa">Send on WhatsApp</button>
-          <button class="pg-btn line" type="submit" data-via="mail">Send by email</button>
+          <button class="pg-btn line" type="submit" data-via="mail" id="cSend">Send message</button>
         </div>
         <p class="ct-ok" id="ok" role="status" hidden></p>
       </form>
@@ -60,6 +61,13 @@
 <script src="site.js"></script>
 <script>
 (function(){
+  /* ---------- EmailJS (emailjs.com) ----------
+     1. Create a free account, add an Email Service (Gmail etc.) and an Email Template.
+     2. Paste the three values below. Until you do, "Send message" falls back to opening the visitor's email app.
+     In the template use these variables: {{from_name}} {{phone}} {{from_email}} {{topic}} {{message}} {{page}}
+     and set the template's "To Email" to marketinghomy@gmail.com and "Reply To" to {{from_email}}. */
+  var EMAILJS={serviceId:"",templateId:"",publicKey:""};
+
   var $=function(i){return document.getElementById(i)},f=$("cf"),via="wa";
   var TOPICS={buy:"Buying a property",sell:"Selling a property",rent:"Renting a property",viewing:"Booking a visit",details:"Question about a listing",installment:"Installment plan",other:"General enquiry"};
   /* prefill from links on the listings page */
@@ -77,12 +85,31 @@
     var e3=bad("cEmail","eEmail",!mail||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)?"":"Enter a valid email address.");
     var e4=bad("cMsg","eMsg",m?"":"Please write a short message.");
     if(e1||e2||e3||e4)return;
+    if($("cWebsite").value)return; /* spam trap: real visitors never fill this */
     var topic=TOPICS[$("cTopic").value];
     var text="Hello Homy Properties,\n\n"+m+"\n\nTopic: "+topic+"\nName: "+name+"\nPhone: "+phone+(mail?"\nEmail: "+mail:"");
-    var ok=$("ok");ok.hidden=false;
+    var ok=$("ok");ok.hidden=false;ok.classList.remove("err");
     if(via==="mail"){
-      ok.textContent="Opening your email app…";
-      location.href="mailto:marketinghomy@gmail.com?subject="+encodeURIComponent("Enquiry: "+topic)+"&body="+encodeURIComponent(text);
+      if(!(EMAILJS.serviceId&&EMAILJS.templateId&&EMAILJS.publicKey)){
+        /* EmailJS not set up yet: open the visitor's email app instead */
+        ok.textContent="Opening your email app…";
+        location.href="mailto:marketinghomy@gmail.com?subject="+encodeURIComponent("Enquiry: "+topic)+"&body="+encodeURIComponent(text);
+        return;
+      }
+      var btn=$("cSend"),label=btn.textContent;
+      btn.disabled=true;btn.textContent="Sending…";ok.textContent="Sending your message…";
+      fetch("https://api.emailjs.com/api/v1.0/email/send",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({service_id:EMAILJS.serviceId,template_id:EMAILJS.templateId,user_id:EMAILJS.publicKey,
+          template_params:{from_name:name,phone:phone,from_email:mail||"Not provided",topic:topic,message:m,page:location.href}})
+      }).then(function(r){
+        if(!r.ok)throw new Error("HTTP "+r.status);
+        ok.textContent="Thank you, "+name.split(" ")[0]+". Your message has been sent and our team will contact you shortly.";
+        f.reset();
+      }).catch(function(){
+        ok.classList.add("err");
+        ok.textContent="Sorry, your message could not be sent. Please try again, or use WhatsApp or call +92 318 111 8989.";
+      }).then(function(){btn.disabled=false;btn.textContent=label});
     }else{
       ok.textContent="Opening WhatsApp with your message…";
       window.open("https://wa.me/923181118989?text="+encodeURIComponent(text),"_blank","noopener");

@@ -75,11 +75,13 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 
 .check{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#44556a;cursor:pointer}
 .check input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--b)}
+.pg-field label.check{justify-content:flex-start;font-weight:400;font-size:14.5px;color:#44556a}
 .sf-submit{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
 .pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 32px;border-radius:99px;border:0;background:var(--b);color:#fff;font:inherit;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .25s,transform .25s}
 .pg-btn:hover{background:var(--b-dark);transform:translateY(-2px)}
 .pg-btn[disabled]{opacity:.7;cursor:progress;transform:none}
 .pg-btn.line{background:#fff;color:var(--b);border:1.5px solid var(--b)}
+.pg-btn.wa{background:#1fa855;color:#fff}.pg-btn.wa:hover{background:#178a45}
 .pg-btn:focus-visible,.pg a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--b);outline-offset:3px}
 .sf-msg{margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:600;font-size:14.5px;background:#fdecea;color:#a93226}
 .sf-msg[hidden]{display:none}
@@ -125,7 +127,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
           <div class="pg-field"><label for="fName">Full name</label><input id="fName" name="name" type="text" autocomplete="name"><span class="pg-err" id="eName" role="alert"></span></div>
           <div class="pg-field"><label for="fPhone">Phone / WhatsApp</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+92 3XX XXXXXXX"><span class="pg-err" id="ePhone" role="alert"></span></div>
         </div>
-        <div class="pg-field"><label for="fEmail">Email <span class="opt">(optional)</span></label><input id="fEmail" name="email" type="email" autocomplete="email"><span class="pg-err" id="eEmail" role="alert"></span></div>
+        <div class="pg-field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email"><span class="pg-err" id="eEmail" role="alert"></span></div>
       </fieldset>
 
       <fieldset class="sf-grp">
@@ -138,6 +140,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
             <select id="fCity" name="city"><option value="">Select city</option><option>Islamabad</option><option>Rawalpindi</option><option>Lahore</option><option>Other</option></select>
             <span class="pg-err" id="eCity" role="alert"></span></div>
         </div>
+        <div class="pg-field is-hidden" id="cityOtherRow"><label for="fCityOther">Your city</label><input id="fCityOther" name="cityOther" type="text" autocomplete="address-level2" placeholder="Type your city name"><span class="pg-err" id="eCityOther" role="alert"></span></div>
         <div class="pg-field"><label for="fLoc">Location / society and address</label><input id="fLoc" name="location" type="text" autocomplete="street-address" placeholder="e.g. Street 12, Sector B, Bahria Town Phase 7"><span class="pg-err" id="eLoc" role="alert"></span></div>
         <div class="sf-three">
           <div class="pg-field"><label for="fArea">Area size</label><input id="fArea" name="area" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 10"><span class="pg-err" id="eArea" role="alert"></span></div>
@@ -190,6 +193,9 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
         <label class="check" for="fOwn"><input id="fOwn" name="owner" type="checkbox"><span>I confirm that I am the owner of this property, or authorised to sell it, and that the details above are correct.</span></label>
         <span class="pg-err" id="eOwn" role="alert"></span>
       </div>
+      <div class="pg-field" style="margin:16px 0 0">
+        <label class="check" for="fUpdates"><input id="fUpdates" name="updates" type="checkbox"><span>Send me the latest property updates, new listings and offers from Homy Properties.</span></label>
+      </div>
 
       <div class="sf-submit">
         <button class="pg-btn" type="submit" id="sfBtn">Submit my property</button>
@@ -202,10 +208,9 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
       <div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
       <h2>Thank you, we have your property</h2>
       <p>Our team will review your details, photos, video and documents and contact you on the phone number you gave us.</p>
-      <div class="ref" id="doneRef"></div>
       <div class="row">
         <a class="pg-btn" href="index.html">Back to home</a>
-        <a class="pg-btn line" href="https://wa.me/923181118989" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="pg-btn wa" href="https://wa.me/923181118989" target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -271,6 +276,19 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
   }
   $("fType").addEventListener("change",rooms);rooms();
 
+  /* ---------- "Other" city: show a text box to type it ---------- */
+  function cityOther(){
+    var on=$("fCity").value==="Other";
+    $("cityOtherRow").classList.toggle("is-hidden",!on);
+    if(!on){$("fCityOther").value="";err("fCityOther","eCityOther","")}
+    return on;
+  }
+  $("fCity").addEventListener("change",function(){
+    var on=cityOther();
+    if(on)setTimeout(function(){try{$("fCityOther").focus()}catch(x){}},0);
+  });
+  cityOther();
+
   /* ---------- uploads ---------- */
   function key(file){return file.name+"|"+file.size+"|"+file.lastModified}
   var K={
@@ -328,7 +346,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
   function validate(){
     var v={
       name:$("fName").value.trim(),phone:$("fPhone").value.trim(),mail:$("fEmail").value.trim(),
-      type:$("fType").value,city:$("fCity").value,loc:$("fLoc").value.trim(),
+      type:$("fType").value,city:$("fCity").value,cityOther:$("fCityOther").value.trim(),loc:$("fLoc").value.trim(),
       area:parseFloat($("fArea").value),price:parseFloat(digits($("fPrice").value)),
       beds:$("fBeds").value,baths:$("fBaths").value,desc:$("fDesc").value.trim(),map:$("fMap").value.trim()
     };
@@ -336,9 +354,10 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
     function chk(cond,id,eid,msg){if(err(id,eid,cond?"":msg))bad.push(id)}
     chk(v.name.length>=2,"fName","eName","Please enter your full name.");
     chk(/^[+()\d][\d\s()-]{6,}$/.test(v.phone),"fPhone","ePhone","Enter a valid phone number.");
-    chk(!v.mail||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.mail),"fEmail","eEmail","Enter a valid email address.");
+    chk(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.mail),"fEmail","eEmail","Enter a valid email address.");
     chk(!!v.type,"fType","eType","Please select the property type.");
     chk(!!v.city,"fCity","eCity","Please select the city.");
+    if(cityOther())chk(v.cityOther.length>=2,"fCityOther","eCityOther","Please type your city name.");
     chk(v.loc.length>=5,"fLoc","eLoc","Please enter the location or society and address.");
     chk(v.area>0&&isFinite(v.area),"fArea","eArea","Enter the area size.");
     chk(v.price>0&&isFinite(v.price),"fPrice","ePrice","Enter your expected price in PKR.");
@@ -357,7 +376,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
     chk($("fOwn").checked,"fOwn","eOwn","Please confirm that you are the owner or authorised to sell.");
     return bad.length?{bad:bad}:{ok:true,v:v};
   }
-  ["fName","fPhone","fEmail","fType","fCity","fLoc","fArea","fPrice","fBeds","fBaths","fDesc","fMap"].forEach(function(id){
+  ["fName","fPhone","fEmail","fType","fCity","fCityOther","fLoc","fArea","fPrice","fBeds","fBaths","fDesc","fMap"].forEach(function(id){
     var el=$(id);el.addEventListener("input",function(){if(el.getAttribute("aria-invalid"))el.removeAttribute("aria-invalid")});
   });
 
@@ -368,7 +387,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
     return CONFIG.refPrefix+String(n).padStart(4,"0");
   }
   function showDone(ref){
-    f.hidden=true;$("doneRef").textContent="Reference: "+ref;
+    f.hidden=true;
     var d=$("done");d.hidden=false;d.focus({preventScroll:true});
     d.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
     urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];
@@ -384,9 +403,9 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
     }
     var v=r.v,ref=nextRef(),btn=$("sfBtn");
     var rec={ref:ref,createdAt:new Date().toISOString(),name:v.name,phone:v.phone,email:v.mail,
-      propertyType:v.type,city:v.city,location:v.loc,area:v.area,areaUnit:$("fUnit").value,expectedPrice:v.price,
+      propertyType:v.type,city:v.city==="Other"?v.cityOther:v.city,location:v.loc,area:v.area,areaUnit:$("fUnit").value,expectedPrice:v.price,
       bedrooms:ROOMY[v.type]?+v.beds:null,bathrooms:ROOMY[v.type]?+v.baths:null,
-      description:v.desc,googleMapsLink:v.map,ownerConfirmed:true};
+      description:v.desc,googleMapsLink:v.map,ownerConfirmed:true,receiveUpdates:$("fUpdates").checked};
     if(!CONFIG.webhookUrl){
       rec.photos=photos.map(function(p){return{name:p.name,size:p.size}});
       rec.videos=videos.map(function(p){return{name:p.name,size:p.size}});

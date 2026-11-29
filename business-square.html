@@ -49,15 +49,9 @@
   </div>
 </section>
 
-<section class="pg-sec" aria-labelledby="ptT">
+<section class="pg-sec" aria-label="More projects">
   <div class="pg-wrap">
-    <div class="pg-head"><span class="pg-eyebrow">Payment plan</span><h2 id="ptT">Payment plan, <span id="ptFloor">3rd floor</span></h2><p>Booking, confirmation and allocation are equal payments, followed by 18 monthly instalments. The remaining balance is paid on possession.</p></div>
-    <div class="pt-wrap"><table class="pt" aria-describedby="ptT">
-      <thead><tr><th scope="col">Flat</th><th scope="col">Price (PKR)</th><th scope="col">Size (sq ft)</th><th scope="col">Booking</th><th scope="col">Confirmation</th><th scope="col">Allocation</th><th scope="col">18 monthly instalments</th><th scope="col">Balance on possession*</th></tr></thead>
-      <tbody id="ptBody"></tbody>
-    </table></div>
-    <p class="pt-note">*Balance on possession is calculated as the price minus booking, confirmation, allocation and 18 instalments. Please confirm final figures with our team. For availability call <a href="tel:+923181118989" style="color:var(--b);font-weight:600">+92 318 111 8989</a>.</p>
-    <div style="text-align:center;margin-top:44px"><a class="pg-btn line" href="pasban-business-centre.html">Also see Pasban Business Centre <span aria-hidden="true">&rarr;</span></a></div>
+    <div style="text-align:center"><a class="pg-btn line" href="pasban-business-centre.html">Also see Pasban Business Centre <span aria-hidden="true">&rarr;</span></a></div>
   </div>
 </section>
 
@@ -66,44 +60,24 @@
 <div id="siteFooter"></div>
 <script src="nav.js"></script>
 <script src="site.js"></script>
-<script src="business-square-units.js"></script>
 <script>
-/* Business Square: payment table. It follows the interactive floor plan (the plan sits in the iframe above).
-   Prices, sizes and sold flats are edited in business-square-units.js (one place for both). */
+/* Business Square: hosts the interactive floor plan (the plan sits in the iframe above).
+   Prices, sizes and sold flats are edited in business-square-units.js (used by the floor plan). */
 (function(){
-  var FLOORS=window.BS_FLOORS;
-  var floor=3,sel=null,body=document.getElementById("ptBody"),
-      frame=document.getElementById("fpFrame"),box=document.getElementById("fpEmbed");
+  var frame=document.getElementById("fpFrame"),box=document.getElementById("fpEmbed");
   try{var ag=new URLSearchParams(location.search).get("agent");if(ag)frame.src=frame.getAttribute("src")+"&agent="+encodeURIComponent(ag)}catch(e){}
-  var fmt=function(n){return String(Math.round(n*10)/10).replace(/\.0$/,"")};
-  var num=function(f,i){return f*100+i+1};
-  function balance(u){return u[0]-3*u[2]-18*u[3]/100000}
 
-  function drawTable(){
-    document.getElementById("ptFloor").textContent=FLOORS[floor].label;
-    body.innerHTML=FLOORS[floor].units.map(function(u,i){
-      var sold=!u[3],n=num(floor,i);
-      return '<tr data-i="'+i+'" class="'+(sold?"sold":"")+(sel===i?" on":"")+'"><td>'+n+'</td><td>'+u[0]+' lac</td><td>'+u[1]+'</td><td>'+u[2]+' lac</td><td>'+u[2]+' lac</td><td>'+u[2]+' lac</td><td>'+(sold?'<span class="pill">Sold</span>':u[3].toLocaleString("en-US"))+'</td><td>'+(sold?"\u2014":fmt(balance(u))+" lac")+'</td></tr>';
-    }).join("");
-  }
-  function mark(){
-    [].forEach.call(body.querySelectorAll("tr"),function(r){r.classList.toggle("on",+r.getAttribute("data-i")===sel)});
-  }
-  body.addEventListener("click",function(e){var r=e.target.closest("tr");if(r){sel=+r.getAttribute("data-i");mark()}});
-
-  /* messages from the floor plan: chosen floor / unit, its height, full screen */
+  /* messages from the floor plan: its height and full screen */
   function fs(on){frame.classList.toggle("fs",on);document.documentElement.style.overflow=on?"hidden":""}
   window.addEventListener("message",function(e){
     if(!frame||e.source!==frame.contentWindow||!e.data)return;
     var d=e.data;
-    if(d.type==="bs-state"&&FLOORS[d.floor]){floor=d.floor;sel=d.unit?d.unit%100-1:null;drawTable()}
-    else if(d.type==="bs-height"&&d.h>200){box.style.height=d.h+"px"}
+    if(d.type==="bs-height"&&d.h>200){box.style.height=d.h+"px"}
     else if(d.type==="bs-fs")fs(!!d.on);
   });
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape"&&frame.classList.contains("fs")){fs(false);try{frame.contentWindow.postMessage({type:"bs-exit"},"*")}catch(x){}}
   });
-  drawTable();
 })();
 </script>
 <script src="homy-chat.js" defer></script>
