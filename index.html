@@ -384,10 +384,12 @@ html.intro-on .nav,html.intro-on .nav .cta,html.intro-on .ui h1,html.intro-on .d
   <div id="intro-words"><div id="intro-box"><span id="intro-word"></span></div></div>
 </div>
 <script>
-/* Intro plays on every load. Nothing is stored. Only reduced-motion skips it. */
+/* Intro plays once per browser session (a session cookie, shared by every page and tab, cleared when the browser closes).
+   Coming back to the home page from another page skips it. Reduced-motion also skips it. */
 (function(){var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(r){var e=document.getElementById("intro");if(e)e.remove();}
-else{document.documentElement.classList.add("intro-on");}})();
+var seen=document.cookie.split("; ").indexOf("homy_intro_seen=1")>-1;
+if(r||seen){var e=document.getElementById("intro");if(e)e.remove();}
+else{document.cookie="homy_intro_seen=1; path=/; SameSite=Lax";document.documentElement.classList.add("intro-on");}})();
 </script>
 <header class="nav" id="nav">
   <div class="bar">
