@@ -364,6 +364,13 @@ html.cmp-lock{overflow:hidden}
 
 /* Pasban: facilities, floor stack, offers, coming soon */
 .pj-am{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.pj-am .pg-card{border:1px solid transparent;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.pj-am .pg-card:hover{transform:translateY(-8px);border-color:rgba(46,196,182,.55);box-shadow:0 18px 40px rgba(30,95,168,.16)}
+.pj-am .pg-ico{transition:background .3s,transform .3s}
+.pj-am .pg-card:hover .pg-ico{background:var(--t);transform:scale(1.08) rotate(-4deg)}
+.pj-am .pg-card:hover .pg-ico svg{stroke:#fff}
+.pj-am .pg-card:hover h3{color:var(--b)}
+@media (prefers-reduced-motion:reduce){.pj-am .pg-card,.pj-am .pg-ico{transition:none}.pj-am .pg-card:hover,.pj-am .pg-card:hover .pg-ico{transform:none}}
 .stk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 .stk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .stk-item{width:100%;display:flex;align-items:center;gap:16px;padding:14px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:16px;text-align:left;color:var(--navy);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}

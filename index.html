@@ -81,9 +81,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   --a:calc((.14 + .36*(1 - var(--k)))*(1 - var(--s)) + .78*var(--s));
   --fg:color-mix(in srgb,#0b1b3a calc((1 - var(--nk))*100%),#eef1f6);
   --hov:color-mix(in srgb,rgba(30,95,168,.09) calc((1 - var(--nk))*100%),rgba(255,255,255,.12));
-  position:fixed;z-index:100;top:16px;left:20px;right:20px;max-width:max(1280px,calc(1560*var(--u)));margin-inline:auto;transition:--s .4s ease}
+  position:fixed;z-index:100;top:12px;left:20px;right:20px;max-width:1280px;margin-inline:auto;transition:--s .4s ease}
 .nav.on-light{--s:1}
-.bar{display:flex;align-items:center;padding:6px 24px;border-radius:20px;color:var(--fg);
+.bar{display:flex;align-items:center;gap:20px;padding:8px 14px 8px 22px;border-radius:20px;color:var(--fg);
   background:rgb(255 255 255 / var(--a));
   -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
   border:1px solid color-mix(in srgb,rgba(30,95,168,.28) calc((1 - var(--nk))*100%),rgba(255,255,255,.25));
@@ -102,10 +102,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .burger:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .mnav{display:none}
 .logo{display:flex;align-items:center;flex:1 1 0}
-.logo img{height:calc(76*var(--u));width:auto;display:block}
-.links{display:flex;gap:calc(30*var(--u));list-style:none;font-size:calc(19.5*var(--u));font-weight:500;opacity:calc(1 - var(--dip)*.82)}
-.side{flex:1 1 0;display:flex;align-items:center;justify-content:flex-end;gap:calc(40*var(--u));margin-left:calc(22*var(--u));font-size:calc(19.5*var(--u));font-weight:500}
-.cta{display:inline-flex;align-items:center;height:calc(56*var(--u));padding:0 calc(32*var(--u));border-radius:99px;white-space:nowrap;
+.logo img{height:46px;width:auto;display:block}
+.links{display:flex;gap:clamp(14px,2vw,28px);list-style:none;font-size:16px;font-weight:500;opacity:calc(1 - var(--dip)*.82)}
+.side{flex:1 1 0;display:flex;align-items:center;justify-content:flex-end;gap:22px;font-size:16px;font-weight:500}
+.cta{display:inline-flex;align-items:center;height:46px;padding:0 24px;border-radius:99px;white-space:nowrap;
   background:color-mix(in srgb,#0a3f91 calc((1 - var(--k))*100%),#fff);color:color-mix(in srgb,#fff calc((1 - var(--k))*100%),#0a3f91);opacity:calc(1 - var(--dip)*.62);transition:transform .25s}
 .cta:hover{transform:translateY(-1px)}
 h1{margin-top:calc(34*var(--u));width:min(94%,calc(1000*var(--u)));text-align:center;font-size:calc(78*var(--u));line-height:1.09;font-weight:600;letter-spacing:-.026em;color:var(--ink)}
@@ -552,8 +552,11 @@ else{document.documentElement.classList.add("intro-on");}})();
 #testimonials .t-head{text-align:center;margin-bottom:52px}
 #testimonials h2{margin:0;font-size:clamp(30px,3.4vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.022em;color:var(--b)}
 #testimonials .t-sub{margin:14px auto 0;max-width:460px;font-size:16.5px;line-height:1.5;color:var(--grey)}
-#testimonials .t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-#testimonials .t-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px 22px;box-shadow:0 6px 24px rgba(30,95,168,.06);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+#testimonials .t-grid{position:relative;overflow:hidden;padding:14px 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+#testimonials .t-track{display:flex;gap:22px;width:max-content;animation:tScroll 48s linear infinite;will-change:transform}
+#testimonials .t-grid:hover .t-track,#testimonials .t-grid:focus-within .t-track{animation-play-state:paused}
+@keyframes tScroll{to{transform:translateX(calc(-50% - 11px))}}
+#testimonials .t-card{flex:none;width:340px;aspect-ratio:1/1;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 24px 20px;box-shadow:0 6px 24px rgba(30,95,168,.06);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
 #testimonials .t-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(30,95,168,.14);border-color:rgba(46,196,182,.55)}
 #testimonials .t-top{display:flex;align-items:center;gap:13px}
 #testimonials .t-av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:19px}
@@ -561,9 +564,9 @@ else{document.documentElement.classList.add("intro-on");}})();
 #testimonials .t-name{font-size:16.5px;font-weight:600;line-height:1.2;color:#0b1b3a}
 #testimonials .t-when{margin-top:3px;font-size:13px;color:#8593a5}
 #testimonials .t-g{flex:none;width:24px;height:24px}
-#testimonials .t-stars{margin:20px 0 14px;color:var(--star);font-size:18px;letter-spacing:3px;line-height:1}
-#testimonials .t-quote{margin:0;flex:1;font-size:15.5px;line-height:1.6;color:var(--grey)}
-#testimonials .t-role{display:flex;align-items:center;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--b)}
+#testimonials .t-stars{margin:16px 0 12px;color:var(--star);font-size:18px;letter-spacing:3px;line-height:1}
+#testimonials .t-quote{margin:0;flex:1;min-height:0;overflow:hidden;font-size:15px;line-height:1.55;color:var(--grey)}
+#testimonials .t-role{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--b)}
 #testimonials .t-role svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--t-dark);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #testimonials .t-sum{display:flex;align-items:center;justify-content:center;gap:22px;margin:52px auto 0;width:max-content;max-width:100%;padding:18px 30px;border-radius:999px;background:var(--grey-bg);border:1px solid var(--line)}
 #testimonials .t-sum>svg{flex:none;width:36px;height:36px}
@@ -573,16 +576,15 @@ else{document.documentElement.classList.add("intro-on");}})();
 #testimonials .t-based{margin:0;font-size:13.5px;font-weight:500;color:var(--grey)}
 #testimonials .t-in{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 #testimonials .t-in.on{opacity:1;transform:none}
-@media (max-width:1100px){#testimonials .t-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){
   #testimonials{padding:72px 0 64px}
-  #testimonials .t-grid{display:flex;grid-template-columns:none;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 24px 18px;margin:0 -24px;scroll-padding:0 24px}
-  #testimonials .t-grid::-webkit-scrollbar{display:none}
-  #testimonials .t-card{flex:0 0 82%;max-width:340px;scroll-snap-align:start}
+  #testimonials .t-card{width:min(300px,78vw)}
+  #testimonials .t-track{gap:14px;animation-duration:40s}
+  @keyframes tScroll{to{transform:translateX(calc(-50% - 7px))}}
   #testimonials .t-sum{margin-top:28px;gap:14px;padding:16px 22px}
   #testimonials .t-score{font-size:28px}
 }
-@media (prefers-reduced-motion:reduce){#testimonials .t-in{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){#testimonials .t-in{opacity:1;transform:none;transition:none}#testimonials .t-grid{overflow-x:auto;-webkit-mask-image:none;mask-image:none}#testimonials .t-track{animation:none}}
 </style>
 <section id="testimonials" aria-labelledby="testiTitle">
   <div class="t-wrap">
@@ -620,15 +622,20 @@ else{document.documentElement.classList.add("intro-on");}})();
   var pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
   var grid=document.getElementById("testiGrid");
-  grid.innerHTML=data.map(function(d,i){
-    return '<article class="t-card t-in" style="--d:'+(i*.09)+'s">'+
+  var card=function(d,dup){
+    return '<article class="t-card"'+(dup?' aria-hidden="true"':'')+'>'+
       '<div class="t-top"><div class="t-av" style="background:'+d.c+'" aria-hidden="true">'+esc(d.n[0])+'</div>'+
       '<div class="t-who"><div class="t-name">'+esc(d.n)+'</div><div class="t-when">'+esc(d.w)+'</div></div>'+
       '<svg class="t-g" viewBox="0 0 48 48" aria-label="Google review"><use href="#t-gicon"/></svg></div>'+
       '<div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>'+
       '<blockquote class="t-quote">\u201C'+esc(d.q)+'\u201D</blockquote>'+
       '<div class="t-role">'+pin+'<span>'+esc(d.r)+'</span></div></article>';
-  }).join("");
+  };
+  var set=data.map(function(d){return card(d,false)}).join("");
+  var set2=data.map(function(d){return card(d,true)}).join("");
+  /* two identical sets side by side: the track slides left by exactly one set, then loops seamlessly */
+  grid.className+=" t-in";
+  grid.innerHTML='<div class="t-track">'+set+set2+'</div>';
   var els=document.querySelectorAll("#testimonials .t-in");
   if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("on")});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12});
