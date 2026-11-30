@@ -1,4 +1,4 @@
-/* Homy Bot: books visits inside the chat, answers questions about a listing, runs a guided budget search
+/* Dot: books visits inside the chat, answers questions about a listing, runs a guided budget search
    and captures leads for the CRM (Automation 1).
    Drop-in: <script src="homy-chat.js" defer></script> before </body> on every page.
    Reads HOMY_LISTINGS (index.html inline list or listings-data.js). Each listing may carry
@@ -31,7 +31,7 @@
   };
   /* wording the client can edit without touching the logic */
   var SCRIPT = {
-    welcome: "Assalam o Alaikum! I'm Homy Bot, here to help.\nAsk me anything in English or Urdu.\n\u0645\u06cc\u06ba \u06c1\u0648\u0645\u06cc \u0628\u0648\u0679 \u06c1\u0648\u06ba\u060c \u0645\u062f\u062f \u06a9\u06d2 \u0644\u06cc\u06d2 \u062d\u0627\u0636\u0631 \u06c1\u0648\u06ba\u06d4 \u0622\u067e \u0627\u0646\u06af\u0631\u06cc\u0632\u06cc \u06cc\u0627 \u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u06a9\u0686\u06be \u0628\u06be\u06cc \u067e\u0648\u0686\u06be \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4",
+    welcome: "Assalam o Alaikum! I'm Dot, here to help.\nAsk me anything in English or Urdu.\n\u0645\u06cc\u06ba \u0688\u0627\u0679 \u06c1\u0648\u06ba\u060c \u0645\u062f\u062f \u06a9\u06d2 \u0644\u06cc\u06d2 \u062d\u0627\u0636\u0631 \u06c1\u0648\u06ba\u06d4 \u0622\u067e \u0627\u0646\u06af\u0631\u06cc\u0632\u06cc \u06cc\u0627 \u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u06a9\u0686\u06be \u0628\u06be\u06cc \u067e\u0648\u0686\u06be \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4",
     welcome2: "I can book a visit, find a property, or answer questions about a listing.",
     consent: "I agree to receive property updates from Homy Properties by WhatsApp, SMS or email. Reply STOP anytime to unsubscribe.",
     consentYes: "Yes, I agree",
@@ -419,7 +419,7 @@
   /* ---- sending to n8n: events viewing_booked, lead_captured, handoff, opt_out ---- */
   function deliver(event, lead) {
     if (!CONFIG.WEBHOOK) {
-      try { console.info("[Homy Bot] CONFIG.WEBHOOK is empty, nothing was sent:", event, lead); } catch (e) {}
+      try { console.info("[Dot] CONFIG.WEBHOOK is empty, nothing was sent:", event, lead); } catch (e) {}
       return Promise.resolve({ ok: false, offline: true });
     }
     return post({ event: event, lead: lead }).then(function (res) {
@@ -869,13 +869,13 @@
     var st = make("style"); st.textContent = css; document.head.appendChild(st);
 
     var btn = make("button", "hc-launch");
-    btn.type = "button"; btn.setAttribute("aria-label", "Chat with Homy Bot"); btn.setAttribute("aria-expanded", "false");
+    btn.type = "button"; btn.setAttribute("aria-label", "Chat with Dot"); btn.setAttribute("aria-expanded", "false");
     btn.innerHTML = MASCOT;
 
     var box = make("section", "hc"); box.id = "homyChat"; box.hidden = true;
-    box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Homy Bot chat");
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Dot chat");
     var head = make("div", "hc-head");
-    var title = make("b", null, "Homy Bot"); title.appendChild(make("small", null, "Ask me anything \u00b7 \u0627\u0631\u062f\u0648 / English"));
+    var title = make("b", null, "Dot"); title.appendChild(make("small", null, "Ask me anything \u00b7 \u0627\u0631\u062f\u0648 / English"));
     var x = make("button", "hc-x", "\u00d7"); x.type = "button"; x.setAttribute("aria-label", "Close chat");
     var av = make("span", "hc-av"); av.setAttribute("aria-hidden", "true"); av.innerHTML = MASCOT;
     head.appendChild(av); head.appendChild(title); head.appendChild(x);
