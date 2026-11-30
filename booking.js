@@ -11,7 +11,7 @@
   "use strict";
 
   var CONFIG = {
-    webhookUrl: "",                       /* n8n webhook URL; leave empty for demo mode */
+    webhookUrl: "https://miral.app.n8n.cloud/webhook/homy-chat",                       /* n8n webhook URL; leave empty for demo mode */
     slots: ["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"],   /* 24h "HH:MM", edit freely */
     closedWeekdays: [5],                  /* 0 = Sunday ... 5 = Friday (office closed on Fridays) */
     monthsAhead: 3,                       /* how many months forward visitors can book */
