@@ -92,7 +92,7 @@ body.has-hero #siteHeader{margin-bottom:calc(var(--hdr-h,76px)*-1)}   /* header 
 
 @media (max-width:1024px){
   .hy-hero{min-height:440px}
-  .hy-hero__bg{background-position:72% 60%}
+  .hy-hero__bg{background-position:100% 60%}   /* pull the house fully into frame */
   .hy-hero::before{background:linear-gradient(90deg,rgba(226,238,252,.94) 0%,rgba(226,238,252,.7) 48%,rgba(226,238,252,.05) 78%)}
   .hy-hero__copy{max-width:520px}
 }
@@ -100,15 +100,15 @@ body.has-hero #siteHeader{margin-bottom:calc(var(--hdr-h,76px)*-1)}   /* header 
 @media (max-width:860px){
   .hy-hero{min-height:0;display:block;background:linear-gradient(180deg,#e2eefc 0%,#cfe2f8 100%)}
   .hy-hero::before{display:none}
-  .hy-hero__bg{inset:auto 0 0 0;height:min(50vw,340px);background:url("hero-house.webp") 78% 58%/cover no-repeat;
+  .hy-hero__bg{inset:auto 0 0 0;height:min(50vw,340px);background:url("hero-house.webp") 100% 58%/cover no-repeat;
     -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 45%);mask-image:linear-gradient(180deg,transparent 0,#000 45%)}
   .hy-hero__in{padding:calc(var(--hdr-h,66px) + 34px) 20px calc(min(50vw,340px) + 26px)}
   .hy-hero h1{font-size:clamp(30px,6.2vw,46px)}
   .hy-hero p{font-size:16.5px;max-width:540px}
 }
 @media (max-width:640px){
-  .hy-hero__bg{height:min(52vw,250px);background-image:url("hero-house-sm.webp");background-position:80% 56%}
-  .hy-hero__in{padding:calc(var(--hdr-h,66px) + 30px) 20px calc(min(52vw,250px) + 22px)}
+  .hy-hero__bg{height:min(62vw,270px);background-image:url("hero-house-sm.webp");background-position:100% 56%}   /* taller band so the whole house fits, centred */
+  .hy-hero__in{padding:calc(var(--hdr-h,66px) + 30px) 20px calc(min(62vw,270px) + 22px)}
   .hy-hero h1{font-size:clamp(30px,9vw,38px)}
   .hy-hero p{font-size:16px;max-width:none}
 }
