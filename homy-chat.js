@@ -256,6 +256,20 @@
     ".hc-launch .hc-ic{animation:hcbob 3.4s ease-in-out infinite}.hc-launch:hover .hc-ic{animation-duration:1.2s}" +
     ".hc-mav .hc-ic{width:100%;height:100%}.hc-av .hc-ic{width:100%;height:100%}" +
     "@media (prefers-reduced-motion:reduce){.hc-launch .hc-ic{animation:none}}";
+  /* chimney smoke, eyes that look around, and options shown as stacked buttons inside the message */
+  css += ".hc-sm{fill:#E3EFFB;opacity:0;transform-box:fill-box;transform-origin:center;animation:hcsmoke 3.6s ease-out infinite}" +
+    ".hc-sm2{animation-delay:1.2s}.hc-sm3{animation-delay:2.4s}" +
+    "@keyframes hcsmoke{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(90px,-300px) scale(2.1)}}" +
+    ".hc-mav .hc-smoke{display:none}" +
+    ".hc-look{transform:translate(var(--hx,0px),var(--hy,0px));transition:transform .35s ease-out}" +
+    ".hc-chips{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px}" +
+    ".hc-chip{display:block;width:100%;box-sizing:border-box;background:#fff;color:var(--navy);border:1px solid #d5dce7;border-radius:10px;padding:13px 16px;font-family:inherit;font-size:15.5px;font-weight:500;line-height:1.35;text-align:start;white-space:normal;transition:border-color .15s,color .15s,box-shadow .15s}" +
+    ".hc-chip:hover{background:#fff;color:var(--b);border-color:var(--b);box-shadow:0 2px 8px rgba(30,95,168,.15)}" +
+    ".hc-chip:focus-visible{outline:2px solid var(--b);outline-offset:2px}" +
+    ".hc-m .hc-chips{margin:14px 0 0;max-width:none;width:100%}" +
+    ".hc-m.hc-has-chips{align-self:stretch}" +
+    "@media (prefers-reduced-motion:reduce){.hc-sm{animation:none;opacity:0}.hc-look{transition:none}}";
+
   css += ".hc{width:640px;max-width:calc(100vw - 24px);height:min(580px,calc(100vh - 40px));height:min(580px,calc(100dvh - 40px));border-radius:16px}" +
     ".hc-head{padding:16px 22px}" +
     ".hc-log{padding:22px 26px;gap:20px}" +
@@ -267,7 +281,7 @@
     ".hc-chips{margin-left:46px;max-width:calc(100% - 46px);gap:10px}.hc-chip{padding:11px 18px}" +
     ".hc-form{padding:14px 20px;gap:10px}.hc-in{padding:13px 20px}" +
     "@media (max-width:520px){.hc{right:0;bottom:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;border-radius:0}.hc-log{padding:16px 14px;gap:16px}.hc-m.bot,.hc-m.me{padding:14px 16px}.hc-row.me .hc-col{max-width:84%}.hc-form{padding:12px}}";
-  var ICON = "<svg class='hc-ic' viewBox='240 255 1120 1090' aria-hidden='true' focusable='false'><path d='M1057 330a51 51 0 0 1 102 0V520H1057Z' fill='#083358'/><path d='M305 672L800 339L1295 672' fill='none' stroke='#083358' stroke-width='112' stroke-linecap='round' stroke-linejoin='round'/><path d='M755 502Q800 470 845 502L1205 745Q1240 770 1240 815L1240 1255Q1240 1330 1170 1330L430 1330Q360 1330 360 1255L360 815Q360 770 395 745Z' fill='#3FA4F8'/><g class='hc-eyes' fill='#083358'><path d='M560 885C560 858 580 837 607 837C634 837 654 858 654 885C654 895 647 895 640 892C628 886 618 880 607 880C596 880 586 886 574 892C567 895 560 895 560 885Z'/><path transform='translate(437 8)' d='M560 885C560 858 580 837 607 837C634 837 654 858 654 885C654 895 647 895 640 892C628 886 618 880 607 880C596 880 586 886 574 892C567 895 560 895 560 885Z'/></g><path d='M752 980C752 958 790 947 835 947C880 947 919 958 919 980C919 1030 880 1066 835 1066C790 1066 752 1030 752 980Z' fill='#083358'/></svg>";
+  var ICON = "<svg class='hc-ic' viewBox='240 255 1120 1090' aria-hidden='true' focusable='false'><path d='M1057 330a51 51 0 0 1 102 0V520H1057Z' fill='#083358'/><g class='hc-smoke'><circle class='hc-sm hc-sm1' cx='1108' cy='318' r='38'/><circle class='hc-sm hc-sm2' cx='1108' cy='318' r='38'/><circle class='hc-sm hc-sm3' cx='1108' cy='318' r='38'/></g><path d='M305 672L800 339L1295 672' fill='none' stroke='#083358' stroke-width='112' stroke-linecap='round' stroke-linejoin='round'/><path d='M755 502Q800 470 845 502L1205 745Q1240 770 1240 815L1240 1255Q1240 1330 1170 1330L430 1330Q360 1330 360 1255L360 815Q360 770 395 745Z' fill='#3FA4F8'/><g class='hc-eyes' fill='#083358'><g class='hc-look'><path d='M560 885C560 858 580 837 607 837C634 837 654 858 654 885C654 895 647 895 640 892C628 886 618 880 607 880C596 880 586 886 574 892C567 895 560 895 560 885Z'/><path transform='translate(437 8)' d='M560 885C560 858 580 837 607 837C634 837 654 858 654 885C654 895 647 895 640 892C628 886 618 880 607 880C596 880 586 886 574 892C567 895 560 895 560 885Z'/></g></g><path d='M752 980C752 958 790 947 835 947C880 947 919 958 919 980C919 1030 880 1066 835 1066C790 1066 752 1030 752 980Z' fill='#083358'/></svg>";
   var MIC_SVG = "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg>";
   var SPK_SVG = "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path class=\"hc-w\" d=\"M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/><path class=\"hc-sl\" d=\"M17 9l5 6M22 9l-5 6\"/></svg>";
 
@@ -393,7 +407,8 @@
   function cleanName(raw) {
     var s = String(raw).trim().replace(/\s+/g, " ").replace(/[.,!?;:\u06d4\u061f]+$/, "");
     var stripped = s
-      .replace(/^(?:(?:hi|hello|hey|salam|assalam o alaikum|assalamualaikum|aoa)[\s,!.]+)?(?:my name is|my name's|my name|name is|i am|i'm|this is|it is|it's|call me|mera naam|mera name|mera nam|naam|name|main|mein)(?:\s*[:\-]\s*|\s+)/i, "")
+      .replace(/^(?:(?:no+|nope|nahi+|nahin|nai|actually|sorry|wait|oops|wrong|correction)[\s,.!:;\-]+)+/i, "")
+      .replace(/^(?:(?:hi|hello|hey|salam|assalam o alaikum|assalamualaikum|aoa)[\s,!.]+)?(?:my name is|my name's|my name|name is|i am|i'm|this is|it is|it's|its|call me|mera naam|mera name|mera nam|naam|name|main|mein)(?:\s*[:\-]\s*|\s+)/i, "")
       .replace(/\s+(?:hai|hy|hain)$/i, "")
       .replace(/^(?:\u0645\u06cc\u0631\u0627 \u0646\u0627\u0645|\u0646\u0627\u0645)\s+/, "")
       .replace(/\s+\u06c1\u06d2$/, "")
@@ -495,7 +510,7 @@
     return h;
   }
   function me(text) { var m = make("div", "hc-m me", text); m.setAttribute("dir", "auto"); el.log.appendChild(wrapMsg(m, "me")); scroll(); }
-  function clearChips() { lastChipItems = null; [].slice.call(el.log.querySelectorAll(".hc-chips")).forEach(function (c) { c.remove(); }); }
+  function clearChips() { lastChipItems = null; [].slice.call(el.log.querySelectorAll(".hc-chips")).forEach(function (c) { var p = c.parentNode; if (p && p.classList) p.classList.remove("hc-has-chips"); c.remove(); }); }
   function chips(items) { q(function () { renderChips(items); }); }
   function renderChips(items) {
     clearChips(); lastChipItems = items;
@@ -506,7 +521,10 @@
       b.addEventListener("click", function () { clearChips(); me(lab); it.go(); });
       w.appendChild(b);
     });
-    el.log.appendChild(w); scroll();
+    var last = el.log.lastElementChild, host = null;
+    if (last && last.classList.contains("hc-row") && !last.classList.contains("me")) host = last.querySelector(".hc-m.bot");
+    if (host) { host.classList.add("hc-has-chips"); host.appendChild(w); } else el.log.appendChild(w);
+    scroll();
   }
   function card(l) { q(function () { renderCard(l); }); }
   function renderCard(l) {
@@ -1198,6 +1216,20 @@
     });
   }
 
+  /* the mascot's eyes drift around on their own and follow the cursor while it moves */
+  (function lookAround() {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var MX = 24, MY = 12, idle = null, root = document.documentElement, lastMove = 0;
+    function look(x, y) { root.style.setProperty("--hx", x.toFixed(1) + "px"); root.style.setProperty("--hy", y.toFixed(1) + "px"); }
+    function wander() { look((Math.random() * 2 - 1) * MX, (Math.random() * 2 - 1) * MY); idle = setTimeout(wander, 1300 + Math.random() * 2000); }
+    document.addEventListener("mousemove", function (e) {
+      var now = Date.now(); if (now - lastMove < 60) return; lastMove = now;
+      var ic = document.querySelector(".hc-launch:not([hidden]) .hc-ic, .hc:not([hidden]) .hc-av .hc-ic"); if (!ic) return;
+      var r = ic.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(1, d / 200);
+      clearTimeout(idle); look(dx / d * MX * k, dy / d * MY * k); idle = setTimeout(wander, 2500);
+    }, { passive: true });
+    wander();
+  })();
   window.HomyChat = { open: function () { if (el.box) openChat(); }, _t: { answerAbout: answerAbout, normalizeUrdu: normalizeUrdu, parseBudget: parseBudget, normPhone: normPhone, parseDay: parseDay, parseSlot: parseSlot, matchListings: matchListings, money: money, searchListings: searchListings, buildLead: buildLead, state: state, CONFIG: CONFIG } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
