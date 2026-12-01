@@ -136,6 +136,10 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 /* ---- seller form: square corners everywhere ---- */
 #sellForm .sf,#sellForm .sf *,#sellForm .sf *::before,#sellForm .sf *::after,
 #sellForm .done,#sellForm .done *,#sellForm .done *::before,#sellForm .done *::after{border-radius:0!important}
+/* ...except the step circles/connector and the Back / Next / Submit buttons, which stay rounded */
+#sellForm .sfstp .sfc{border-radius:50%!important}
+#sellForm .sfstp li::before{border-radius:3px!important}
+#sellForm .sf-nav .pg-btn,#sellForm .sf-submit .pg-btn,#sellForm .done .pg-btn{border-radius:99px!important}
 
 /* ---- seller form: phone layout ---- */
 @media (max-width:700px){
