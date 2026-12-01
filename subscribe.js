@@ -4,7 +4,7 @@
    While it is empty, visitors are told sign-up is not active and nothing is saved. */
 (function(){
   "use strict";
-  var CONFIG={webhookUrl:"https://miral.app.n8n.cloud/webhook/homy-chat",delay:25000};
+  var CONFIG={webhookUrl:"https://miral.app.n8n.cloud/webhook/ea14320a-e46d-4b2b-b6e3-bcf0b07d755c",delay:25000};
   var TEXT="Send me the latest property updates from Homy Properties";
 
   if(window.top!==window.self) return;   /* never inside the embedded floor plan */

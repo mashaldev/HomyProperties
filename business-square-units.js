@@ -5,7 +5,7 @@
    Put 0 as the instalment to mark a flat as SOLD. */
 window.BS_WA = "923170701616";
 /* n8n webhook for the Reserve button. When set, the request is sent here as JSON and WhatsApp is NOT opened. Leave empty to use WhatsApp. */
-window.BS_WEBHOOK = "http://localhost:5678/webhook-test/bs-reserve";
+window.BS_WEBHOOK = "https://miral.app.n8n.cloud/webhook/ea14320a-e46d-4b2b-b6e3-bcf0b07d755c";
 window.BS_FLOORS = {
   2: { label: "2nd floor", units: [
     [38,275,6,80000],[38,275,6,80000],[30,234,4,75000],[30,234,4,75000],[30,241,4,75000],

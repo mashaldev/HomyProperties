@@ -17,7 +17,7 @@
 (function () {
   "use strict";
   var CONFIG = {
-    WEBHOOK: window.HOMY_CHAT_WEBHOOK || "https://miral.app.n8n.cloud/webhook/homy-chat",   /* e.g. "https://YOUR-N8N/webhook/homy-chat" */
+    WEBHOOK: window.HOMY_CHAT_WEBHOOK || "https://miral.app.n8n.cloud/webhook/ea14320a-e46d-4b2b-b6e3-bcf0b07d755c",   /* e.g. "https://YOUR-N8N/webhook/homy-chat" */
     WHATSAPP: "https://wa.me/923181118989",
     PHONE: "+92 318 111 8989",
     PRIVACY_URL: "privacy-policy.html",
