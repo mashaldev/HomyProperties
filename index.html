@@ -831,9 +831,9 @@ requestAnimationFrame(loop);
   }),{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
   const watch=el=>{if(io)io.observe(el);else el.classList.add('in')};
 
-  /* ---------- how many cards to show: 3 on desktop/tablet, 2 on mobile ---------- */
+  /* ---------- how many cards to show: 3 on desktop/tablet, 4 on mobile ---------- */
   const phoneMQ=matchMedia('(max-width:640px)');
-  const perView=()=>phoneMQ.matches?2:3;
+  const perView=()=>phoneMQ.matches?4:3;
   phoneMQ.addEventListener('change',()=>render());
 
   /* ---------- render listings for the current type ---------- */
