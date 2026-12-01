@@ -113,7 +113,7 @@
       '<span class="ls-badge '+l.type+'">'+label+'</span>'+
       cmpBtn(l,cmp.indexOf(l.id)>-1)+
       '<button class="ls-heart" type="button" data-id="'+l.id+'" aria-pressed="'+fav+'" aria-label="'+(fav?"Remove from":"Save to")+' favourites: '+esc(l.title)+'">'+ic(P.heart)+'</button></div>'+
-      '<div class="ls-body"><h3><a class="tlink" href="property.html?id='+encodeURIComponent(l.id)+'">'+esc(l.title)+'</a></h3><p class="ls-loc">'+ic(P.pin)+esc(l.location)+'</p><ul class="ls-specs">'+specs(l)+'</ul>'+      '<div class="ls-price"><b>'+money(l.price)+(l.period?'<small>/ '+esc(l.period)+'</small>':'')+'</b><span class="ls-tag">'+(rent?"Available now":"Installments available")+'</span></div>'+
+      '<div class="ls-body"><h3><a class="tlink" href="property.html?id='+encodeURIComponent(l.id)+'">'+esc(l.title)+'</a></h3><p class="ls-loc">'+ic(P.pin)+esc(l.location)+'</p><ul class="ls-specs">'+specs(l)+'</ul>'+(l.description?'<p class="ls-desc">'+esc(l.description)+'</p>':'')+      '<div class="ls-price"><b>'+money(l.price)+(l.period?'<small>/ '+esc(l.period)+'</small>':'')+'</b>'+(rent?'<span class="ls-tag">Available now</span>':'')+'</div>'+
       '<div class="ls-acts"><a class="fill" href="property.html?id='+encodeURIComponent(l.id)+'">View Details</a><a class="line" href="'+enq+'&intent=viewing" data-book="'+esc(l.title+" ("+l.location+")")+'">Book Visit</a></div></div></article>';
   }
   function render(){

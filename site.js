@@ -42,8 +42,6 @@
     var s=SITE.social;
     ft.className="hy-footer";ft.id="contact";
     ft.innerHTML=
-    '<div class="hy-cta"><div class="hy-cta-in"><div><h3>Ready to find your next property?</h3><p>Talk to our team \u2014 we\u2019ll guide you from first viewing to final paperwork.</p></div>'+
-    '<a class="hy-btn" href="'+SITE.phones[0].href+'">Call '+SITE.phones[0].label+' <span aria-hidden="true">\u2192</span></a></div></div>'+
     '<div class="hy-main">'+
       '<div class="hy-brand"><a class="hy-logo" href="index.html" aria-label="Homy Properties home">'+logo+'</a>'+
       '<p class="hy-about">Connecting people with the right homes and commercial spaces across Islamabad, Rawalpindi and Lahore \u2014 with honest advice at every step.</p>'+
