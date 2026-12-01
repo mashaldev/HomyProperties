@@ -492,3 +492,68 @@ html.cmp-lock{overflow:hidden}
   .paper-grid.has-cta .pr-p{border:0;padding:0}
 }
 .pj-am .pg-card{border-radius:0}
+
+/* =====================================================================
+   PHONE CARD STYLE (<=640px): two-up grid, big rounded portrait image,
+   text sitting under it on the page, no box / shadow, pill-ish buttons.
+   Covers: Featured Properties, all listings, YouTube insights,
+   "What you can count on", "Everything a modern workplace needs", Meet the team.
+   ===================================================================== */
+@media (max-width:640px){
+  /* ---------- property cards (home featured + listings page) ---------- */
+  #listings .grid,.ls-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
+  #listings .card,.ls-card{background:transparent;box-shadow:none;border-radius:0;overflow:visible;transform:none}
+  #listings .card:hover,.ls-card:hover{transform:none;box-shadow:none}
+  #listings .media,.ls-media{aspect-ratio:4/5;border-radius:28px}
+  #listings .badge,.ls-badge{top:10px;left:10px;font-size:11px;padding:5px 10px}
+  #listings .heart,.ls-heart{top:9px;right:9px;width:34px;height:34px}
+  #listings .heart svg,.ls-heart svg{width:17px;height:17px}
+  #listings .body,.ls-body{padding:14px 2px 0}
+  #listings .body h3,.ls-body h3{font-size:17px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #listings .loc,.ls-loc{font-size:12.5px;gap:4px;margin-top:6px;color:var(--grey)}
+  #listings .loc svg,.ls-loc svg{width:14px;height:14px}
+  #listings .specs,.ls-specs{gap:4px 10px;margin:8px 0 0;padding:0;border:0;font-size:12px}
+  #listings .specs svg,.ls-specs svg{width:14px;height:14px}
+  #listings .specs li,.ls-specs li{gap:4px}
+  #listings .desc,.ls-desc{display:none}
+  #listings .priceRow,.ls-price{flex-direction:column;align-items:flex-start;gap:6px;margin:10px 0 12px}
+  #listings .price,.ls-price b{font-size:17px}
+  #listings .tag,.ls-tag{font-size:10.5px;padding:3px 8px}
+  #listings .acts,.ls-acts{grid-template-columns:1fr;gap:8px}
+  #listings .btn,.ls-acts a{height:42px;font-size:13.5px;border-radius:14px}
+
+  /* ---------- YouTube "Property Insights" ---------- */
+  #yt-section .yt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;overflow:visible;padding:0;margin:0}
+  #yt-section .yt-card{flex:none;max-width:none;background:transparent;box-shadow:none;border-radius:0;overflow:visible;transform:none}
+  #yt-section .yt-media{aspect-ratio:4/5;border-radius:28px}
+  #yt-section .yt-play{width:48px;height:48px;margin:-24px 0 0 -24px}
+  #yt-section .yt-play:before{margin-left:4px;border-width:9px 0 9px 14px}
+  #yt-section .yt-title{padding:14px 2px 0;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+  /* ---------- "What you can count on" ---------- */
+  body .why{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  body .why-card{background:var(--grey-bg,#F3F6FA);border-radius:28px;box-shadow:none;padding:22px 16px 24px;transform:none}
+  body .why-card:hover{transform:none;box-shadow:none}
+  body .why-card .ico{width:46px;height:46px;border-radius:50%;margin-bottom:14px}
+  body .why-card h3{font-size:16px}
+  body .why-card p{font-size:13.5px;line-height:1.5}
+
+  /* ---------- "Everything a modern workplace needs" ---------- */
+  .pj-am{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .pj-am .pg-card{border-radius:28px;box-shadow:none;padding:22px 16px 24px}
+  .pj-am .pg-card:hover{transform:none;box-shadow:none}
+  .pj-am .pg-ico{width:46px;height:46px;border-radius:50%;margin-bottom:14px}
+  .pj-am .pg-card h3{font-size:16px}
+  .pj-am .pg-card p{font-size:13.5px;line-height:1.5}
+
+  /* ---------- Meet the team ---------- */
+  body .tm-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px;align-items:start}
+  body .tm-card{max-width:none;padding:0;background:transparent;border:0;box-shadow:none;border-radius:0;text-align:left}
+  body .tm-card:hover{transform:none;box-shadow:none}
+  body .tm-photo{aspect-ratio:4/5;border-radius:28px}
+  body .tm-name{margin-top:14px;padding:0 2px;font-size:17px}
+  body .tm-role{padding:0 2px;white-space:normal;font-size:12.5px}
+  body .tm-meta{padding:0 2px;font-size:12px}
+  body .tm-spec{justify-content:flex-start;padding:8px 2px 0;border-top:0;white-space:normal}
+  body .tm-ct{justify-content:flex-start;padding:0 2px;margin-top:10px}
+}
