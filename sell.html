@@ -133,6 +133,40 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 @media (max-width:620px){
   .sec{padding:72px 0}
 }
+/* ---- seller form: square corners everywhere ---- */
+#sellForm .sf,#sellForm .sf *,#sellForm .sf *::before,#sellForm .sf *::after,
+#sellForm .done,#sellForm .done *,#sellForm .done *::before,#sellForm .done *::after{border-radius:0!important}
+
+/* ---- seller form: phone layout ---- */
+@media (max-width:700px){
+  #sellForm .wrap{padding:0 14px}
+  #sellForm .head{margin-bottom:28px}
+  #sellForm .head h2{font-size:27px}
+  #sellForm .head p{font-size:15px}
+  .sf{padding:22px 16px;--sfp:16px}
+  .sf-grp{margin-bottom:22px}
+  .sf-grp legend{margin-bottom:16px}
+  /* 16px+ stops iOS/Android from zooming the page when a field is focused */
+  .pg-field input[type=text],.pg-field input[type=tel],.pg-field input[type=email],.pg-field input[type=url],.pg-field input[type=number],.pg-field select,.pg-field textarea{font-size:16px;height:52px}
+  .pg-field textarea{height:auto;min-height:140px}
+  .pg-field{margin-bottom:16px}
+  .sf-two#roomsRow{grid-template-columns:1fr 1fr;gap:12px}
+  .sf-two#roomsRow .pg-field{margin-bottom:16px}
+  .drop{padding:24px 14px}
+  .sf-nav{gap:10px;margin-top:22px}
+  .sf-nav .sp{display:none}
+  .sf-nav .pg-btn{flex:1;padding:0 12px;height:52px;font-size:15.5px}
+  .sf-nav #sfBack{flex:0 0 38%}
+  .sf-note{margin-top:22px}
+  .sfstp li::before{top:15px}
+  .check{font-size:14px}
+  .check input{width:22px;height:22px}
+  .done{padding:30px 18px}
+  .done .row .pg-btn{width:100%}
+}
+@media (max-width:380px){
+  .sf-two#roomsRow{grid-template-columns:1fr}
+}
 @media (prefers-reduced-motion:reduce){.pg-btn,.drop,.sfstp .sfc{transition:none}.sf-step{animation:none}}
 </style>
 </head>
