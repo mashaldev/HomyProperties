@@ -256,17 +256,6 @@
     ".hc-launch .hc-ic{animation:hcbob 3.4s ease-in-out infinite}.hc-launch:hover .hc-ic{animation-duration:1.2s}" +
     ".hc-mav .hc-ic{width:100%;height:100%}.hc-av .hc-ic{width:100%;height:100%}" +
     "@media (prefers-reduced-motion:reduce){.hc-launch .hc-ic{animation:none}}";
-  css += ".hc{width:640px;max-width:calc(100vw - 24px);height:min(580px,calc(100vh - 40px));height:min(580px,calc(100dvh - 40px));border-radius:16px}" +
-    ".hc-head{padding:16px 22px}" +
-    ".hc-log{padding:22px 26px;gap:20px}" +
-    ".hc-row{gap:12px}.hc-col{gap:8px;max-width:calc(100% - 46px)}.hc-row.me .hc-col{max-width:78%}" +
-    ".hc-m.bot,.hc-m.me{padding:16px 22px;font-size:16px;line-height:1.65;border-radius:16px}" +
-    ".hc-m.bot{border-bottom-left-radius:6px}.hc-m.me{border-bottom-right-radius:6px}" +
-    ".hc-ts{margin-top:2px;padding:0 4px}" +
-    ".hc-card,.hc-dots{margin-left:46px}.hc-card{padding:14px 18px;line-height:1.6;max-width:80%}" +
-    ".hc-chips{margin-left:46px;max-width:calc(100% - 46px);gap:10px}.hc-chip{padding:11px 18px}" +
-    ".hc-form{padding:14px 20px;gap:10px}.hc-in{padding:13px 20px}" +
-    "@media (max-width:520px){.hc{right:0;bottom:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;border-radius:0}.hc-log{padding:16px 14px;gap:16px}.hc-m.bot,.hc-m.me{padding:14px 16px}.hc-row.me .hc-col{max-width:84%}.hc-form{padding:12px}}";
   var ICON = "<svg class='hc-ic' viewBox='240 255 1120 1090' aria-hidden='true' focusable='false'><path d='M1057 330a51 51 0 0 1 102 0V520H1057Z' fill='#083358'/><path d='M305 672L800 339L1295 672' fill='none' stroke='#083358' stroke-width='112' stroke-linecap='round' stroke-linejoin='round'/><path d='M755 502Q800 470 845 502L1205 745Q1240 770 1240 815L1240 1255Q1240 1330 1170 1330L430 1330Q360 1330 360 1255L360 815Q360 770 395 745Z' fill='#3FA4F8'/><g class='hc-eyes' fill='#083358'><path d='M560 885C560 858 580 837 607 837C634 837 654 858 654 885C654 895 647 895 640 892C628 886 618 880 607 880C596 880 586 886 574 892C567 895 560 895 560 885Z'/><path transform='translate(437 8)' d='M560 885C560 858 580 837 607 837C634 837 654 858 654 885C654 895 647 895 640 892C628 886 618 880 607 880C596 880 586 886 574 892C567 895 560 895 560 885Z'/></g><path d='M752 980C752 958 790 947 835 947C880 947 919 958 919 980C919 1030 880 1066 835 1066C790 1066 752 1030 752 980Z' fill='#083358'/></svg>";
   var MIC_SVG = "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg>";
   var SPK_SVG = "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path class=\"hc-w\" d=\"M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/><path class=\"hc-sl\" d=\"M17 9l5 6M22 9l-5 6\"/></svg>";
@@ -332,10 +321,7 @@
     r.onend = function () {
       voice.listening = false; voice.rec = null;
       el.mic.classList.remove("on"); el.mic.setAttribute("aria-pressed", "false"); el.input.placeholder = ph();
-      if (finalText.trim()) {
-        if (state.step === "name" || state.step === "phone") { el.input.value = finalText.trim(); el.input.focus(); return; }
-        setSpeaker(true); onSubmit({ preventDefault: function () {} });
-      }
+      if (finalText.trim()) { setSpeaker(true); onSubmit({ preventDefault: function () {} }); }
     };
     try { r.start(); } catch (e) { voice.rec = null; }
   }
@@ -388,21 +374,6 @@
     [/^It is in (.+)\.$/, function (m) { return "\u06cc\u06c1 " + m[1] + " \u0645\u06cc\u06ba \u06c1\u06d2\u06d4"; }],
     [/^(.+) is (PKR .+)\.$/, function (m) { return m[1] + " \u06a9\u06cc \u0642\u06cc\u0645\u062a " + m[2] + " \u06c1\u06d2\u06d4"; }]
   ];
-  URDU_RULES.push([/^Got it, I have changed your name to (.+)\. What is your phone number\?$/, function (m) { return "\u0679\u06be\u06cc\u06a9 \u06c1\u06d2\u060c \u0622\u067e \u06a9\u0627 \u0646\u0627\u0645 " + m[1] + " \u06a9\u0631 \u062f\u06cc\u0627 \u06c1\u06d2\u06d4 \u0622\u067e \u06a9\u0627 \u0641\u0648\u0646 \u0646\u0645\u0628\u0631 \u06a9\u06cc\u0627 \u06c1\u06d2\u061f"; }]);
-  /* the name exactly as the person means it: strips "my name is ...", "mera naam ... hai", trailing dots, and tidies lowercase names */
-  function cleanName(raw) {
-    var s = String(raw).trim().replace(/\s+/g, " ").replace(/[.,!?;:\u06d4\u061f]+$/, "");
-    var stripped = s
-      .replace(/^(?:(?:hi|hello|hey|salam|assalam o alaikum|assalamualaikum|aoa)[\s,!.]+)?(?:my name is|my name's|my name|name is|i am|i'm|this is|it is|it's|call me|mera naam|mera name|mera nam|naam|name|main|mein)(?:\s*[:\-]\s*|\s+)/i, "")
-      .replace(/\s+(?:hai|hy|hain)$/i, "")
-      .replace(/^(?:\u0645\u06cc\u0631\u0627 \u0646\u0627\u0645|\u0646\u0627\u0645)\s+/, "")
-      .replace(/\s+\u06c1\u06d2$/, "")
-      .trim();
-    if (stripped.length >= 2) s = stripped;
-    if (/^[a-z\s.'\-]+$/.test(s)) s = s.replace(/(^|[\s\-'])([a-z])/g, function (a, b, c) { return b + c.toUpperCase(); });
-    return s;
-  }
-  function validName(n) { return n.length >= 2 && n.length <= 60 && !/\d{3,}/.test(n) && /[A-Za-z\u0600-\u06ff]/.test(n); }
   function trLine(l) {
     if (URDU[l] != null) return URDU[l];
     for (var i = 0; i < URDU_RULES.length; i++) { var m = l.match(URDU_RULES[i][0]); if (m) return URDU_RULES[i][1](m); }
@@ -1029,15 +1000,11 @@
         if (s) return pickSlot(s);
         say("Our visit slots are " + CONFIG.SLOTS.join(", ") + ". Which works?"); return;
       case "name":
-        var nm = cleanName(state.raw != null ? state.raw : text);
-        if (!validName(nm)) { say("Please type your name."); return; }
+        var nm = text.trim().replace(/\s+/g, " ");
+        if (nm.length < 2 || nm.length > 60 || /\d{3,}/.test(nm)) { say("Please type your name."); return; }
         state.lead.name = nm; return askPhone();
       case "phone":
-        var p = normPhone(text), rawIn = state.raw != null ? state.raw : text;
-        if (!p && !/\d/.test(rawIn) && !/^(yes|no|ok|okay|cancel|back|stop|hi|hello)$/i.test(rawIn.trim())) {
-          var fixed = cleanName(rawIn);
-          if (validName(fixed)) { state.lead.name = fixed; say("Got it, I have changed your name to " + fixed + ". What is your phone number?\n(e.g. 0300 1234567)"); return; }
-        }
+        var p = normPhone(text);
         if (!p) { say("That doesn't look like a Pakistani mobile number. Please enter it like 0300 1234567 or +92 300 1234567."); return; }
         state.lead.phone = p; state.known.name = state.lead.name; state.known.phone = p;
         return afterContact();
@@ -1106,7 +1073,6 @@
     if (state.lang !== "ur" && /[\u0600-\u06ff]/.test(v)) { state.lang = "ur"; applyLang(); }
     if (OPTOUT.test(v)) return optOut();
     if (/^(idle|property|askprop|search|intent|type|budget|area)$/.test(state.step)) { state.history.push(v.slice(0, 200)); if (state.history.length > 10) state.history.shift(); }
-    state.raw = v.slice(0, 500);
     handle(normalizeUrdu(v.slice(0, 500)));
   }
 
