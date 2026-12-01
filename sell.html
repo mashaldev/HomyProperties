@@ -51,6 +51,32 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 .price-read{font-size:13.5px;font-weight:600;color:var(--t-dark);min-height:1.2em}
 .is-hidden{display:none!important}
 
+
+/* ---- multi-step ---- */
+.sf{--sfp:40px;scroll-margin-top:110px}
+.sfstp{list-style:none;margin:4px 0 0;padding:0;display:flex}
+.sfstp li{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#8593a5;text-align:center}
+.sfstp li::before{content:"";position:absolute;top:15px;right:50%;width:100%;height:3px;border-radius:3px;background:#e4eeee;z-index:0}
+.sfstp li:first-child::before{display:none}
+.sfstp li.is-done::before,.sfstp li.is-on::before{background:linear-gradient(90deg,var(--t),var(--t))}
+.sfstp .sfc{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;border:0;display:grid;place-items:center;background:#e4f3f1;color:var(--t-dark);font:inherit;font-size:13px;font-weight:700;cursor:default;transition:background .25s,color .25s,box-shadow .25s}
+.sfstp li.is-done .sfc,.sfstp li.is-on .sfc{background:linear-gradient(135deg,var(--t),#27d3a2);color:#fff}
+.sfstp li.is-done .sfc{cursor:pointer}
+.sfstp li.is-on .sfc{box-shadow:0 0 0 5px rgba(46,196,182,.22)}
+.sfstp li.is-on,.sfstp li.is-done{color:#17427a}
+.sfstp .sfc:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.sf-banner{margin:26px calc(var(--sfp)*-1) 30px;padding:13px 16px;text-align:center;background:#c9f2e4;color:#3b6b74;font-size:17px;font-weight:600;letter-spacing:.01em}
+.sf-step{animation:stepIn .3s ease}
+.sf-step[hidden]{display:none}
+.sf-step legend{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@keyframes stepIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.sf-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}
+.sf-nav [hidden]{display:none!important}
+.sf-nav .sp{flex:1}
+.pg-btn.next{background:linear-gradient(90deg,#1E5FA8,#2EC4B6)}
+.pg-btn.next:hover{background:linear-gradient(90deg,#174f8f,#138f84)}
+.sf-note{display:block;text-align:center;margin-top:14px}
+
 /* uploads */
 .drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:30px 20px;border-radius:16px;border:2px dashed rgba(30,95,168,.3);background:var(--grey-bg);cursor:pointer;transition:border-color .2s,background .2s}
 .drop:hover,.drop.over,.drop:focus-within{border-color:var(--b);background:#eef4fb}
@@ -97,7 +123,10 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 .done .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
 @media (max-width:700px){
-  .sf{padding:26px 18px;border-radius:16px}
+  .sf{padding:26px 18px;border-radius:16px;--sfp:18px}
+  .sfstp li span.sft{display:none}
+  .sf-banner{font-size:15.5px;margin-top:20px;margin-bottom:24px}
+  .sf-nav .pg-btn{padding:0 24px}
   .sf-two,.sf-three{grid-template-columns:1fr;gap:0}
   .sf-grp legend{font-size:17.5px}
   .thumbs{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
@@ -106,7 +135,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 @media (max-width:620px){
   .sec{padding:72px 0}
 }
-@media (prefers-reduced-motion:reduce){.pg-btn,.drop{transition:none}}
+@media (prefers-reduced-motion:reduce){.pg-btn,.drop,.sfstp .sfc{transition:none}.sf-step{animation:none}}
 </style>
 </head>
 <body>
@@ -121,7 +150,15 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
     <div class="head"><span class="eyebrow">Seller Enquiry</span><h2 id="formTitle">Tell us about your property</h2><p>The more complete your details, photos and video, the faster we can value your property and find the right buyer. All fields are required unless marked optional. New to selling? See <a href="how-it-works.html#sell">how it works</a> or read the <a href="faq.html#selling">selling FAQs</a>.</p></div>
 
     <form class="sf" id="sf" novalidate>
-      <fieldset class="sf-grp">
+      <ol class="sfstp" id="sfstp" aria-label="Form progress">
+        <li><button type="button" class="sfc" aria-label="Step 1: Your details">1</button><span class="sft">Your details</span></li>
+        <li><button type="button" class="sfc" aria-label="Step 2: Property details">2</button><span class="sft">Property</span></li>
+        <li><button type="button" class="sfc" aria-label="Step 3: Location">3</button><span class="sft">Location</span></li>
+        <li><button type="button" class="sfc" aria-label="Step 4: Photos, videos and documents">4</button><span class="sft">Uploads</span></li>
+      </ol>
+      <div class="sf-banner" id="sfBanner" aria-live="polite">Step 1 &ndash; Your details</div>
+
+      <fieldset class="sf-grp sf-step" data-step="1">
         <legend><span class="n">1</span>Your details</legend>
         <div class="sf-two">
           <div class="pg-field"><label for="fName">Full name</label><input id="fName" name="name" type="text" autocomplete="name"><span class="pg-err" id="eName" role="alert"></span></div>
@@ -130,7 +167,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
         <div class="pg-field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email"><span class="pg-err" id="eEmail" role="alert"></span></div>
       </fieldset>
 
-      <fieldset class="sf-grp">
+      <fieldset class="sf-grp sf-step" data-step="2" hidden>
         <legend><span class="n">2</span>Property details</legend>
         <div class="sf-two">
           <div class="pg-field"><label for="fType">Property type</label>
@@ -155,12 +192,12 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
         <div class="pg-field"><label for="fDesc">Description</label><textarea id="fDesc" name="description" placeholder="Tell us about the property: condition, floors, utilities, ownership status, nearby landmarks, why you are selling…"></textarea><span class="pg-err" id="eDesc" role="alert"></span></div>
       </fieldset>
 
-      <fieldset class="sf-grp">
+      <fieldset class="sf-grp sf-step" data-step="3" hidden>
         <legend><span class="n">3</span>Google Maps location</legend>
         <div class="pg-field"><label for="fMap">Google Maps link</label><input id="fMap" name="mapLink" type="url" inputmode="url" placeholder="https://maps.app.goo.gl/…"><span class="hint"><b>How to get it:</b> open Google Maps, find your property, tap <b>Share</b> and copy the link.</span><span class="pg-err" id="eMap" role="alert"></span></div>
       </fieldset>
 
-      <fieldset class="sf-grp">
+      <fieldset class="sf-grp sf-step" data-step="4" hidden>
         <legend><span class="n">4</span>Photos, videos &amp; documents</legend>
         <div class="pg-field">
           <span class="lbl">Property photos <span class="count" id="photoCount">0 added</span></span>
@@ -187,9 +224,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
           <div class="thumbs" id="docThumbs"></div>
           <span class="pg-err" id="eDocs" role="alert"></span>
         </div>
-      </fieldset>
-
-      <div class="pg-field" style="margin-bottom:0">
+            <div class="pg-field" style="margin-bottom:0">
         <label class="check" for="fOwn"><input id="fOwn" name="owner" type="checkbox"><span>I confirm that I am the owner of this property, or authorised to sell it, and that the details above are correct.</span></label>
         <span class="pg-err" id="eOwn" role="alert"></span>
       </div>
@@ -197,10 +232,15 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
         <label class="check" for="fUpdates"><input id="fUpdates" name="updates" type="checkbox"><span>Send me the latest property updates, new listings and offers from Homy Properties.</span></label>
       </div>
 
-      <div class="sf-submit">
-        <button class="pg-btn" type="submit" id="sfBtn">Submit my property</button>
-        <span class="sf-note">Free valuation · no obligation</span>
+      </fieldset>
+
+      <div class="sf-nav">
+        <button class="pg-btn line" type="button" id="sfBack" hidden>&larr; Back</button>
+        <span class="sp"></span>
+        <button class="pg-btn next" type="button" id="sfNext">Next &rarr;</button>
+        <button class="pg-btn" type="submit" id="sfBtn" hidden>Submit my property</button>
       </div>
+      <span class="sf-note">Free valuation &middot; no obligation</span>
       <p class="sf-msg" id="sfMsg" role="alert" hidden></p>
     </form>
 
@@ -342,8 +382,8 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
     drop.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files)add(kind,e.dataTransfer.files)});
   });
 
-  /* ---------- validation ---------- */
-  function validate(){
+  /* ---------- validation (one step at a time) ---------- */
+  function validate(step){
     var v={
       name:$("fName").value.trim(),phone:$("fPhone").value.trim(),mail:$("fEmail").value.trim(),
       type:$("fType").value,city:$("fCity").value,cityOther:$("fCityOther").value.trim(),loc:$("fLoc").value.trim(),
@@ -352,30 +392,80 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
     };
     var bad=[];
     function chk(cond,id,eid,msg){if(err(id,eid,cond?"":msg))bad.push(id)}
-    chk(v.name.length>=2,"fName","eName","Please enter your full name.");
-    chk(/^[+()\d][\d\s()-]{6,}$/.test(v.phone),"fPhone","ePhone","Enter a valid phone number.");
-    chk(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.mail),"fEmail","eEmail","Enter a valid email address.");
-    chk(!!v.type,"fType","eType","Please select the property type.");
-    chk(!!v.city,"fCity","eCity","Please select the city.");
-    if(cityOther())chk(v.cityOther.length>=2,"fCityOther","eCityOther","Please type your city name.");
-    chk(v.loc.length>=5,"fLoc","eLoc","Please enter the location or society and address.");
-    chk(v.area>0&&isFinite(v.area),"fArea","eArea","Enter the area size.");
-    chk(v.price>0&&isFinite(v.price),"fPrice","ePrice","Enter your expected price in PKR.");
-    if(rooms()){
-      chk(v.beds!==""&&+v.beds>=0,"fBeds","eBeds","Enter the number of bedrooms.");
-      chk(v.baths!==""&&+v.baths>=0,"fBaths","eBaths","Enter the number of bathrooms.");
+    if(step===1){
+      chk(v.name.length>=2,"fName","eName","Please enter your full name.");
+      chk(/^[+()\d][\d\s()-]{6,}$/.test(v.phone),"fPhone","ePhone","Enter a valid phone number.");
+      chk(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.mail),"fEmail","eEmail","Enter a valid email address.");
     }
-    chk(v.desc.length>=15,"fDesc","eDesc","Please describe the property (at least a short sentence).");
-    chk(isMapLink(v.map),"fMap","eMap","Paste a valid Google Maps link (maps.app.goo.gl or google.com/maps).");
-    if(photos.length<CONFIG.minPhotos){err("fPhotos","ePhotos","Please add at least "+CONFIG.minPhotos+" photos.");bad.push("photoDrop")}
-    else if(!$("ePhotos").textContent)err("fPhotos","ePhotos","");
-    if(videos.length<CONFIG.minVideos){err("fVideos","eVideos","Please add at least "+CONFIG.minVideos+" video.");bad.push("videoDrop")}
-    else if(!$("eVideos").textContent)err("fVideos","eVideos","");
-    if(docs.length<CONFIG.minDocs){err("fDocs","eDocs","Please add at least "+CONFIG.minDocs+" document.");bad.push("docDrop")}
-    else if(!$("eDocs").textContent)err("fDocs","eDocs","");
-    chk($("fOwn").checked,"fOwn","eOwn","Please confirm that you are the owner or authorised to sell.");
-    return bad.length?{bad:bad}:{ok:true,v:v};
+    if(step===2){
+      chk(!!v.type,"fType","eType","Please select the property type.");
+      chk(!!v.city,"fCity","eCity","Please select the city.");
+      if(cityOther())chk(v.cityOther.length>=2,"fCityOther","eCityOther","Please type your city name.");
+      chk(v.loc.length>=5,"fLoc","eLoc","Please enter the location or society and address.");
+      chk(v.area>0&&isFinite(v.area),"fArea","eArea","Enter the area size.");
+      chk(v.price>0&&isFinite(v.price),"fPrice","ePrice","Enter your expected price in PKR.");
+      if(rooms()){
+        chk(v.beds!==""&&+v.beds>=0,"fBeds","eBeds","Enter the number of bedrooms.");
+        chk(v.baths!==""&&+v.baths>=0,"fBaths","eBaths","Enter the number of bathrooms.");
+      }
+      chk(v.desc.length>=15,"fDesc","eDesc","Please describe the property (at least a short sentence).");
+    }
+    if(step===3){
+      chk(isMapLink(v.map),"fMap","eMap","Paste a valid Google Maps link (maps.app.goo.gl or google.com/maps).");
+    }
+    if(step===4){
+      if(photos.length<CONFIG.minPhotos){err("fPhotos","ePhotos","Please add at least "+CONFIG.minPhotos+" photos.");bad.push("photoDrop")}
+      else if(!$("ePhotos").textContent)err("fPhotos","ePhotos","");
+      if(videos.length<CONFIG.minVideos){err("fVideos","eVideos","Please add at least "+CONFIG.minVideos+" video.");bad.push("videoDrop")}
+      else if(!$("eVideos").textContent)err("fVideos","eVideos","");
+      if(docs.length<CONFIG.minDocs){err("fDocs","eDocs","Please add at least "+CONFIG.minDocs+" document.");bad.push("docDrop")}
+      else if(!$("eDocs").textContent)err("fDocs","eDocs","");
+      chk($("fOwn").checked,"fOwn","eOwn","Please confirm that you are the owner or authorised to sell.");
+    }
+    return {ok:!bad.length,bad:bad,v:v};
   }
+
+  /* ---------- steps ---------- */
+  var TITLES=["Your details","Property details","Google Maps location","Photos, videos & documents"];
+  var stepEls=[].slice.call(f.querySelectorAll(".sf-step")),dots=[].slice.call(document.querySelectorAll("#sfstp li")),
+      N=stepEls.length,cur=1,reached=1,backBtn=$("sfBack"),nextBtn=$("sfNext"),subBtn=$("sfBtn");
+  function show(n,move){
+    cur=n;if(n>reached)reached=n;
+    stepEls.forEach(function(el,i){el.hidden=(i+1!==n)});
+    dots.forEach(function(d,i){
+      d.classList.toggle("is-done",i+1<n);d.classList.toggle("is-on",i+1===n);
+      var c=d.querySelector(".sfc");
+      if(i+1===n)c.setAttribute("aria-current","step");else c.removeAttribute("aria-current");
+      c.disabled=(i+1>reached);
+    });
+    $("sfBanner").textContent="Step "+n+" \u2013 "+TITLES[n-1];
+    backBtn.hidden=(n===1);nextBtn.hidden=(n===N);subBtn.hidden=(n!==N);
+    $("sfMsg").hidden=true;
+    if(move){
+      f.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+      var first=stepEls[n-1].querySelector("input:not([type=file]):not([type=checkbox]),select,textarea");
+      if(first)setTimeout(function(){try{first.focus({preventScroll:true})}catch(x){}},350);
+    }
+  }
+  function focusBad(r){
+    var first=$(r.bad[0]);
+    if(first){first.scrollIntoView({behavior:"smooth",block:"center"});if(first.focus)setTimeout(function(){try{first.focus({preventScroll:true})}catch(x){}},350)}
+  }
+  nextBtn.addEventListener("click",function(){
+    var r=validate(cur);
+    if(!r.ok){focusBad(r);return}
+    show(cur+1,true);
+  });
+  backBtn.addEventListener("click",function(){if(cur>1)show(cur-1,true)});
+  dots.forEach(function(d,i){
+    d.querySelector(".sfc").addEventListener("click",function(){
+      if(i+1===cur||i+1>reached)return;
+      if(i+1>cur){var r=validate(cur);if(!r.ok){focusBad(r);return}}
+      show(i+1,true);
+    });
+  });
+  show(1,false);
+
   ["fName","fPhone","fEmail","fType","fCity","fCityOther","fLoc","fArea","fPrice","fBeds","fBaths","fDesc","fMap"].forEach(function(id){
     var el=$(id);el.addEventListener("input",function(){if(el.getAttribute("aria-invalid"))el.removeAttribute("aria-invalid")});
   });
@@ -395,13 +485,14 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
   function fail(m){var el=$("sfMsg");el.textContent=m;el.hidden=false}
   f.addEventListener("submit",function(e){
     e.preventDefault();$("sfMsg").hidden=true;
-    var r=validate();
-    if(!r.ok){
-      var first=$(r.bad[0]);
-      if(first){first.scrollIntoView({behavior:"smooth",block:"center"});if(first.focus)setTimeout(function(){try{first.focus({preventScroll:true})}catch(x){}},350)}
-      return;
+    if(cur<N){nextBtn.click();return}   /* Enter key on steps 1 to 3 goes to the next step */
+    var r;
+    for(var st=1;st<=N;st++){
+      r=validate(st);
+      if(!r.ok){if(st!==cur)show(st,false);focusBad(r);return}
     }
-    var v=r.v,ref=nextRef(),btn=$("sfBtn");
+    var v=r.v;
+    var ref=nextRef(),btn=$("sfBtn");
     var rec={ref:ref,createdAt:new Date().toISOString(),name:v.name,phone:v.phone,email:v.mail,
       propertyType:v.type,city:v.city==="Other"?v.cityOther:v.city,location:v.loc,area:v.area,areaUnit:$("fUnit").value,expectedPrice:v.price,
       bedrooms:ROOMY[v.type]?+v.beds:null,bathrooms:ROOMY[v.type]?+v.baths:null,
