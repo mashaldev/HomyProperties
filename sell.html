@@ -65,16 +65,15 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 .sfstp li.is-on .sfc{box-shadow:0 0 0 5px rgba(46,196,182,.22)}
 .sfstp li.is-on,.sfstp li.is-done{color:#17427a}
 .sfstp .sfc:focus-visible{outline:2px solid var(--b);outline-offset:3px}
-.sf-banner{margin:26px calc(var(--sfp)*-1) 30px;padding:13px 16px;text-align:center;background:#c9f2e4;color:#3b6b74;font-size:17px;font-weight:600;letter-spacing:.01em}
-.sf-step{animation:stepIn .3s ease}
+.sf-step{animation:stepIn .3s ease;margin-top:34px!important}
 .sf-step[hidden]{display:none}
 .sf-step legend{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @keyframes stepIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .sf-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}
 .sf-nav [hidden]{display:none!important}
 .sf-nav .sp{flex:1}
-.pg-btn.next{background:linear-gradient(90deg,#1E5FA8,#2EC4B6)}
-.pg-btn.next:hover{background:linear-gradient(90deg,#174f8f,#138f84)}
+.pg-btn.next{background:#0a3f91}
+.pg-btn.next:hover{background:#083377}
 .sf-note{display:block;text-align:center;margin-top:14px}
 
 /* uploads */
@@ -125,7 +124,6 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
 @media (max-width:700px){
   .sf{padding:26px 18px;border-radius:16px;--sfp:18px}
   .sfstp li span.sft{display:none}
-  .sf-banner{font-size:15.5px;margin-top:20px;margin-bottom:24px}
   .sf-nav .pg-btn{padding:0 24px}
   .sf-two,.sf-three{grid-template-columns:1fr;gap:0}
   .sf-grp legend{font-size:17.5px}
@@ -156,7 +154,6 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
         <li><button type="button" class="sfc" aria-label="Step 3: Location">3</button><span class="sft">Location</span></li>
         <li><button type="button" class="sfc" aria-label="Step 4: Photos, videos and documents">4</button><span class="sft">Uploads</span></li>
       </ol>
-      <div class="sf-banner" id="sfBanner" aria-live="polite">Step 1 &ndash; Your details</div>
 
       <fieldset class="sf-grp sf-step" data-step="1">
         <legend><span class="n">1</span>Your details</legend>
@@ -438,7 +435,6 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
       if(i+1===n)c.setAttribute("aria-current","step");else c.removeAttribute("aria-current");
       c.disabled=(i+1>reached);
     });
-    $("sfBanner").textContent="Step "+n+" \u2013 "+TITLES[n-1];
     backBtn.hidden=(n===1);nextBtn.hidden=(n===N);subBtn.hidden=(n!==N);
     $("sfMsg").hidden=true;
     if(move){
