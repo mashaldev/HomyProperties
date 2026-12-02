@@ -153,6 +153,15 @@ h1 .l2{color:color-mix(in srgb,#0b1b3a calc((1 - var(--k))*100%),#fff)}
   h1{font-size:clamp(24px,8.2vw,56px)}
 }
 
+/* phones only: the house / office photo is zoomed in (sides cropped by the screen edges) and sits on the bottom edge of the hero,
+   so it runs down behind the Residential / Commercial toggle. The bottom blur is off so the ground stays sharp. */
+@media (max-width:640px){
+  .cut{bottom:0}
+  .cut.apt{width:180vw;max-width:none;height:auto}
+  .cut.house{width:205vw;max-width:none;height:auto}
+  .tilt{display:none}
+}
+
 @media (min-width:821px) and (max-width:1100px){
   .burger{display:block}
   .links{display:none}
