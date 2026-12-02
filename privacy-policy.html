@@ -28,6 +28,20 @@
 <div id="siteFooter"></div>
 <script src="nav.js"></script>
 <script src="site.js"></script>
+<script>
+/* highlight the section being read in the "On this page" chips and keep the active chip in view */
+(function(){
+  var links=[].slice.call(document.querySelectorAll(".lg-toc a"));
+  if(!links.length||!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(!e.isIntersecting)return;
+      links.forEach(function(a){var on=a.getAttribute("href")==="#"+e.target.id;a.classList.toggle("on",on);
+        var ol=a.parentNode.parentNode;
+        if(on&&ol.scrollWidth>ol.clientWidth)ol.scrollTo({left:a.parentNode.offsetLeft-(ol.clientWidth-a.offsetWidth)/2,behavior:"smooth"})})});
+  },{rootMargin:"-20% 0px -65% 0px"});
+  links.forEach(function(a){var t=document.querySelector(a.getAttribute("href"));if(t)io.observe(t)});
+})();
+</script>
 <script src="listings-data.js"></script>
 <script src="homy-chat.js" defer></script>
 <script src="subscribe.js" defer></script>

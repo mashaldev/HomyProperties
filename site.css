@@ -596,3 +596,19 @@ html.cmp-lock{overflow:hidden}
   .pj-offer,.pj-cmp-card,.pj-soon,.stk-panel,.fp-card,.fp-stage{border-radius:0}
 }
 @media (max-width:340px){.pj-facts b{font-size:15px}.pj-facts li{padding:12px}}
+
+/* legal pages (privacy, terms): on phones and tablets "On this page" becomes the same sticky, sideways-scrolling chip strip used for FAQ topics */
+@media (max-width:900px){
+  .pg-wrap .lg{display:block}
+  .pg-wrap .lg-toc{position:sticky;top:calc(var(--hdr-h,72px) + 4px);z-index:20;margin:0 -24px 26px;padding:10px 24px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .pg-wrap .lg-toc h2{display:none}
+  .pg-wrap .lg-toc ol{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pg-wrap .lg-toc ol::-webkit-scrollbar{display:none}
+  .pg-wrap .lg-toc li{flex:none}
+  .pg-wrap .lg-toc a{white-space:nowrap;padding:9px 16px;border:1.5px solid var(--line);border-radius:99px;background:#fff;font-size:14px;font-weight:600;color:var(--navy)}
+  .pg-wrap .lg-toc a.on{background:var(--b);border-color:var(--b);color:#fff}
+  .pg-wrap .lg-body section{scroll-margin-top:calc(var(--hdr-h,72px) + 76px)}
+}
+@media (max-width:620px){.pg-wrap .lg-toc{margin:0 -20px 26px;padding:10px 20px}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
