@@ -43,6 +43,21 @@
   .fp2-b-in{grid-template-columns:1fr;gap:40px;padding-top:56px;padding-bottom:56px}
   .fp2-img{max-width:420px;max-height:none;aspect-ratio:3/4;height:auto;justify-self:center;margin:0 auto}}
 @media (max-width:520px){.fp2-photo{max-width:300px}.fp2-social a{flex:1;justify-content:center;padding:12px 14px}}
+/* phone: tidy founder block, and crop the event photo around the speaker instead of the ceiling */
+@media (max-width:640px){
+  .fp2-a .pg-eyebrow::after{display:none}
+  .fp2-a-in{padding-top:44px}
+  .fp2-qm{width:40px;height:30px;margin:18px 0 14px}
+  .fp2-q{font-size:23px;line-height:1.32}
+  .fp2-sign{margin-top:22px}
+  .fp2-quote{padding-bottom:24px}
+  .fp2-photo{max-width:310px}
+  .fp2-b-in{gap:26px;padding-top:36px;padding-bottom:44px}
+  .fp2-img{max-width:none;width:100%;aspect-ratio:1/1;background-size:165% auto;background-position:55% 52%}
+  .fp2-text h2{font-size:30px}
+  .fp2-sub{font-size:17px}
+  .fp2-p{font-size:15.5px;line-height:1.65}
+}
 
 /* Meet the team (About page only) */
 .tm-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:26px}

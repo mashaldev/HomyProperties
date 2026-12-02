@@ -148,7 +148,7 @@
   addEventListener("storage",function(){try{favs=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}render()});
 
   /* ================= compare ================= */
-  var bar=$("cmpBar"),modal=$("cmpModal"),scroller=$("cmpScroll"),note=$("cmpNote"),toastEl=$("cmpToast"),lastFocus=null,toastT;
+  var labelsCollapsed=null,bar=$("cmpBar"),modal=$("cmpModal"),scroller=$("cmpScroll"),note=$("cmpNote"),toastEl=$("cmpToast"),lastFocus=null,toastT;
   function toast(msg){toastEl.textContent=msg;toastEl.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("on")},2800)}
   function syncBtns(){
     [].slice.call(grid.querySelectorAll(".ls-cmp")).forEach(function(b){
@@ -210,7 +210,13 @@
       {label:"Installments",val:function(l){return l.category==="rentals"?dash:"Available"}}
     ];
     rows=rows.filter(function(r){return !r.skipEmpty||items.some(function(l){return r.val(l)!==dash})});
-    var head='<tr><th class="cmp-corner" scope="col"><span class="cmp-sr">Feature</span></th>'+items.map(function(l){
+    /* short names for the slim, collapsed row-name column on phones */
+    var SHORT={"Price":"Price","Price per sq ft":"Per ft\u00B2","Purpose":"For","Type":"Type","Location":"Place","Area":"Size","Bedrooms":"Beds","Bathrooms":"Baths","Floor":"Floor","Parking":"Parking","Installments":"Plan","Actions":"Open"};
+    var lbl=function(t){return '<span class="l-full">'+t+'</span><span class="l-short" aria-hidden="true">'+(SHORT[t]||t)+'</span>'};
+    /* 3 properties start with the names collapsed so all columns fit the screen; the choice is remembered while the page is open */
+    var collapsed=labelsCollapsed===null?items.length>2:labelsCollapsed;
+    var corner='<th class="cmp-corner" scope="col"><span class="cmp-sr">Feature</span><button type="button" class="cmp-toggle" aria-expanded="'+(!collapsed)+'" aria-label="'+(collapsed?"Show row names":"Collapse row names")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span class="t-txt">Labels</span></button></th>';
+    var head='<tr>'+corner+items.map(function(l){
       var idx=HOMY_LISTINGS.indexOf(l);
       return '<th scope="col" class="cmp-col"><div class="cmp-img"><img src="'+esc((window.HomyMedia&&HomyMedia.cover(l))||l.image||placeholder(l,idx))+'" alt="" data-ph="'+esc(placeholder(l,idx))+'" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph"></div><div class="cmp-name">'+esc(l.title)+'</div><button type="button" class="cmp-rm" data-rm="'+l.id+'" aria-label="Remove '+esc(l.title)+' from comparison">Remove</button></th>';
     }).join("")+'</tr>';
@@ -223,16 +229,16 @@
           if(ks.some(function(k){return k!==b}))best=b;
         }
       }
-      return '<tr><th scope="row">'+r.label+'</th>'+items.map(function(l){
+      return '<tr><th scope="row">'+lbl(r.label)+'</th>'+items.map(function(l){
         var isBest=best!==null&&r.key(l)===best;
         return '<td class="'+(r.cls||"")+(isBest?" best":"")+'">'+r.val(l)+(isBest?'<span class="cmp-tag">Best</span>':"")+'</td>';
       }).join("")+'</tr>';
     }).join("");
-    var foot='<tr><th scope="row">Actions</th>'+items.map(function(l){
+    var foot='<tr><th scope="row">'+lbl("Actions")+'</th>'+items.map(function(l){
       var enq="contact.html?property="+encodeURIComponent(l.title+" ("+l.location+")");
       return '<td class="cmp-acts"><div class="cmp-acts-in"><a class="fill" href="property.html?id='+encodeURIComponent(l.id)+'">View Details</a><a class="line" href="'+enq+'&intent=viewing" data-book="'+esc(l.title+" ("+l.location+")")+'">Book Visit</a></div></td>';
     }).join("")+'</tr>';
-    scroller.innerHTML='<table class="cmp-table" style="--cols:'+items.length+'"><caption class="cmp-sr">Side-by-side comparison of '+items.length+' properties</caption><thead>'+head+'</thead><tbody>'+body+foot+'</tbody></table>';
+    scroller.innerHTML='<table class="cmp-table'+(collapsed?' cmp-collapsed':'')+'" style="--cols:'+items.length+'"><caption class="cmp-sr">Side-by-side comparison of '+items.length+' properties</caption><thead>'+head+'</thead><tbody>'+body+foot+'</tbody></table>';
     note.textContent=(samePurpose?"":"Sale and rent properties are mixed, so price highlights are switched off. ")+"Area in Marla and Kanal is converted at 1 Marla = 272.25 sq ft. \u201cBest\u201d marks the lowest price or price per sq ft, and the largest area, bedrooms or bathrooms.";
   }
   function openModal(){
@@ -253,6 +259,13 @@
   });
   modal.addEventListener("click",function(e){
     if(e.target.closest(".cmp-x")||e.target.hasAttribute("data-close"))return closeModal();
+    var tg=e.target.closest(".cmp-toggle");
+    if(tg){
+      var tbl=tg.closest(".cmp-table");labelsCollapsed=!tbl.classList.contains("cmp-collapsed");
+      tbl.classList.toggle("cmp-collapsed",labelsCollapsed);
+      tg.setAttribute("aria-expanded",!labelsCollapsed);tg.setAttribute("aria-label",labelsCollapsed?"Show row names":"Collapse row names");
+      return;
+    }
     var rm=e.target.closest("[data-rm]");if(rm)removeCmp(rm.dataset.rm);
   });
   document.addEventListener("keydown",function(e){

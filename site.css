@@ -291,17 +291,42 @@ html.cmp-lock{overflow:hidden}
 .cmp-toast{position:fixed;left:50%;bottom:110px;z-index:1100;transform:translate(-50%,16px);max-width:calc(100% - 32px);padding:12px 20px;border-radius:12px;background:var(--navy);color:#fff;font-size:14.5px;font-weight:500;box-shadow:0 10px 30px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .cmp-toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* row-name collapse button + short names: phone only */
+.cmp-toggle,.cmp-table .l-short{display:none}
 @media (max-width:640px){
   body.cmp-on{padding-bottom:130px}
   .cmp-in{flex-direction:column;align-items:stretch;gap:10px}
   .cmp-go{justify-content:space-between}
   .cmp-chip{max-width:170px}
   .cmp-modal{padding:0;align-items:flex-end}
-  .cmp-panel{max-height:94vh;border-radius:20px 20px 0 0}
-  .cmp-table{min-width:calc(100px + var(--cols) * 170px);font-size:14px}
-  .cmp-table th,.cmp-table td{padding:12px}
-  .cmp-img{height:96px}
-  .cmp-table tbody th[scope="row"],.cmp-table thead .cmp-corner{width:100px}
+  .cmp-panel{max-height:94vh;border-radius:0}
+  .cmp-head{padding:14px 16px}.cmp-head h2{font-size:20px}
+
+  /* columns share the screen width equally; only scrolls sideways if it really cannot fit */
+  .cmp-table{--lw:84px;table-layout:fixed;width:100%;min-width:calc(var(--lw) + var(--cols) * 104px);font-size:13px;line-height:1.35}
+  .cmp-table.cmp-collapsed{--lw:30px}
+  .cmp-table th,.cmp-table td{padding:10px 8px;overflow-wrap:break-word}
+  .cmp-table tbody th[scope="row"],.cmp-table thead .cmp-corner{width:var(--lw);padding-left:8px;padding-right:6px}
+  .cmp-table tbody th[scope="row"]{font-size:12px}
+  .cmp-img{height:84px;border-radius:0}
+  .cmp-name{margin-top:8px;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .cmp-rm{margin-top:4px;font-size:12px}
+  .cmp-table td.cmp-price{font-size:14.5px}
+  .cmp-table td small{font-size:11.5px}
+  .cmp-tag{display:table;margin:5px 0 0;font-size:10.5px;padding:2px 8px}
+  .cmp-acts a{height:36px;font-size:12px;border-radius:10px;text-align:center;line-height:1.1}
+  .cmp-note{padding:10px 16px;font-size:12px}
+
+  /* "Labels" button in the corner: collapse the row names to a slim strip */
+  .cmp-table thead .cmp-corner{vertical-align:middle}
+  .cmp-toggle{display:inline-flex;align-items:center;justify-content:center;gap:2px;width:100%;height:34px;padding:0 4px;border:1.5px solid var(--line);border-radius:0;background:#fff;color:var(--b);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+  .cmp-toggle svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+  .cmp-collapsed .cmp-toggle{padding:0}
+  .cmp-collapsed .cmp-toggle svg{transform:rotate(180deg)}
+  .cmp-collapsed .cmp-toggle .t-txt{display:none}
+  .cmp-collapsed .l-full{display:none}
+  .cmp-collapsed .l-short{display:block;margin:0 auto;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.03em}
+  .cmp-collapsed tbody th[scope="row"]{padding:10px 0;text-align:center}
   .cmp-toast{bottom:150px}
 }
 @media (prefers-reduced-motion:reduce){.ls-cmp,.cmp-toast{transition:none}}
@@ -438,7 +463,6 @@ html.cmp-lock{overflow:hidden}
   .stk-panel,.fp-card{position:static}
 }
 @media (max-width:560px){
-  .pj-facts{grid-template-columns:1fr}
   .pj-cta .pg-btn{width:100%}
   .pj-cmp-card,.pj-offer{padding:26px 22px}
   .fp-stage{padding:14px}
@@ -497,17 +521,17 @@ html.cmp-lock{overflow:hidden}
 #listings .desc,.ls-desc{display:none}
 
 /* =====================================================================
-   PHONE CARD STYLE (<=640px): two-up grid, white rounded card with a big
-   rounded portrait image inside, text under the image, rounded buttons.
+   PHONE CARD STYLE (<=640px): two-up grid, white SQUARE-cornered card with a big
+   square portrait image inside, text under the image, rounded buttons.
    Covers: Featured Properties, all listings, YouTube insights,
    "What you can count on", "Everything a modern workplace needs", Meet the team.
    ===================================================================== */
 @media (max-width:640px){
   /* ---------- property cards (home featured + listings page) ---------- */
   #listings .grid,.ls-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  #listings .card,.ls-card{background:#fff;box-shadow:0 6px 24px rgba(30,95,168,.1);border-radius:24px;overflow:hidden;padding:8px 8px 12px;transform:none}
+  #listings .card,.ls-card{background:#fff;box-shadow:0 6px 24px rgba(30,95,168,.1);border-radius:0;overflow:hidden;padding:8px 8px 12px;transform:none}
   #listings .card:hover,.ls-card:hover{transform:none;box-shadow:0 6px 24px rgba(30,95,168,.1)}
-  #listings .media,.ls-media{aspect-ratio:4/5;border-radius:18px}
+  #listings .media,.ls-media{aspect-ratio:4/5;border-radius:0}
   #listings .badge,.ls-badge{top:8px;left:8px;font-size:11px;padding:5px 10px}
   #listings .heart,.ls-heart{top:7px;right:7px;width:34px;height:34px}
   #listings .heart svg,.ls-heart svg{width:17px;height:17px}
@@ -526,15 +550,15 @@ html.cmp-lock{overflow:hidden}
 
   /* ---------- YouTube "Property Insights" ---------- */
   #yt-section .yt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;overflow:visible;padding:0;margin:0}
-  #yt-section .yt-card{flex:none;max-width:none;background:#fff;box-shadow:0 6px 24px rgba(30,95,168,.1);border-radius:24px;overflow:hidden;padding:8px 8px 14px;transform:none}
-  #yt-section .yt-media{aspect-ratio:4/5;border-radius:18px}
+  #yt-section .yt-card{flex:none;max-width:none;background:#fff;box-shadow:0 6px 24px rgba(30,95,168,.1);border-radius:0;overflow:hidden;padding:8px 8px 14px;transform:none}
+  #yt-section .yt-media{aspect-ratio:4/5;border-radius:0}
   #yt-section .yt-play{width:48px;height:48px;margin:-24px 0 0 -24px}
   #yt-section .yt-play:before{margin-left:4px;border-width:9px 0 9px 14px}
   #yt-section .yt-title{padding:12px 4px 0;font-size:14.5px;line-height:1.4;display:block;overflow:visible}
 
   /* ---------- "What you can count on" ---------- */
   body .why{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  body .why-card{background:#fff;border-radius:24px;box-shadow:0 6px 24px rgba(30,95,168,.1);padding:22px 16px 24px;transform:none}
+  body .why-card{background:#fff;border-radius:0;box-shadow:0 6px 24px rgba(30,95,168,.1);padding:22px 16px 24px;transform:none}
   body .why-card:hover{transform:none;box-shadow:0 6px 24px rgba(30,95,168,.1)}
   body .why-card .ico{width:46px;height:46px;border-radius:50%;margin-bottom:14px}
   body .why-card h3{font-size:16px}
@@ -542,7 +566,7 @@ html.cmp-lock{overflow:hidden}
 
   /* ---------- "Everything a modern workplace needs" ---------- */
   .pj-am{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .pj-am .pg-card{border-radius:24px;box-shadow:0 6px 24px rgba(30,95,168,.1);padding:22px 16px 24px}
+  .pj-am .pg-card{border-radius:0;box-shadow:0 6px 24px rgba(30,95,168,.1);padding:22px 16px 24px}
   .pj-am .pg-card:hover{transform:none;box-shadow:0 6px 24px rgba(30,95,168,.1)}
   .pj-am .pg-ico{width:46px;height:46px;border-radius:50%;margin-bottom:14px}
   .pj-am .pg-card h3{font-size:16px}
@@ -550,12 +574,25 @@ html.cmp-lock{overflow:hidden}
 
   /* ---------- Meet the team ---------- */
   body .tm-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-  body .tm-card{max-width:none;padding:8px 8px 16px;background:#fff;border:1px solid #E5EFFA;box-shadow:0 6px 24px rgba(30,95,168,.1);border-radius:24px;text-align:left}
+  body .tm-card{max-width:none;padding:8px 8px 16px;background:#fff;border:1px solid #E5EFFA;box-shadow:0 6px 24px rgba(30,95,168,.1);border-radius:0;text-align:left}
   body .tm-card:hover{transform:none;box-shadow:0 6px 24px rgba(30,95,168,.1)}
-  body .tm-photo{aspect-ratio:4/5;border-radius:18px}
+  body .tm-photo{aspect-ratio:4/5;border-radius:0}
   body .tm-name{margin-top:12px;padding:0 4px;font-size:16.5px}
   body .tm-role{padding:0 4px;white-space:normal;font-size:12.5px}
   body .tm-meta{padding:0 4px;font-size:12px}
   body .tm-spec{justify-content:flex-start;padding:8px 4px 0;white-space:normal}
   body .tm-ct{justify-content:flex-start;padding:0 4px;margin-top:10px}
 }
+
+/* =====================================================================
+   PHONE: key-fact cards (Pasban Business Centre, Business Square, ...)
+   two per row, square corners
+   ===================================================================== */
+@media (max-width:640px){
+  .pj-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+  .pj-facts li{border-radius:0;padding:14px 14px 15px;box-shadow:0 6px 24px rgba(30,95,168,.08)}
+  .pj-facts b{font-size:16.5px;line-height:1.25}
+  .pj-facts span{font-size:12.5px;line-height:1.4}
+  .pj-offer,.pj-cmp-card,.pj-soon,.stk-panel,.fp-card,.fp-stage{border-radius:0}
+}
+@media (max-width:340px){.pj-facts b{font-size:15px}.pj-facts li{padding:12px}}
