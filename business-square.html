@@ -16,6 +16,16 @@
 <link rel="stylesheet" href="site.css">
 <style>body{margin:0;background:#fff}*{box-sizing:border-box}
 .fp-embed{height:900px}
+.fp-embed.idle{height:560px}.fp-embed.idle .fp-frame{display:none}
+.fp-start{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#16346e;color:#fff;font:inherit}
+.fp-start img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.25;filter:blur(2px);transition:transform .5s ease,opacity .3s}
+.fp-start:hover img{transform:scale(1.03);opacity:.33}
+.fp-start:focus-visible{outline:3px solid #2EC4B6;outline-offset:3px}
+.fp-start-in{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:0 20px;width:100%}
+.fp-start-in b{font-size:clamp(20px,3vw,28px);font-weight:700;letter-spacing:-.01em}
+.fp-start-in small{font-size:15px;opacity:.95;max-width:520px;line-height:1.5}
+.fp-start-in b{text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.fp-start-go{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:13px 24px;border-radius:999px;background:#2EC4B6;color:#08333a;font-weight:700;font-size:15px}
 .fp-frame{display:block;width:100%;height:100%;border:0;background:transparent}
 .fp-frame.fs{position:fixed;inset:0;width:100%;height:100%;z-index:2147483000;background:#f2f6fc}</style>
 </head>
@@ -45,7 +55,7 @@
 <section class="pg-sec alt" id="plan" aria-labelledby="fpT">
   <div class="pg-wrap">
     <div class="pg-head"><span class="pg-eyebrow">Interactive floor plan</span><h2 id="fpT">Hover or tap a unit</h2><p>See each unit&rsquo;s size, price and payment plan. Pick a floor to switch.</p></div>
-    <div class="fp-embed" id="fpEmbed"><iframe class="fp-frame" id="fpFrame" src="business-square-floor-plan.html?embed=1" title="Business Square interactive floor plan" loading="lazy"></iframe></div>
+    <div class="fp-embed idle" id="fpEmbed"><button class="fp-start" id="fpStart" type="button" aria-label="Load the interactive floor plan"><img src="business-square-3rd-floor.webp" alt="" loading="lazy" decoding="async"><span class="fp-start-in"><b>Interactive floor plan</b><small>Pick a floor, rotate the building in 3D and check each unit&rsquo;s price</small><span class="fp-start-go">Open floor plan <span aria-hidden="true">&rarr;</span></span></span></button><iframe class="fp-frame" id="fpFrame" data-src="business-square-floor-plan.html?embed=1" title="Business Square interactive floor plan"></iframe></div>
     <div style="text-align:center;margin-top:32px"><a class="pg-btn line" href="pasban-business-centre.html">Also see Pasban Business Centre <span aria-hidden="true">&rarr;</span></a></div>
   </div>
 </section>
@@ -60,7 +70,23 @@
    Prices, sizes and sold flats are edited in business-square-units.js (used by the floor plan). */
 (function(){
   var frame=document.getElementById("fpFrame"),box=document.getElementById("fpEmbed");
-  try{var ag=new URLSearchParams(location.search).get("agent");if(ag)frame.src=frame.getAttribute("src")+"&agent="+encodeURIComponent(ag)}catch(e){}
+  var start=document.getElementById("fpStart"),loaded=false;
+  /* The plan is heavy (3D + animation) and runs on this page's thread, so it loads only when it is on screen.
+     Phones, low-memory or data-saver devices wait for a tap. */
+  function load(){
+    if(loaded)return;loaded=true;
+    var src=frame.getAttribute("data-src");
+    try{var ag=new URLSearchParams(location.search).get("agent");if(ag)src+="&agent="+encodeURIComponent(ag)}catch(e){}
+    frame.src=src;box.classList.remove("idle");start.remove();
+  }
+  start.addEventListener("click",load);
+  var weak=!!((navigator.connection&&navigator.connection.saveData)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(window.matchMedia&&matchMedia("(pointer:coarse),(max-width:900px)").matches));
+  if(!weak&&"IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      if(es.some(function(x){return x.isIntersecting})){io.disconnect();(window.requestIdleCallback||function(f){setTimeout(f,200)})(load,{timeout:1500})}
+    },{threshold:.35});
+    io.observe(box);
+  }
 
   /* messages from the floor plan: its height and full screen */
   function fs(on){frame.classList.toggle("fs",on);document.documentElement.style.overflow=on?"hidden":""}

@@ -232,7 +232,7 @@
     ".hc-log{background:#fff;gap:14px}" +
     ".hc-row{display:flex;align-items:flex-start;gap:10px;max-width:100%}.hc-row.me{align-self:flex-end}" +
     ".hc-mav{flex:none;width:34px;height:34px;margin-top:2px}" +
-    ".hc-col{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:calc(100% - 44px)}.hc-row.me .hc-col{align-items:flex-end;max-width:86%}" +
+    ".hc-col{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:calc(100% - 44px)}.hc-row.me .hc-col{align-items:flex-end;max-width:94%}" +
     ".hc-row .hc-m{max-width:100%}" +
     ".hc-m.bot{background:#E8EEF6;color:#3d5170;border:0;border-radius:14px;padding:14px 18px;font-size:16px}" +
     ".hc-m.bot.ok{background:var(--tint);border:1px solid var(--t)}.hc-m.me{border-radius:14px;padding:14px 18px;font-size:16px}" +
@@ -273,14 +273,14 @@
   css += ".hc{width:640px;max-width:calc(100vw - 24px);height:min(580px,calc(100vh - 40px));height:min(580px,calc(100dvh - 40px));border-radius:16px}" +
     ".hc-head{padding:16px 22px}" +
     ".hc-log{padding:22px 26px;gap:20px}" +
-    ".hc-row{gap:12px}.hc-col{gap:8px;max-width:calc(100% - 46px)}.hc-row.me .hc-col{max-width:78%}" +
+    ".hc-row{gap:12px}.hc-col{gap:8px;max-width:calc(100% - 46px)}.hc-row.me .hc-col{max-width:92%}" +
     ".hc-m.bot,.hc-m.me{padding:16px 22px;font-size:16px;line-height:1.65;border-radius:16px}" +
     ".hc-m.bot{border-bottom-left-radius:6px}.hc-m.me{border-bottom-right-radius:6px}" +
     ".hc-ts{margin-top:2px;padding:0 4px}" +
     ".hc-card,.hc-dots{margin-left:46px}.hc-card{padding:14px 18px;line-height:1.6;max-width:80%}" +
     ".hc-chips{margin-left:46px;max-width:calc(100% - 46px);gap:10px}.hc-chip{padding:11px 18px}" +
     ".hc-form{padding:14px 20px;gap:10px}.hc-in{padding:13px 20px}" +
-    "@media (max-width:520px){.hc{right:10px;bottom:10px;left:10px;width:auto;max-width:none;height:min(540px,calc(100vh - 96px));height:min(540px,calc(100dvh - 96px));border-radius:16px}.hc-log{padding:16px 14px;gap:16px}.hc-m.bot,.hc-m.me{padding:14px 16px}.hc-row.me .hc-col{max-width:84%}.hc-form{padding:12px}}";
+    "@media (max-width:520px){.hc{right:10px;bottom:10px;left:10px;width:auto;max-width:none;height:min(540px,calc(100vh - 96px));height:min(540px,calc(100dvh - 96px));border-radius:16px}.hc-log{padding:16px 14px;gap:16px}.hc-m.bot,.hc-m.me{padding:14px 16px}.hc-row.me .hc-col{max-width:94%}.hc-form{padding:12px}}";
   var ICON = "<svg class='hc-ic' viewBox='240 255 1120 1090' aria-hidden='true' focusable='false'><path d='M1057 330a51 51 0 0 1 102 0V520H1057Z' fill='#083358'/><g class='hc-smoke'><circle class='hc-sm hc-sm1' cx='1108' cy='318' r='38'/><circle class='hc-sm hc-sm2' cx='1108' cy='318' r='38'/><circle class='hc-sm hc-sm3' cx='1108' cy='318' r='38'/></g><path d='M305 672L800 339L1295 672' fill='none' stroke='#083358' stroke-width='112' stroke-linecap='round' stroke-linejoin='round'/><path d='M755 502Q800 470 845 502L1205 745Q1240 770 1240 815L1240 1255Q1240 1330 1170 1330L430 1330Q360 1330 360 1255L360 815Q360 770 395 745Z' fill='#3FA4F8'/><g class='hc-eyes' fill='#083358'><g class='hc-look'><path d='M560 885C560 858 580 837 607 837C634 837 654 858 654 885C654 895 647 895 640 892C628 886 618 880 607 880C596 880 586 886 574 892C567 895 560 895 560 885Z'/><path transform='translate(437 8)' d='M560 885C560 858 580 837 607 837C634 837 654 858 654 885C654 895 647 895 640 892C628 886 618 880 607 880C596 880 586 886 574 892C567 895 560 895 560 885Z'/></g></g><path d='M752 980C752 958 790 947 835 947C880 947 919 958 919 980C919 1030 880 1066 835 1066C790 1066 752 1030 752 980Z' fill='#083358'/></svg>";
   var MIC_SVG = "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg>";
   var SPK_SVG = "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path class=\"hc-w\" d=\"M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/><path class=\"hc-sl\" d=\"M17 9l5 6M22 9l-5 6\"/></svg>";

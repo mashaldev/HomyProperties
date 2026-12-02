@@ -47,6 +47,7 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
 .pd-btn.wa{background:#1fa855;border-color:#1fa855}.pd-btn.wa:hover{background:#178a45}
 .pd-btn:focus-visible,.pd-heart:focus-visible,.pd a:focus-visible{outline:2px solid var(--b);outline-offset:3px}
 
+.pd-desc+.pd-desc{margin-top:12px}
 .pd-desc{margin:0;font-size:15.5px;line-height:1.7;color:#4a5b70}
 .pd-sec{margin:34px 0 0;padding-top:28px;border-top:1px solid var(--line)}
 .pd-sec h2{margin:0 0 16px;font-size:20px;font-weight:700;letter-spacing:-.01em}
@@ -209,7 +210,7 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
       '<p class="pd-loc">'+ic(P.pin)+esc(l.location)+'</p>'+
       '<div class="pd-price"><b>'+money(l.price)+(l.period?'<small>/ '+esc(l.period)+'</small>':'')+'</b>'+(rent?'<span class="pd-tag">Available now</span>':'')+'</div>'+
       '<div class="pd-acts"><a class="pd-btn" href="'+enq+'&intent=viewing" data-book="'+esc(full)+'">Book Visit</a><a class="pd-btn wa" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+
-      (l.description?'<section class="pd-sec" aria-labelledby="pdAb"><h2 id="pdAb">About this property</h2><p class="pd-desc">'+esc(l.description)+'</p></section>':'')+
+      (l.description?'<section class="pd-sec" aria-labelledby="pdAb"><h2 id="pdAb">About this property</h2><p class="pd-desc">'+esc(l.description)+'</p>'+(l.description2?'<p class="pd-desc">'+esc(l.description2)+'</p>':'')+'</section>':'')+
       '<section class="pd-sec" aria-labelledby="pdOv"><h2 id="pdOv">Overview</h2><ul class="pd-facts">'+
         facts.map(function(f){return '<li>'+ic(f[0])+'<div><small>'+f[1]+'</small><strong>'+esc(f[2])+'</strong></div></li>'}).join("")+
       '</ul></section>'+
