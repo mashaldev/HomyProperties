@@ -474,7 +474,7 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
 #hot .hot-plan .in{padding:32px 32px 30px;max-width:520px}
 #hot .hot-plan h3{font-size:clamp(26px,2.8vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.12}
 #hot .hot-plan p{margin-top:12px;font-size:16px;line-height:1.55;color:rgba(255,255,255,.86)}
-#hot .hot-go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;height:48px;padding:0 24px;border-radius:0;background:var(--t);color:#062a27;font-weight:700;font-size:15.5px;transition:background .25s}
+#hot .hot-go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;height:48px;padding:0 24px;border-radius:12px;background:var(--t);color:#062a27;font-weight:700;font-size:15.5px;transition:background .25s}
 #hot .hot-plan:hover .hot-go{background:#4fddd1}
 #hot .hot-go span{display:inline-block;transition:transform .25s ease}
 #hot .hot-plan:hover .hot-go span{transform:translateX(4px)}
@@ -485,7 +485,7 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
 #hot .hot-proj .ph{position:relative;overflow:hidden;background:#dfe7f1}
 #hot .hot-proj .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #hot .hot-proj .tx{padding:26px 26px 24px;display:flex;flex-direction:column;justify-content:center;min-width:0}
-#hot .hot-proj .tag{align-self:flex-start;padding:4px 12px;border-radius:0;background:var(--tint);color:var(--t-dark);font-size:13px;font-weight:600}
+#hot .hot-proj .tag{align-self:flex-start;padding:4px 12px;border-radius:99px;background:var(--tint);color:var(--t-dark);font-size:13px;font-weight:600}
 #hot .hot-proj h3{margin-top:12px;font-size:21px;font-weight:700;letter-spacing:-.015em;color:#0b1b3a;line-height:1.2}
 #hot .hot-proj p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--grey)}
 #hot .hot-proj .more{margin-top:14px;font-size:15px;font-weight:600;color:var(--b)}
@@ -493,18 +493,17 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
 #hot .hot-proj:hover .more span{transform:translateX(5px)}
 
 /* meet the founder (from About page) */
-#hot .hot-about{margin-top:20px;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);background:#fff;border:1px solid var(--line);border-radius:0;overflow:hidden}
+#hot .hot-about{margin-top:var(--gap);display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);background:#fff;border:1px solid var(--line);border-radius:0;overflow:hidden}
 #hot .ha-photo{position:relative;min-height:440px;background:#cfe2f8}
 #hot .ha-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
 #hot .ha-body{padding:44px 48px;display:flex;flex-direction:column;justify-content:center;min-width:0}
 #hot .ha-body h3{margin-top:0;font-size:clamp(27px,3vw,36px);font-weight:700;letter-spacing:-.024em;line-height:1.1;color:var(--b)}
-#hot .ha-sub{margin-top:12px;font-size:18px;line-height:1.45;font-weight:600;color:#17427a;max-width:540px}
-#hot .ha-p{margin-top:12px;font-size:16px;line-height:1.65;color:var(--grey);max-width:560px}
+#hot .ha-p{margin-top:14px;font-size:16px;line-height:1.65;color:var(--grey);max-width:560px}
 #hot .ha-facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 #hot .ha-facts li{padding:9px 16px;border-radius:0;background:var(--grey-bg);border:1px solid var(--line);font-size:14px;color:var(--grey)}
 #hot .ha-facts b{display:block;font-size:17px;font-weight:700;color:var(--navy);letter-spacing:-.01em}
 #hot .ha-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-#hot .ha-btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:0;font-size:15.5px;font-weight:700;text-decoration:none;transition:background .25s,color .25s,transform .25s}
+#hot .ha-btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:12px;font-size:15.5px;font-weight:700;text-decoration:none;transition:background .25s,color .25s,transform .25s}
 #hot .ha-btn.p{background:var(--b);color:#fff}
 #hot .ha-btn.p:hover{background:var(--b-dark,#174f8f);transform:translateY(-2px)}
 #hot .ha-btn.s{background:#fff;color:var(--b);border:1px solid #cfe2f8}
@@ -533,8 +532,7 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
   #hot .ha-photo{height:360px}
   #hot .ha-photo img{object-position:50% 40%}
   #hot .ha-body{padding:26px 20px 24px}
-  #hot .ha-sub{font-size:17px}
-  #hot .ha-p{font-size:15.5px}
+    #hot .ha-p{font-size:15.5px}
   #hot .ha-btn{flex:1 1 100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
@@ -589,7 +587,6 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
       </div>
       <div class="ha-body">
         <h3 id="haTitle">Meet Arshad Mehmood Awan</h3>
-        <p class="ha-sub">Two decades in real estate, built on training, technology and trust.</p>
         <p class="ha-p">He has guided buyers, sellers and overseas investors through residential and commercial deals, and trained agents to do the same with confidence. Honest guidance from the first call to the final keys.</p>
         <ul class="ha-facts">
           <li><b>20+ years</b>Pakistani real estate</li>
