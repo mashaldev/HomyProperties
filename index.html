@@ -108,7 +108,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cta{display:inline-flex;align-items:center;height:46px;padding:0 24px;border-radius:99px;white-space:nowrap;
   background:color-mix(in srgb,#0a3f91 calc((1 - var(--k))*100%),#fff);color:color-mix(in srgb,#fff calc((1 - var(--k))*100%),#0a3f91);opacity:calc(1 - var(--dip)*.62);transition:transform .25s}
 .cta:hover{transform:translateY(-1px)}
-h1{margin-top:calc(34*var(--u));width:min(94%,calc(1000*var(--u)));text-align:center;font-size:calc(78*var(--u));line-height:1.09;font-weight:600;letter-spacing:-.026em;color:var(--ink)}
+h1{margin-top:calc(34*var(--u));width:min(96%,calc(1400*var(--u)));text-align:center;font-size:calc(60*var(--u));line-height:1.09;font-weight:600;letter-spacing:-.026em;color:var(--ink)}
 h1 span{display:block;white-space:nowrap}
 h1 .l1,h1 .l2{opacity:calc(1 - var(--dip)*.8)}
 h1 .l1{color:color-mix(in srgb,#0a3f91 calc((1 - var(--k))*100%),#3b9bff)}
@@ -151,6 +151,7 @@ h1 .l2{color:color-mix(in srgb,#0b1b3a calc((1 - var(--k))*100%),#fff)}
   .toggle{width:100%;max-width:440px;height:56px}
   .toggle b{font-size:18px}
   h1{font-size:clamp(24px,8.2vw,56px)}
+  h1 span{white-space:normal;text-wrap:balance}
 }
 
 /* phones only: the house / office photo is zoomed in (sides cropped by the screen edges) and sits on the bottom edge of the hero,
@@ -433,7 +434,7 @@ else{document.cookie="homy_intro_seen=1; path=/; SameSite=Lax";document.document
   <div class="tilt"></div>
   <canvas id="fog" aria-hidden="true"></canvas>
   <div class="ui">
-    <h1><span class="l1">Buy, Sell or Rent.</span><span class="l2">Without the Guesswork.</span></h1>
+    <h1><span class="l1">Not Sure What Your Property Is Worth?</span><span class="l2">We’ll Tell You.</span></h1>
     <div class="dock">
       <div class="toggle" role="group" aria-label="Property type">
         <button id="bn" aria-pressed="true"><b>Residential</b></button>

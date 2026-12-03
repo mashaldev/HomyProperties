@@ -308,7 +308,7 @@ var $=function(i){return document.getElementById(i)},plan=$('plan'),stage=$('sta
 /* Prices, sold units and the WhatsApp number come from business-square-units.js (the same file the page's payment table uses). */
 var BSF=window.BS_FLOORS||{},WA=window.BS_WA||'923170701616',EMB=/[?&]embed/.test(location.search);
 function rowOf(id){var f=BSF[Math.floor(id/100)];return f&&f.units[id%100-1]}
-function stat(id){var r=rowOf(id);return r&&!r[3]?'sold':'available'}
+function stat(id){var r=rowOf(id);if(r&&!r[3])return 'sold';return (window.BS_RESERVED||[]).indexOf(id)>-1?'reserved':'available'}
 function units(){var o=[];UD.forEach(function(d){
  var base={id:floor*100+d[0],n:d[0],p:d[1],l:d[2],d:d[3],a:d[4]};base.s=stat(base.id);o.push(base);
  if(d[5]){var n=d[5];o.push({id:floor*100+n,n:n,p:d[1].map(function(q){return[W-q[0],q[1]]}),l:[W-d[2][0],d[2][1]],d:d[6]||d[3],a:d[4],s:stat(floor*100+n)})}});
@@ -495,6 +495,7 @@ function dayInfo(u){if(layer!=='day')return '';var h=hrs(u.n);
 function money(n){return n>=1e6?'PKR '+(n/1e6).toFixed(2)+'M':'PKR '+Math.round(n/1000)+'K'}
 function fmt1(n){return String(Math.round(n*10)/10).replace(/\.0$/,'')}
 function payInfo(u){if(u.s==='sold')return '<p class="ph" style="margin-top:12px">This unit has been sold.</p>';
+ if(u.s==='reserved')return '<p class="ph" style="margin-top:12px">This unit is currently reserved. Message us to ask about availability or similar units.</p>';
  var r=rowOf(u.id);if(!r)return '';
  var bal=r[0]-3*r[2]-18*r[3]/100000,row=function(a,b){return '<div class="prow"><span>'+a+'</span><b>'+b+'</b></div>'};
  return '<div class="pay"><h2>Payment plan</h2>'+row('Price','PKR '+r[0]+' lac')+row('Booking',r[2]+' lac')+row('Confirmation',r[2]+' lac')+row('Allocation',r[2]+' lac')+row('18 monthly instalments','PKR '+r[3].toLocaleString('en-US'))+row('Balance on possession','PKR '+fmt1(bal)+' lac')+'</div>'}
@@ -506,7 +507,7 @@ function detail(){
  var T={available:'Available',reserved:'Reserved',sold:'Sold out'}[u.s],C={available:'Request a tour',reserved:'Ask about availability',sold:'Ask about similar units'}[u.s];
  $('detail').innerHTML='<h2>Unit details</h2><div class="price">Studio Apart-'+u.id+'<span class="chip '+u.s+'">'+T+'</span></div><div class="mut">Business Square · '+(floor===2?'2nd':'3rd')+' floor · '+faces(u)+'</div>'
  +'<div class="stats"><div><b>'+u.a+' sq ft</b><span>Gross area</span></div><div><b>'+u.d+'</b><span>Room size</span></div><div><b>1</b><span>Bath</span></div><div><b>'+(u.n>=7?'Yes':'No')+'</b><span>Balcony</span></div></div>'
- +payInfo(u)+dayInfo(u)+'<div class="cta">'+(u.s==='sold'?'<a class="p" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Hi, I'd like to know about available units at Business Square ("+(floor===2?'2nd':'3rd')+" floor).")+'">Ask about similar units</a>':'<button type="button" class="p" data-reserve="'+u.id+'">Reserve this unit</button>')+'<a href="tel:+923181118989" target="_top">Call 0318 111 8989</a></div>';
+ +payInfo(u)+dayInfo(u)+'<div class="cta">'+(u.s!=='available'?'<a class="p" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(u.s==='reserved'?"Hi, I'd like to know about Studio Apart-"+u.id+" at Business Square, or similar available units.":"Hi, I'd like to know about available units at Business Square ("+(floor===2?'2nd':'3rd')+" floor).")+'">'+C+'</a>':'<button type="button" class="p" data-reserve="'+u.id+'">Reserve this unit</button>')+'<a href="tel:+923181118989" target="_top">Call 0318 111 8989</a></div>';
 }
 function apply(){
  var nw=window.innerWidth<=700,tl=stage.querySelector('.tools'),tb=nw&&tl?tl.offsetHeight+12:0,bt=nw?52:0,Wd=stage.clientWidth-60,H=stage.clientHeight-tb-bt,ex=lv>=.95,tx=0,ty=0,s=view==='top'?(sur?Math.min(2.6,Wd/720,H/1230):Math.min(2.6,Wd/440,H/690)):Math.min(2.6,Wd/900,H/780);
@@ -563,7 +564,7 @@ function shareLink(){var url=shareUrl(),d={title:'Business Square – Interactiv
 var rv=$('rv'),rvBody=$('rvBody');
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function normPhone(v){var d=String(v).replace(/[\s\-().]/g,'');if(/^\+?92/.test(d))d=d.replace(/^\+?92(0)?/,'0');else if(/^0092/.test(d))d=d.replace(/^0092/,'0');if(/^3\d{9}$/.test(d))d='0'+d;return /^03\d{9}$/.test(d)?'+92'+d.slice(1):null}
-function openReserve(id){var u=units().filter(function(x){return x.id===id})[0],r=rowOf(id);if(!u||u.s==='sold')return;
+function openReserve(id){var u=units().filter(function(x){return x.id===id})[0],r=rowOf(id);if(!u||u.s!=='available')return;
  var fl=(floor===2?'2nd':'3rd')+' floor';
  rvBody.innerHTML='<h3 id="rvT">Reserve Studio Apart-'+u.id+'</h3><p class="sub2">Leave your details and our team will confirm your reservation.</p>'
   +'<div class="sum"><div class="prow"><span>Unit</span><b>Flat '+u.id+' · '+fl+'</b></div><div class="prow"><span>Size</span><b>'+u.a+' sq ft</b></div>'+(r?'<div class="prow"><span>Price</span><b>PKR '+r[0]+' lac</b></div><div class="prow"><span>Booking amount</span><b>'+r[2]+' lac</b></div>':'')+'</div>'
