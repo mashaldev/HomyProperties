@@ -157,6 +157,10 @@ h1 .l2{color:color-mix(in srgb,#0b1b3a calc((1 - var(--k))*100%),#fff)}
    so it runs down behind the Residential / Commercial toggle. The bottom blur is off so the ground stays sharp. */
 @media (max-width:640px){
   .cut{bottom:0}
+  /* hero headline on phones: bigger, allowed to wrap onto more lines, and sitting lower */
+  h1{margin-top:76px;width:92%;font-size:clamp(36px,11.2vw,54px);line-height:1.12}
+  h1 span{white-space:normal;text-wrap:balance}
+  h1 .l2{margin-top:.12em}
   .cut.apt{width:180vw;max-width:none;height:auto}
   .cut.house{width:205vw;max-width:none;height:auto}
   .tilt{display:none}
@@ -429,7 +433,7 @@ else{document.cookie="homy_intro_seen=1; path=/; SameSite=Lax";document.document
   <div class="tilt"></div>
   <canvas id="fog" aria-hidden="true"></canvas>
   <div class="ui">
-    <h1><span class="l1">Spaces That Inspire.</span><span class="l2">Investments That Grow.</span></h1>
+    <h1><span class="l1">Buy, Sell or Rent.</span><span class="l2">Without the Guesswork.</span></h1>
     <div class="dock">
       <div class="toggle" role="group" aria-label="Property type">
         <button id="bn" aria-pressed="true"><b>Residential</b></button>
