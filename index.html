@@ -450,7 +450,7 @@ else{document.cookie="homy_intro_seen=1; path=/; SameSite=Lax";document.document
 
 <!-- ============ HOT RIGHT NOW (below stats) ============ -->
 <style id="hot-css">
-#hot{background:var(--grey-bg);padding:72px 0 16px}
+#hot{background:var(--grey-bg);padding:72px 0 80px}
 #hot .hot-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 #hot .hot-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px}
 #hot .hot-head h2{font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-.022em;color:var(--b);line-height:1.12;display:flex;align-items:center;gap:12px}
@@ -488,30 +488,40 @@ else{document.cookie="homy_intro_seen=1; path=/; SameSite=Lax";document.document
 #hot .hot-proj .more span{display:inline-block;transition:transform .25s ease}
 #hot .hot-proj:hover .more span{transform:translateX(5px)}
 
-/* latest properties */
-#hot .hot-sub{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:44px 0 16px}
-#hot .hot-sub h3{font-size:22px;font-weight:700;letter-spacing:-.015em;color:#0b1b3a}
-#hot .hot-sub a{white-space:nowrap;color:var(--b);font-size:15.5px;font-weight:600;text-underline-offset:5px}
-#hot .hot-sub a:hover{text-decoration:underline}
-#hot .hot-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-#hot .hot-item{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;padding:12px;background:#fff;border:1px solid var(--line);border-radius:18px;transition:box-shadow .3s,border-color .3s}
-#hot .hot-item:hover{box-shadow:0 14px 32px rgba(30,95,168,.1);border-color:rgba(30,95,168,.25)}
-#hot .hot-item img{width:104px;height:104px;border-radius:12px;object-fit:cover;background:#dfe7f1;display:block}
-#hot .hot-item .b{min-width:0}
-#hot .hot-item h4{font-size:16.5px;font-weight:700;color:#0b1b3a;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#hot .hot-item .loc{margin-top:4px;font-size:14px;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#hot .hot-item .row{margin-top:10px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-#hot .hot-item .pr{font-size:17px;font-weight:700;color:var(--b)}
-#hot .hot-item .pr small{font-size:12.5px;font-weight:500;color:var(--grey)}
-#hot .hot-item .sp{font-size:13px;color:var(--grey)}
+/* meet the founder (from About page) */
+#hot .hot-about{margin-top:20px;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+#hot .ha-photo{position:relative;min-height:440px;background:#cfe2f8}
+#hot .ha-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+#hot .ha-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(11,27,58,.55),rgba(11,27,58,0))}
+#hot .ha-cap{position:absolute;left:20px;bottom:18px;z-index:1;display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:13.5px;font-weight:600}
+#hot .ha-cap i{width:8px;height:8px;border-radius:50%;background:var(--t)}
+#hot .ha-body{padding:44px 48px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#hot .ha-eyebrow{align-self:flex-start;padding:5px 13px;border-radius:99px;background:var(--tint);color:var(--t-dark);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#hot .ha-body h3{margin-top:16px;font-size:clamp(27px,3vw,36px);font-weight:700;letter-spacing:-.024em;line-height:1.1;color:var(--b)}
+#hot .ha-sub{margin-top:12px;font-size:18px;line-height:1.45;font-weight:600;color:#17427a;max-width:540px}
+#hot .ha-p{margin-top:12px;font-size:16px;line-height:1.65;color:var(--grey);max-width:560px}
+#hot .ha-facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#hot .ha-facts li{padding:9px 16px;border-radius:12px;background:var(--grey-bg);border:1px solid var(--line);font-size:14px;color:var(--grey)}
+#hot .ha-facts b{display:block;font-size:17px;font-weight:700;color:var(--navy);letter-spacing:-.01em}
+#hot .ha-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+#hot .ha-btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:12px;font-size:15.5px;font-weight:700;text-decoration:none;transition:background .25s,color .25s,transform .25s}
+#hot .ha-btn.p{background:var(--b);color:#fff}
+#hot .ha-btn.p:hover{background:var(--b-dark,#174f8f);transform:translateY(-2px)}
+#hot .ha-btn.s{background:#fff;color:var(--b);border:1px solid #cfe2f8}
+#hot .ha-btn.s:hover{background:var(--tint)}
+#hot .ha-btn span{display:inline-block;transition:transform .25s}
+#hot .ha-btn.p:hover span{transform:translateX(4px)}
 
 @media (max-width:1024px){
   #hot .hot-grid{grid-template-columns:1fr;grid-template-rows:none;min-height:0}
   #hot .hot-plan{grid-row:auto;min-height:400px}
-  #hot .hot-list{grid-template-columns:1fr 1fr}
+  #hot .hot-about{grid-template-columns:1fr}
+  #hot .ha-photo{min-height:0;height:380px}
+  #hot .ha-photo img{object-position:50% 30%}
+  #hot .ha-body{padding:36px 32px}
 }
 @media (max-width:640px){
-  #hot{padding:56px 0 8px}
+  #hot{padding:56px 0 56px}
   #hot .hot-wrap{padding:0 16px}
   #hot .hot-head{margin-bottom:24px}
   #hot .hot-plan{min-height:380px;border-radius:18px}
@@ -519,7 +529,13 @@ else{document.cookie="homy_intro_seen=1; path=/; SameSite=Lax";document.document
   #hot .hot-proj{grid-template-columns:1fr;border-radius:18px}
   #hot .hot-proj .ph{height:170px}
   #hot .hot-proj .tx{padding:20px}
-  #hot .hot-list{grid-template-columns:1fr}
+  #hot .hot-about{border-radius:18px}
+  #hot .ha-photo{height:360px}
+  #hot .ha-photo img{object-position:50% 40%}
+  #hot .ha-body{padding:26px 20px 24px}
+  #hot .ha-sub{font-size:17px}
+  #hot .ha-p{font-size:15.5px}
+  #hot .ha-btn{flex:1 1 100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
   #hot .hot-new i{animation:none}
@@ -533,7 +549,7 @@ else{document.cookie="homy_intro_seen=1; path=/; SameSite=Lax";document.document
     <div class="hot-head reveal">
       <div>
         <h2 id="hotTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 3.2-1.2 4.9-2.7 6.7C7.8 10.5 6 12.4 6 15.2 6 18.4 8.5 21 12 21s6-2.6 6-5.8c0-2-.9-3.4-2-4.6-.3 1.1-.9 1.9-1.8 2.3.5-3.6-.3-8.1-2.2-10.9Z"/></svg>Hot right now</h2>
-        <p>Our newest tools, projects and listings, all in one place.</p>
+        <p>Our newest tools and projects, plus the person behind them.</p>
       </div>
     </div>
 
@@ -569,39 +585,29 @@ else{document.cookie="homy_intro_seen=1; path=/; SameSite=Lax";document.document
       </a>
     </div>
 
-    <div class="hot-sub">
-      <h3>Latest properties</h3>
-      <a href="listings.html">View all listings <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="hot-list" id="hotList"></div>
+    <article class="hot-about reveal" aria-labelledby="haTitle">
+      <div class="ha-photo">
+        <img src="arshad-meeting.webp" alt="Arshad Mehmood Awan speaking at a real estate event" width="900" height="1200" loading="lazy">
+        <span class="ha-cap"><i aria-hidden="true"></i>Speaking at a real estate event</span>
+      </div>
+      <div class="ha-body">
+        <span class="ha-eyebrow">About Homy</span>
+        <h3 id="haTitle">Meet Arshad Mehmood Awan</h3>
+        <p class="ha-sub">Two decades in real estate, built on training, technology and trust.</p>
+        <p class="ha-p">He has guided buyers, sellers and overseas investors through residential and commercial deals, and trained agents to do the same with confidence. Honest guidance from the first call to the final keys.</p>
+        <ul class="ha-facts">
+          <li><b>20+ years</b>Pakistani real estate</li>
+          <li><b>NLP, 4D, Silva</b>Certified, USA</li>
+          <li><b>PropTech</b>Bridging IT and property</li>
+        </ul>
+        <div class="ha-cta">
+          <a class="ha-btn p" href="about.html">Read his story <span aria-hidden="true">→</span></a>
+          <a class="ha-btn s" href="https://wa.me/923181118989" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
-<script>
-/* HOT section: "Latest properties" reads HOMY_LISTINGS (defined at the top of this page).
-   Newest first: put the newest listing at the top of HOMY_LISTINGS, or give a listing  added:"2026-12-01"  to order by date. */
-(function(){
-  var box=document.getElementById("hotList");
-  if(!box||typeof HOMY_LISTINGS==="undefined")return;
-  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-  function money(n){
-    if(n>=1e7)return "PKR "+(+(n/1e7).toFixed(2))+" Crore";
-    if(n>=1e5)return "PKR "+(+(n/1e5).toFixed(2))+" Lakh";
-    return "PKR "+Number(n).toLocaleString("en-US");
-  }
-  var list=HOMY_LISTINGS.slice();
-  list.sort(function(a,b){return (b.added||"").localeCompare(a.added||"")});   /* stable: no dates = keep list order */
-  list=list.slice(0,3);
-  box.innerHTML=list.map(function(l){
-    var src=(window.HomyMedia&&HomyMedia.cover(l))||l.image||"";
-    var sp=l.beds?(l.beds+" bed · "+l.baths+" bath"):(l.area||"");
-    var url="property.html?id="+encodeURIComponent(l.id);
-    return '<a class="hot-item" href="'+url+'">'+
-      '<img src="'+esc(src)+'" alt="'+esc(l.title)+'" width="104" height="104" loading="lazy">'+
-      '<div class="b"><h4>'+esc(l.title)+'</h4><p class="loc">'+esc(l.location)+'</p>'+
-      '<div class="row"><span class="pr">'+money(l.price)+(l.period?' <small>/ '+esc(l.period)+'</small>':'')+'</span><span class="sp">'+esc(sp)+'</span></div></div></a>';
-  }).join("");
-})();
-</script>
 
 <section id="yt-section" aria-labelledby="yt-title">
   <div class="yt-wrap">
