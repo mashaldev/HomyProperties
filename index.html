@@ -163,7 +163,7 @@ h1 .l2{color:color-mix(in srgb,#0b1b3a calc((1 - var(--k))*100%),#fff)}
   .cut.apt{width:min(100vw,720px);height:auto}
   .cut.house{width:min(100vw,760px);height:auto}
   .dock{width:100%;padding:0 16px}
-  .rating{position:static;left:auto;bottom:auto;margin:14px auto 54px}
+  .rating{position:static;left:auto;bottom:auto;margin:14px auto 50px}
   .toggle{width:100%;max-width:440px;height:56px}
   .toggle b{font-size:18px}
   h1{font-size:clamp(24px,8.2vw,56px)}
@@ -173,7 +173,7 @@ h1 .l2{color:color-mix(in srgb,#0b1b3a calc((1 - var(--k))*100%),#fff)}
 /* phones only: the house / office photo is zoomed in (sides cropped by the screen edges) and sits on the bottom edge of the hero,
    so it runs down behind the Residential / Commercial toggle. The bottom blur is off so the ground stays sharp. */
 @media (max-width:640px){
-  .cut{bottom:0}
+  .cut{bottom:-32px}
   /* hero headline on phones: bigger, allowed to wrap onto more lines, and sitting lower */
   h1{margin-top:68px;width:92%;font-size:clamp(34px,10.6vw,54px);line-height:1.12}
   h1 span{white-space:normal;text-wrap:balance}
@@ -184,12 +184,12 @@ h1 .l2{color:color-mix(in srgb,#0b1b3a calc((1 - var(--k))*100%),#fff)}
 }
 
 @media (max-width:560px){
-  .rating{margin-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .rating{margin-bottom:calc(50px + env(safe-area-inset-bottom,0px))}
 }
 /* tablets held upright: same hero treatment as phones - photo zoomed in, sitting on the bottom edge of the hero and running
    down behind the Residential / Commercial toggle, bigger headline, rating tag under the toggle */
 @media (min-width:641px) and (max-width:1100px) and (orientation:portrait){
-  .cut{bottom:0}
+  .cut{bottom:-32px}
   h1{margin-top:68px;width:92%;font-size:clamp(34px,7.2vw,64px);line-height:1.12}
   h1 span{white-space:normal;text-wrap:balance}
   h1 .l2{margin-top:.12em}
@@ -199,7 +199,7 @@ h1 .l2{color:color-mix(in srgb,#0b1b3a calc((1 - var(--k))*100%),#fff)}
   .dock{width:100%;padding:0 16px}
   .toggle{width:100%;max-width:440px;height:56px}
   .toggle b{font-size:18px}
-  .rating{position:static;left:auto;bottom:auto;margin:14px auto 64px}
+  .rating{position:static;left:auto;bottom:auto;margin:14px auto 50px}
 }
 @media (max-width:359px){
   h1{font-size:clamp(30px,10.4vw,34px)}
