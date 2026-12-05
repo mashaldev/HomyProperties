@@ -15,7 +15,7 @@
 <link rel="preload" as="image" href="hero-house.webp" media="(min-width:641px)">
 <link rel="stylesheet" href="site.css">
 <style>body{margin:0;background:#fff}*{box-sizing:border-box}.ct-ok.err{background:#fdecea;color:#b3261e}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.ct-call{border-radius:0}.ct-call:hover{transform:none}
+.ct-call{border-radius:16px}
 .ct-call a.v{display:block;width:fit-content;padding:6px 0;color:inherit;text-decoration:none;font-size:15px;line-height:1.55}
 .ct-call a.v:hover{color:#1E5FA8;text-decoration:underline}
 .ct-call a.v:focus-visible{outline:2px solid #1E5FA8;outline-offset:2px}</style>
@@ -44,14 +44,14 @@
           <div class="pg-field"><label for="cPhone">Phone / WhatsApp</label><input id="cPhone" name="phone" type="tel" autocomplete="tel" placeholder="+92 3XX XXXXXXX" required><span class="pg-err" id="ePhone" role="alert"></span></div>
         </div>
         <div class="ct-two">
-          <div class="pg-field"><label for="cEmail">Email <span style="font-weight:400">(optional)</span></label><input id="cEmail" name="email" type="email" autocomplete="email"><span class="pg-err" id="eEmail" role="alert"></span></div>
+          <div class="pg-field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" required><span class="pg-err" id="eEmail" role="alert"></span></div>
           <div class="pg-field"><label for="cTopic">I want to</label><select id="cTopic" name="topic"><option value="buy">Buy a property</option><option value="sell">Sell a property</option><option value="rent">Rent a property</option><option value="viewing">Book a visit</option><option value="details">Ask about a listing</option><option value="installment">Discuss an installment plan</option><option value="other">Something else</option></select></div>
         </div>
         <div class="pg-field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" required></textarea><span class="pg-err" id="eMsg" role="alert"></span></div>
         <div class="hp" aria-hidden="true"><label for="cWebsite">Leave this empty</label><input id="cWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="ct-actions">
           <button class="pg-btn wa" type="submit" data-via="wa">Send on WhatsApp</button>
-          <button class="pg-btn line" type="submit" data-via="mail" id="cSend">Send message</button>
+          <button class="pg-btn line" type="submit" data-via="mail" id="cSend">Send on Email</button>
         </div>
         <p class="ct-ok" id="ok" role="status" hidden></p>
       </form>
@@ -82,18 +82,20 @@
     var name=$("cName").value.trim(),phone=$("cPhone").value.trim(),mail=$("cEmail").value.trim(),m=$("cMsg").value.trim();
     var e1=bad("cName","eName",name?"":"Please enter your name.");
     var e2=bad("cPhone","ePhone",/^[+()\d][\d\s()-]{6,}$/.test(phone)?"":"Enter a valid phone number.");
-    var e3=bad("cEmail","eEmail",!mail||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)?"":"Enter a valid email address.");
+    var e3=bad("cEmail","eEmail",/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)?"":(mail?"Enter a valid email address.":"Please enter your email address."));
     var e4=bad("cMsg","eMsg",m?"":"Please write a short message.");
     if(e1||e2||e3||e4)return;
     if($("cWebsite").value)return; /* spam trap: real visitors never fill this */
     var topic=TOPICS[$("cTopic").value];
-    var text="Hello Homy Properties,\n\n"+m+"\n\nTopic: "+topic+"\nName: "+name+"\nPhone: "+phone+(mail?"\nEmail: "+mail:"");
+    var text="Hello Homy Properties,\n\n"+m+"\n\nTopic: "+topic+"\nName: "+name+"\nPhone: "+phone+"\nEmail: "+mail;
     var ok=$("ok");ok.hidden=false;ok.classList.remove("err");
     if(via==="mail"){
       if(!HomySend.emailReady()){
         /* EmailJS not set up yet: open the visitor's email app instead */
-        ok.textContent="Opening your email app…";
-        location.href=HomySend.mailtoUrl("Enquiry: "+topic,text);
+        var subj="Enquiry: "+topic,gm="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(HomySend.config.teamEmail)+"&su="+encodeURIComponent(subj)+"&body="+encodeURIComponent(text);
+        ok.textContent="Opening your email app… ";
+        var a=document.createElement("a");a.href=HomySend.mailtoUrl(subj,text);a.style.display="none";document.body.appendChild(a);a.click();a.remove();
+        var g=document.createElement("a");g.href=gm;g.target="_blank";g.rel="noopener";g.textContent="No email app? Open Gmail instead.";g.style.fontWeight="600";ok.appendChild(g);
         return;
       }
       var btn=$("cSend"),label=btn.textContent;

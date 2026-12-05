@@ -307,14 +307,14 @@
     ".hc-m{width:fit-content;max-width:100%;box-sizing:border-box;overflow-wrap:break-word;word-break:normal}.hc-row .hc-m{max-width:100%}" +
     ".hc-m.me{text-align:start}" +
     ".hc-uav{flex:none;width:34px;height:34px;margin-top:2px;border-radius:50%;display:grid;place-items:center;background:var(--b);color:#fff}" +
-    ".hc-lang{align-items:center;gap:2px;padding:3px 3px 3px 8px;transition:opacity .2s}.hc-gl{display:grid;place-items:center;color:#fff;opacity:.85;margin-right:4px}" +
+    ".hc-lang{align-items:center;gap:2px;padding:3px;transition:opacity .2s}" +
     ".hc-lang.busy{opacity:.6;pointer-events:none;animation:hcpulse 1s ease-in-out infinite}" +
     ".hc-lg{min-width:34px;text-align:center}.hc-lg[lang=ur]{font-family:\"Noto Nastaliq Urdu\",\"Noto Naskh Arabic\",\"Segoe UI\",Tahoma,sans-serif;line-height:1.5}" +
     ".hc-send{display:inline-flex;align-items:center;gap:7px;padding:0 18px}.hc-sic{display:grid;place-items:center}" +
     ".hc.ur .hc-sic svg{transform:scaleX(-1)}" +
     ".hc.ur .hc-m,.hc.ur .hc-chip{overflow-wrap:break-word}.hc.ur .hc-m.bot,.hc.ur .hc-m.me{padding:14px 20px}" +
     ".hc.ur .hc-ts{direction:ltr;unicode-bidi:isolate}" +
-    "@media (max-width:520px){.hc-row.me .hc-col,.hc-col{max-width:calc(100% - 44px)}.hc-uav{width:32px;height:32px}.hc-send .hc-sic,.hc-gl{display:none}.hc-lang{padding:3px}}";
+    "@media (max-width:520px){.hc-row.me .hc-col,.hc-col{max-width:calc(100% - 44px)}.hc-uav{width:32px;height:32px}.hc-send .hc-sic{display:none}}";
   var GLOBE_SVG = "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/></svg>";
   var SEND_SVG = "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 2L11 13\"/><path d=\"M22 2l-7 20-4-9-9-4 20-7z\"/></svg>";
   var USER_SVG = "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\"/></svg>";
@@ -592,6 +592,7 @@
   }
   /* ---------- Urdu script -> Roman keywords, so the same matching works for both ---------- */
   var UR = [
+    ["\u0641\u0644\u0648\u0631 \u067e\u0644\u0627\u0646", "floor plan"], ["\u0633\u0648\u0627\u0644\u0627\u062a", "faq"], ["\u06c1\u0645\u0627\u0631\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba", "about us"], ["\u067e\u0631\u0627\u0626\u06cc\u0648\u06cc\u0633\u06cc", "privacy"], ["\u0635\u0641\u062d\u06c1", "page"], ["\u0644\u06d2 \u062c\u0627\u0626\u06cc\u06ba", "take me"], ["\u06a9\u06be\u0648\u0644\u06cc\u06ba", "open"], ["\u0631\u0627\u0628\u0637\u06c1 \u06a9\u0627 \u0635\u0641\u062d\u06c1", "contact page"],
     ["\u0645\u06c1\u0646\u06af\u0627", "expensive"],
     ["\u0645\u06c1\u0646\u06af\u06cc", "expensive"],
     ["\u0633\u0633\u062a\u0627", "cheap"],
@@ -742,12 +743,77 @@
   }
   function budgetLabel(c) { return c.budget ? money(c.budget) : "any budget"; }
 
+  /* ---------- website navigation: Haya knows every page and can take the visitor there ---------- */
+  var SITE = [
+    { id: "floor", url: "business-square-floor-plan.html", k: /floor ?plan|\b3 ?d\b|walk ?through|unit map/, en: "Business Square 3D floor plan", ur: "بزنس اسکوئر کا 3D فلور پلان", d: "Tap any unit to see its size, price and payment plan." },
+    { id: "pasban", url: "pasban-business-centre.html", k: /pasban/, en: "Pasban Business Centre", ur: "پاسبان بزنس سینٹر", d: "Our commercial tower on 6th Road, Rawalpindi." },
+    { id: "bsq", url: "business-square.html", k: /business square|\bbsq\b/, en: "Business Square", ur: "بزنس اسکوئر", d: "Units from 234 sq ft with an 18-month instalment plan." },
+    { id: "listings", url: "listings.html", k: /\blistings?\b|all properties|browse (all |the )?propert|search page/, en: "All Listings", ur: "تمام لسٹنگز", d: "Browse and filter every available property." },
+    { id: "properties", url: "properties.html", k: /properties page|our projects|\bprojects?\b/, en: "Properties", ur: "پراپرٹیز", d: "Our projects and properties in one place." },
+    { id: "sell", url: "sell.html", k: /\bsell\b|list my|valuation|worth/, en: "Sell Your Property", ur: "اپنی پراپرٹی بیچیں", d: "Get a fair price estimate and list your property with us." },
+    { id: "how", url: "how-it-works.html", k: /how it works|how does (it|this) work|our process|\bsteps\b/, en: "How It Works", ur: "یہ کیسے کام کرتا ہے", d: "The steps from first call to final keys." },
+    { id: "faq", url: "faq.html", k: /\bfaqs?\b|frequently|common questions/, en: "FAQs", ur: "اکثر پوچھے گئے سوالات", d: "Answers to the questions people ask most." },
+    { id: "about", url: "about.html", k: /\babout( us)?\b|our team|arshad|who (are|is) (you|homy)|\bfounder\b|\bcompany\b/, en: "About Us", ur: "ہمارے بارے میں", d: "Who we are and the person behind Homy." },
+    { id: "contact", url: "contact.html", k: /contact (us|page)|\baddress\b|office (address|location|hours|timings?)|directions to (you|your|the office)|where are you|opening hours/, en: "Contact Us", ur: "رابطہ کریں", d: "Call, WhatsApp, email or visit our Islamabad office." },
+    { id: "privacy", url: "privacy-policy.html", k: /privacy/, en: "Privacy Policy", ur: "پرائیویسی پالیسی", d: "How we handle your information." },
+    { id: "terms", url: "terms-of-service.html", k: /\bterms\b/, en: "Terms of Service", ur: "سروس کی شرائط", d: "The terms for using this website." },
+    { id: "home", url: "index.html", k: /\bhome ?page\b|main page|go (back )?home|back (to )?home|start page/, en: "Home", ur: "ہوم", d: "Back to the start." }
+  ];
+  var NAV_VERB = /\b(go to|goto|open|take me|bring me|navigate|where('s| is| can i find| do i find)|how do i (get|find)|find (the|your)|link (to|for)|visit (the|your)|show me (the|your)|page|section|website|site)\b/;
+  var NAV_BARE = /^(the |your |a )?(faqs?|about( us)?|privacy( policy)?|terms( of service)?|how it works|sell( your property)?|floor ?plan|3 ?d floor ?plan|pasban( business centre)?|business square|listings?|home)\??$/;
+  function L(en, ur) { return state.lang === "ur" ? ur : en; }
+  function curPage() { return (location.pathname.split("/").pop() || "index.html").toLowerCase(); }
+  function navMatch(t) {
+    t = t.replace(/[?!.,]+/g, " ").replace(/\s+/g, " ").trim();
+    if (!NAV_VERB.test(t) && !NAV_BARE.test(t)) return null;
+    for (var i = 0; i < SITE.length; i++) if (SITE[i].k.test(t)) return SITE[i];
+    return null;
+  }
+  function goPage(p) {
+    say(L("Taking you to " + p.en + "…", "آپ کو " + p.ur + " پر لے جا رہی ہوں…"));
+    try { sessionStorage.setItem("hc_nav", JSON.stringify({ id: p.id, lang: state.lang })); } catch (e) {}
+    setTimeout(function () { location.href = p.url; }, 700);
+  }
+  function navOffer(p) {
+    state.step = "idle";
+    if (curPage() === p.url) {
+      say(L("You are already on the " + p.en + " page. " + p.d, "آپ پہلے ہی " + p.ur + " کے صفحے پر ہیں۔"));
+      return menu();
+    }
+    say(L("Sure, the " + p.en + " page. " + p.d, "جی ضرور، " + p.ur + " کا صفحہ۔"));
+    chips([
+      { label: L("Take me there", "مجھے وہاں لے جائیں"), go: function () { goPage(p); } },
+      { label: L("Explore other pages", "دیگر صفحات دیکھیں"), go: explore },
+      { label: L("Back to menu", "مینو پر واپس"), go: menu }
+    ]);
+  }
+  function explore() {
+    state.step = "idle";
+    say(L("Here are the main parts of the website. Tap one and I will take you there, or just tell me what you are looking for.", "ویب سائٹ کے اہم حصے یہاں ہیں۔ کسی پر ٹیپ کریں، میں آپ کو وہاں لے جاؤں گی۔"));
+    var ids = ["listings", "floor", "pasban", "bsq", "sell", "how", "faq", "about", "contact"];
+    chips(SITE.filter(function (p) { return ids.indexOf(p.id) > -1 && p.url !== curPage(); }).map(function (p) {
+      return { label: L(p.en, p.ur), go: function () { goPage(p); } };
+    }).concat([{ label: L("Back to menu", "مینو پر واپس"), go: menu }]));
+  }
+  /* after a page change Haya reopens and says where the visitor now is */
+  function resumeAfterNav() {
+    var raw = null; try { raw = sessionStorage.getItem("hc_nav"); sessionStorage.removeItem("hc_nav"); } catch (e) {}
+    if (!raw) return;
+    var o; try { o = JSON.parse(raw); } catch (e) { return; }
+    if (o.lang === "ur") { state.lang = "ur"; applyLang(); }
+    var p = SITE.filter(function (x) { return x.id === o.id; })[0]; if (!p) return;
+    state.greeted = true; openChat();
+    say(L("You are now on the " + p.en + " page. Is there anything else I can help you find?", "آپ اب " + p.ur + " کے صفحے پر ہیں۔ کچھ اور تلاش کرنی ہے؟"));
+    menu();
+  }
+
   function menu() {
     state.step = "idle"; state.lead = {}; state.focus = null; state.search = null; state.installment = false; state.flow = null;
     chips([
       { label: "Book a visit", go: startBooking },
       { label: "Find a property", go: startSearch },
       { label: "Ask about a property", go: startAsk },
+      { label: "Explore the website", go: explore },
       { label: "Talk to an agent", go: agent }
     ]);
   }
@@ -1061,6 +1127,7 @@
     var t = text.toLowerCase();
     if (/install?ment|kist|kisht|payment plan/.test(t)) state.installment = true;
     if (/^(hi|hello|hey|salam|assalam|aoa|slam)/.test(t) && t.length < 25 && state.step === "idle") { say("Assalam o Alaikum! How can I help you today?"); return menu(); }
+    if (state.step === "idle") { var nv = (state.focus && !/\b(page|website|site)\b/.test(t)) ? null : navMatch(t); if (nv) return navOffer(nv); if (/\b(sitemap|site map|explore|menu|all pages|what can i see|what do you have)\b/.test(t) && /\b(website|site|pages|explore|sitemap|site map)\b/.test(t)) return explore(); }
     if (/\b(agent|human|call me|talk to|whatsapp|contact)\b/.test(t) && state.step !== "name" && state.step !== "phone") return agent();
 
     switch (state.step) {
@@ -1231,7 +1298,7 @@
     var av = make("span", "hc-av"); av.setAttribute("aria-hidden", "true"); av.innerHTML = FACE;
     var spk = make("button", "hc-spk"); spk.type = "button"; spk.innerHTML = SPK_SVG; spk.setAttribute("aria-pressed", "false"); spk.setAttribute("aria-label", "Turn voice replies on"); spk.title = "Turn voice replies on";
     var lang = make("button", "hc-lang"); lang.type = "button"; lang.title = "\u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u0628\u062f\u0644\u06cc\u06ba"; lang.setAttribute("aria-label", "Language: English. Tap for Urdu");
-    var lgEn = make("span", "hc-lg on", "EN"), lgUr = make("span", "hc-lg", "\u0627\u0631\u062f\u0648"); lgUr.setAttribute("lang", "ur"); var gl = make("span", "hc-gl"); gl.setAttribute("aria-hidden", "true"); gl.innerHTML = GLOBE_SVG; lang.appendChild(gl); lang.appendChild(lgEn); lang.appendChild(lgUr);
+    var lgEn = make("span", "hc-lg on", "EN"), lgUr = make("span", "hc-lg", "\u0627\u0631\u062f\u0648"); lgUr.setAttribute("lang", "ur"); lang.appendChild(lgEn); lang.appendChild(lgUr);
     head.appendChild(av); head.appendChild(title); head.appendChild(lang); if (TTS) head.appendChild(spk); head.appendChild(x);
     var log = make("div", "hc-log"); log.setAttribute("role", "log"); log.setAttribute("aria-live", "polite");
     var form = make("form", "hc-form");
@@ -1251,6 +1318,7 @@
     spk.addEventListener("click", function () { setSpeaker(!voice.speak); });
     if (TTS && TTS.getVoices) TTS.getVoices();
     setTimeout(showNudge, NUDGE_DELAY);
+    resumeAfterNav();
     btn.addEventListener("click", openChat);
     x.addEventListener("click", closeChat);
     form.addEventListener("submit", onSubmit);
