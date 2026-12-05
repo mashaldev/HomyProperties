@@ -299,6 +299,25 @@
     ".hc-face{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}" +
     "@media (max-width:520px){.hc-launch{width:108px;height:162px;right:6px;bottom:4px}.hc-nudge{right:12px;bottom:172px;max-width:calc(100vw - 40px)}body:has(.cmp-bar:not([hidden])) .hc-launch{bottom:84px}body:has(.cmp-bar:not([hidden])) .hc-nudge{bottom:252px}}";
 
+
+  /* chat polish: user messages use the full width, language toggle + send icons, no layout jump when Urdu loads */
+  css += ".hc-log{overflow-x:hidden}" +
+    ".hc-row{width:100%;box-sizing:border-box}.hc-row.me{align-self:stretch;justify-content:flex-end}" +
+    ".hc-col{max-width:calc(100% - 46px);min-width:0}.hc-row.me .hc-col{max-width:calc(100% - 46px);align-items:flex-end}" +
+    ".hc-m{width:fit-content;max-width:100%;box-sizing:border-box;overflow-wrap:break-word;word-break:normal}.hc-row .hc-m{max-width:100%}" +
+    ".hc-m.me{text-align:start}" +
+    ".hc-uav{flex:none;width:34px;height:34px;margin-top:2px;border-radius:50%;display:grid;place-items:center;background:var(--b);color:#fff}" +
+    ".hc-lang{align-items:center;gap:2px;padding:3px 3px 3px 8px;transition:opacity .2s}.hc-gl{display:grid;place-items:center;color:#fff;opacity:.85;margin-right:4px}" +
+    ".hc-lang.busy{opacity:.6;pointer-events:none;animation:hcpulse 1s ease-in-out infinite}" +
+    ".hc-lg{min-width:34px;text-align:center}.hc-lg[lang=ur]{font-family:\"Noto Nastaliq Urdu\",\"Noto Naskh Arabic\",\"Segoe UI\",Tahoma,sans-serif;line-height:1.5}" +
+    ".hc-send{display:inline-flex;align-items:center;gap:7px;padding:0 18px}.hc-sic{display:grid;place-items:center}" +
+    ".hc.ur .hc-sic svg{transform:scaleX(-1)}" +
+    ".hc.ur .hc-m,.hc.ur .hc-chip{overflow-wrap:break-word}.hc.ur .hc-m.bot,.hc.ur .hc-m.me{padding:14px 20px}" +
+    ".hc.ur .hc-ts{direction:ltr;unicode-bidi:isolate}" +
+    "@media (max-width:520px){.hc-row.me .hc-col,.hc-col{max-width:calc(100% - 44px)}.hc-uav{width:32px;height:32px}.hc-send .hc-sic,.hc-gl{display:none}.hc-lang{padding:3px}}";
+  var GLOBE_SVG = "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/></svg>";
+  var SEND_SVG = "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 2L11 13\"/><path d=\"M22 2l-7 20-4-9-9-4 20-7z\"/></svg>";
+  var USER_SVG = "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\"/></svg>";
   var ICON = "<svg class='hc-ic' viewBox='240 255 1120 1090' aria-hidden='true' focusable='false'><path d='M1057 330a51 51 0 0 1 102 0V520H1057Z' fill='#083358'/><g class='hc-smoke'><circle class='hc-sm hc-sm1' cx='1108' cy='318' r='38'/><circle class='hc-sm hc-sm2' cx='1108' cy='318' r='38'/><circle class='hc-sm hc-sm3' cx='1108' cy='318' r='38'/></g><path d='M305 672L800 339L1295 672' fill='none' stroke='#083358' stroke-width='112' stroke-linecap='round' stroke-linejoin='round'/><path d='M755 502Q800 470 845 502L1205 745Q1240 770 1240 815L1240 1255Q1240 1330 1170 1330L430 1330Q360 1330 360 1255L360 815Q360 770 395 745Z' fill='#3FA4F8'/><g class='hc-eyes' fill='#083358'><g class='hc-look'><path d='M560 885C560 858 580 837 607 837C634 837 654 858 654 885C654 895 647 895 640 892C628 886 618 880 607 880C596 880 586 886 574 892C567 895 560 895 560 885Z'/><path transform='translate(437 8)' d='M560 885C560 858 580 837 607 837C634 837 654 858 654 885C654 895 647 895 640 892C628 886 618 880 607 880C596 880 586 886 574 892C567 895 560 895 560 885Z'/></g></g><path d='M752 980C752 958 790 947 835 947C880 947 919 958 919 980C919 1030 880 1066 835 1066C790 1066 752 1030 752 980Z' fill='#083358'/></svg>";
   var MIC_SVG = "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg>";
   var SPK_SVG = "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path class=\"hc-w\" d=\"M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/><path class=\"hc-sl\" d=\"M17 9l5 6M22 9l-5 6\"/></svg>";
@@ -312,6 +331,7 @@
     var r = make("div", "hc-row " + who), c = make("div", "hc-col");
     if (who === "bot") { var a = make("span", "hc-mav"); a.setAttribute("aria-hidden", "true"); a.innerHTML = FACE; r.appendChild(a); }
     c.appendChild(m); c.appendChild(make("div", "hc-ts", stamp())); r.appendChild(c);
+    if (who === "me") { var u = make("span", "hc-uav"); u.setAttribute("aria-hidden", "true"); u.innerHTML = USER_SVG; r.appendChild(u); }
     return r;
   }
   function note(text) { el.log.appendChild(make("div", "hc-note", tr(text))); scroll(); }
@@ -453,18 +473,27 @@
     return trPost(x.split("\n").map(trLine).join("\n"));
   }
   function ph() { return state.lang === "ur" ? "\u0627\u067e\u0646\u0627 \u067e\u06cc\u063a\u0627\u0645 \u0644\u06a9\u06be\u06cc\u06ba\u2026" : "Type your message\u2026"; }
-  function loadUrduFont() {
-    if (document.getElementById("hcUrFont")) return;
+  var urFontOk = false, urFontWait = [], urFontStarted = false;
+  function ensureUrduFont(cb) {
+    if (urFontOk) return cb && cb();
+    if (cb) urFontWait.push(cb);
+    if (urFontStarted) return;
+    urFontStarted = true;
+    var fin = function () { if (urFontOk) return; urFontOk = true; var w = urFontWait; urFontWait = []; w.forEach(function (f) { try { f(); } catch (e) {} }); };
+    var loadFace = function () { try { document.fonts.load('400 16px "Noto Nastaliq Urdu"', "\u0627\u0631\u062f\u0648").then(fin, fin); } catch (e) { fin(); } };
     var l = make("link"); l.id = "hcUrFont"; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500&display=swap";
+    l.onload = loadFace; l.onerror = fin;
     document.head.appendChild(l);
+    setTimeout(fin, 4500);
   }
+  function loadUrduFont() { ensureUrduFont(); }
   function applyLang() {
     var ur = state.lang === "ur";
     voice.lang = ur ? "ur-PK" : "en-US";
     if (!el.box) return;
     if (ur) { el.box.classList.add("ur"); loadUrduFont(); } else el.box.classList.remove("ur");
     el.input.placeholder = ph();
-    el.send.textContent = ur ? "\u0628\u06be\u06cc\u062c\u06cc\u06ba" : "Send";
+    el.sendLbl.textContent = ur ? "\u0628\u06be\u06cc\u062c\u06cc\u06ba" : "Send";
     el.sub.textContent = ur ? "\u0622\u067e \u06a9\u06cc \u06c1\u0648\u0645\u06cc \u0627\u06d2 \u0622\u0626\u06cc \u0627\u0633\u0633\u0679\u0646\u0679" : "Your Homy AI Assistant";
     el.btn.setAttribute("aria-label", ur ? "\u062d\u06cc\u0627 \u0633\u06d2 \u0686\u06cc\u0679 \u06a9\u0631\u06cc\u06ba" : "Chat with Haya");
     var ml = ur ? "\u0628\u0648\u0644 \u06a9\u0631 \u067e\u06cc\u063a\u0627\u0645 \u0628\u06be\u06cc\u062c\u06cc\u06ba" : "Speak your message";
@@ -476,6 +505,11 @@
   }
   function setLang(l, announce) {
     if (state.lang === l) return;
+    if (l === "ur" && !urFontOk) {
+      if (el.lang) { if (el.lang.classList.contains("busy")) return; el.lang.classList.add("busy"); }
+      ensureUrduFont(function () { if (el.lang) el.lang.classList.remove("busy"); setLang(l, announce); });
+      return;
+    }
     stopListening(); stopSpeaking();
     state.lang = l; applyLang();
     if (announce) {
@@ -1174,7 +1208,7 @@
   function openChat() {
     state.open = true; hideNudge(); el.box.hidden = false; el.btn.hidden = true;
     el.btn.setAttribute("aria-expanded", "true");
-    greet(); setTimeout(function () { el.input.focus(); }, 50);
+    ensureUrduFont(); greet(); setTimeout(function () { el.input.focus(); }, 50);
   }
   function closeChat() {
     state.open = false; stopVoice(); el.box.hidden = true; el.btn.hidden = false;
@@ -1197,12 +1231,12 @@
     var av = make("span", "hc-av"); av.setAttribute("aria-hidden", "true"); av.innerHTML = FACE;
     var spk = make("button", "hc-spk"); spk.type = "button"; spk.innerHTML = SPK_SVG; spk.setAttribute("aria-pressed", "false"); spk.setAttribute("aria-label", "Turn voice replies on"); spk.title = "Turn voice replies on";
     var lang = make("button", "hc-lang"); lang.type = "button"; lang.title = "\u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u0628\u062f\u0644\u06cc\u06ba"; lang.setAttribute("aria-label", "Language: English. Tap for Urdu");
-    var lgEn = make("span", "hc-lg on", "EN"), lgUr = make("span", "hc-lg", "\u0627\u0631\u062f\u0648"); lgUr.setAttribute("lang", "ur"); lang.appendChild(lgEn); lang.appendChild(lgUr);
+    var lgEn = make("span", "hc-lg on", "EN"), lgUr = make("span", "hc-lg", "\u0627\u0631\u062f\u0648"); lgUr.setAttribute("lang", "ur"); var gl = make("span", "hc-gl"); gl.setAttribute("aria-hidden", "true"); gl.innerHTML = GLOBE_SVG; lang.appendChild(gl); lang.appendChild(lgEn); lang.appendChild(lgUr);
     head.appendChild(av); head.appendChild(title); head.appendChild(lang); if (TTS) head.appendChild(spk); head.appendChild(x);
     var log = make("div", "hc-log"); log.setAttribute("role", "log"); log.setAttribute("aria-live", "polite");
     var form = make("form", "hc-form");
     var input = make("input", "hc-in"); input.type = "text"; input.placeholder = "Type your message\u2026"; input.setAttribute("aria-label", "Message"); input.autocomplete = "off"; input.maxLength = 500;
-    var send = make("button", "hc-send", "Send"); send.type = "submit";
+    var send = make("button", "hc-send"); send.type = "submit"; var sendLbl = make("span", null, "Send"); var sendIc = make("span", "hc-sic"); sendIc.setAttribute("aria-hidden", "true"); sendIc.innerHTML = SEND_SVG; send.appendChild(sendIc); send.appendChild(sendLbl);
     var mic = make("button", "hc-mic"); mic.type = "button"; mic.innerHTML = MIC_SVG; mic.setAttribute("aria-label", "Speak your message"); mic.setAttribute("aria-pressed", "false"); mic.title = "Speak your message";
     if (SR) form.appendChild(mic);
     form.appendChild(input); form.appendChild(send);
@@ -1211,7 +1245,7 @@
     nudge.addEventListener("click", function () { openChat(); });
     document.body.appendChild(btn); document.body.appendChild(nudge); document.body.appendChild(box);
 
-    el = { btn: btn, box: box, log: log, input: input, nudge: nudge, form: form, mic: mic, lang: lang, spk: spk, send: send, sub: sub, lgEn: lgEn, lgUr: lgUr };
+    el = { btn: btn, box: box, log: log, input: input, nudge: nudge, form: form, mic: mic, lang: lang, spk: spk, send: send, sendLbl: sendLbl, sub: sub, lgEn: lgEn, lgUr: lgUr };
     mic.addEventListener("click", function () { if (voice.listening) stopListening(); else startListening(); });
     lang.addEventListener("click", function () { setLang(state.lang === "en" ? "ur" : "en", true); });
     spk.addEventListener("click", function () { setSpeaker(!voice.speak); });
