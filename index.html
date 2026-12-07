@@ -515,37 +515,9 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
 <style id="hot-css">
 #hot{background:var(--grey-bg);padding:72px 0 80px}
 #hot .hot-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-#hot .hot-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px}
-#hot .hot-head h2{font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-.022em;color:var(--b);line-height:1.12;display:flex;align-items:center;gap:12px}
-#hot .hot-head p{margin-top:12px;max-width:460px;font-size:16.5px;line-height:1.5;color:var(--grey)}
-#hot .hot-grid{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:20px;min-height:520px}
 #hot a:focus-visible{outline:3px solid var(--t);outline-offset:3px}
 
-/* the one bold tile: interactive floor plan */
-#hot .hot-plan{grid-row:1/3;position:relative;display:flex;flex-direction:column;justify-content:flex-end;border-radius:0;overflow:hidden;color:#fff;background:#0b1b3a;isolation:isolate;min-height:420px}
-#hot .hot-plan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-#hot .hot-plan::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(11,27,58,.94) 0%,rgba(11,27,58,.72) 38%,rgba(11,27,58,.08) 72%)}
-#hot .hot-plan:hover img{transform:scale(1.04)}
-#hot .hot-plan .in{padding:32px 32px 30px;max-width:520px}
-#hot .hot-plan h3{font-size:clamp(26px,2.8vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.12}
-#hot .hot-plan p{margin-top:12px;font-size:16px;line-height:1.55;color:rgba(255,255,255,.86)}
-#hot .hot-go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;height:48px;padding:0 24px;border-radius:12px;background:var(--t);color:#062a27;font-weight:700;font-size:15.5px;transition:background .25s}
-#hot .hot-plan:hover .hot-go{background:#4fddd1}
-#hot .hot-go span{display:inline-block;transition:transform .25s ease}
-#hot .hot-plan:hover .hot-go span{transform:translateX(4px)}
 
-/* two quiet project cards */
-#hot .hot-proj{display:grid;grid-template-columns:38% 1fr;background:#fff;border:1px solid var(--line);border-radius:0;overflow:hidden;transition:box-shadow .3s,border-color .3s}
-#hot .hot-proj:hover{box-shadow:0 18px 40px rgba(30,95,168,.12);border-color:rgba(30,95,168,.25)}
-#hot .hot-proj .ph{position:relative;overflow:hidden;background:#dfe7f1}
-#hot .hot-proj .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#hot .hot-proj .tx{padding:26px 26px 24px;display:flex;flex-direction:column;justify-content:center;min-width:0}
-#hot .hot-proj .tag{align-self:flex-start;padding:4px 12px;border-radius:99px;background:var(--tint);color:var(--t-dark);font-size:13px;font-weight:600}
-#hot .hot-proj h3{margin-top:12px;font-size:21px;font-weight:700;letter-spacing:-.015em;color:#0b1b3a;line-height:1.2}
-#hot .hot-proj p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--grey)}
-#hot .hot-proj .more{margin-top:14px;font-size:15px;font-weight:600;color:var(--b)}
-#hot .hot-proj .more span{display:inline-block;transition:transform .25s ease}
-#hot .hot-proj:hover .more span{transform:translateX(5px)}
 
 /* meet the founder (from About page) */
 #hot .hot-about{margin-top:var(--gap);display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);background:#fff;border:1px solid var(--line);border-radius:0;overflow:hidden}
@@ -567,8 +539,6 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
 #hot .ha-btn.p:hover span{transform:translateX(4px)}
 
 @media (max-width:1024px){
-  #hot .hot-grid{grid-template-columns:1fr;grid-template-rows:none;min-height:0}
-  #hot .hot-plan{grid-row:auto;min-height:400px}
   #hot .hot-about{grid-template-columns:1fr}
   #hot .ha-photo{min-height:0;height:380px}
   #hot .ha-photo img{object-position:50% 30%}
@@ -577,12 +547,6 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
 @media (max-width:640px){
   #hot{padding:56px 0 56px}
   #hot .hot-wrap{padding:0 16px}
-  #hot .hot-head{margin-bottom:24px}
-  #hot .hot-plan{min-height:380px;border-radius:0}
-  #hot .hot-plan .in{padding:24px 20px 22px}
-  #hot .hot-proj{grid-template-columns:1fr;border-radius:0}
-  #hot .hot-proj .ph{height:170px}
-  #hot .hot-proj .tx{padding:20px}
   #hot .hot-about{border-radius:0}
   #hot .ha-photo{height:360px}
   #hot .ha-photo img{object-position:50% 40%}
@@ -590,50 +554,83 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
     #hot .ha-p{font-size:15.5px}
   #hot .ha-btn{flex:1 1 100%;justify-content:center}
 }
+
+/* ---- What's new: heading + cards (swipe carousel on tablet and phone) ---- */
+#hot .wn-head{text-align:center;margin:0 auto 40px;max-width:640px}
+#hot .wn-head h2{display:block;margin:0 0 10px;font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-.022em;line-height:1.15;color:var(--b)}
+#hot .wn-new{font:inherit;letter-spacing:inherit;color:inherit}
+#hot .wn-head p{margin:0;font-size:16px;line-height:1.5;color:var(--grey)}
+#hot .wn-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+#hot .wn-card{height:100%;background:#fff;overflow:hidden;box-shadow:0 6px 24px rgba(30,95,168,.08);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+#hot .wn-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(30,95,168,.17)}
+#hot .wn-media{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#dcebfa}
+#hot .wn-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+#hot .wn-card:hover .wn-media img{transform:scale(1.06)}
+#hot .wn-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+#hot .wn-body h3{margin:0;min-height:2.5em;font-size:20px;font-weight:600;color:#17427a;letter-spacing:-.012em;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#hot .wn-body p{margin:10px 0 22px;min-height:4.65em;font-size:15px;line-height:1.55;color:#4a5b70;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#hot .wn-btn{position:relative;margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border-radius:12px;border:1.5px solid var(--b);background:var(--b);color:#fff;font-size:15px;font-weight:600;text-decoration:none;overflow:hidden;transition:background .3s,color .3s,border-color .3s}
+#hot .wn-btn .lb{position:relative;z-index:1;display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+#hot .wn-btn .ar{position:relative;z-index:0;display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){
+  #hot .wn-btn:hover,#hot .wn-btn:focus-visible{background:#fff;color:var(--b);border-color:var(--b)}
+  #hot .wn-btn:hover .ar,#hot .wn-btn:focus-visible .ar{transform:translateX(calc(-1*var(--w,80px) - 8px))}
+  #hot .wn-btn:hover .lb,#hot .wn-btn:focus-visible .lb{transform:translateX(calc(var(--aw,16px) + 8px))}
+}
+#hot .wn-dots{display:none}
+@media (max-width:1024px){
+  #hot .wn-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;margin:0 -24px;padding:8px 24px 24px;scrollbar-width:none}
+  #hot .wn-track::-webkit-scrollbar{display:none}
+  #hot .wn-card{flex:0 0 min(84%,380px);scroll-snap-align:start}
+  #hot .wn-dots{display:flex;justify-content:center;gap:8px;margin-top:2px}
+  #hot .wn-dots button{width:8px;height:8px;padding:0;border-radius:99px;border:0;background:#c3d3e6;cursor:pointer;transition:width .3s,background .3s}
+  #hot .wn-dots button.on{width:26px;background:var(--b)}
+}
+@media (max-width:640px){
+  #hot .wn-track{margin:0 -16px;padding:8px 16px 24px;scroll-padding:0 16px}
+  #hot .wn-head{margin-bottom:28px}
+}
 @media (prefers-reduced-motion:reduce){
-    #hot .hot-plan img,#hot .hot-go span,#hot .hot-proj .more span{transition:none}
-  #hot .hot-plan:hover img{transform:none}
+  #hot .wn-card,#hot .wn-media img,#hot .wn-btn,#hot .wn-btn .lb,#hot .wn-btn .ar,#hot .wn-dots button{transition:none}
+  #hot .wn-card:hover,#hot .wn-card:hover .wn-media img{transform:none}
 }
 </style>
 
 <section class="sx" id="hot" aria-labelledby="hotTitle">
   <div class="hot-wrap">
-    <div class="hot-head reveal">
-      <div>
-        <h2 id="hotTitle">What’s new at Homy</h2>
-        <p>Our newest tools and projects, plus the person behind them.</p>
-      </div>
+    <div class="wn-head reveal">
+      <h2 id="hotTitle">What’s <span class="wn-new">new</span> at Homy</h2>
+      <p>Our newest tools and projects, plus the person behind them.</p>
     </div>
 
-    <div class="hot-grid reveal">
-      <a class="hot-plan" href="business-square-floor-plan.html" aria-label="Open the interactive 3D floor plan of Business Square">
-        <img src="business-square-3d.webp" alt="" width="1177" height="597" loading="lazy">
-        <div class="in">
+    <div class="wn reveal">
+      <div class="wn-track" id="wnTrack" role="region" aria-label="What’s new at Homy" tabindex="0">
+      <article class="wn-card">
+        <a class="wn-media" href="business-square-floor-plan.html" tabindex="-1" aria-hidden="true"><img src="business-square-3d.webp" alt="Interactive 3D floor plan of Business Square" width="1177" height="597" loading="lazy"></a>
+        <div class="wn-body">
           <h3>Walk through Business Square in 3D</h3>
-          <p>Tap any unit to see its size, price and payment plan. Switch between the 2nd and 3rd floors and see how the building sits in its surroundings.</p>
-          <span class="hot-go">Open floor plan <span aria-hidden="true">→</span></span>
+          <p>Tap any unit to see its size, price and payment plan.</p>
+          <a class="wn-btn" href="business-square-floor-plan.html" aria-label="Open the interactive 3D floor plan of Business Square"><span class="lb">Open floor plan</span><span class="ar" aria-hidden="true">→</span></a>
         </div>
-      </a>
-
-      <a class="hot-proj" href="pasban-business-centre.html">
-        <div class="ph"><img src="pasban-building.webp" alt="Pasban Business Centre, a glass and concrete commercial tower" width="630" height="740" loading="lazy"></div>
-        <div class="tx">
-          <span class="tag">Latest project</span>
+      </article>
+      <article class="wn-card">
+        <a class="wn-media" href="pasban-business-centre.html" tabindex="-1" aria-hidden="true"><img src="pasban-building.webp" alt="Pasban Business Centre, a glass and concrete commercial tower" width="630" height="740" loading="lazy"></a>
+        <div class="wn-body">
           <h3>Pasban Business Centre</h3>
-          <p>Retail, offices, co-working and food on 6th Road, Rawalpindi. Built for steady rental income.</p>
-          <span class="more">View project <span aria-hidden="true">→</span></span>
+          <p>Retail, offices, co-working and food on 6th Road, Rawalpindi.</p>
+          <a class="wn-btn" href="pasban-business-centre.html" aria-label="View the Pasban Business Centre project"><span class="lb">View project</span><span class="ar" aria-hidden="true">→</span></a>
         </div>
-      </a>
-
-      <a class="hot-proj" href="business-square.html">
-        <div class="ph"><img src="business-square-building.webp" alt="Business Square building with glass front" width="894" height="740" loading="lazy"></div>
-        <div class="tx">
-          <span class="tag">Latest project</span>
+      </article>
+      <article class="wn-card">
+        <a class="wn-media" href="business-square.html" tabindex="-1" aria-hidden="true"><img src="business-square-building.webp" alt="Business Square building with glass front" width="894" height="740" loading="lazy"></a>
+        <div class="wn-body">
           <h3>Business Square</h3>
           <p>Units of 234 to 290 sq ft from PKR 29 lac, with an 18-month instalment plan.</p>
-          <span class="more">View project <span aria-hidden="true">→</span></span>
+          <a class="wn-btn" href="business-square.html" aria-label="View the Business Square project"><span class="lb">View project</span><span class="ar" aria-hidden="true">→</span></a>
         </div>
-      </a>
+      </article>
+      </div>
+      <div class="wn-dots" id="wnDots"><button type="button" aria-label="Show card 1"></button><button type="button" aria-label="Show card 2"></button><button type="button" aria-label="Show card 3"></button></div>
     </div>
 
     <article class="hot-about reveal" aria-labelledby="haTitle">
@@ -656,6 +653,28 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
     </article>
   </div>
 </section>
+
+<script>
+/* What's new: carousel dots, auto-slide on tablet/phone, button swap widths */
+(function(){
+  var tr=document.getElementById("wnTrack");if(!tr)return;
+  var cs=[].slice.call(tr.children),ds=[].slice.call(document.querySelectorAll("#wnDots button")),
+      mq=matchMedia("(max-width:1024px)"),rm=matchMedia("(prefers-reduced-motion:reduce)"),hold=0,hov=0,vis=0,raf;
+  function pad(){return parseFloat(getComputedStyle(tr).paddingLeft)||0}
+  function idx(){var b=0,d=1e9;cs.forEach(function(c,k){var x=Math.abs(c.offsetLeft-pad()-tr.scrollLeft);if(x<d){d=x;b=k}});return b}
+  function go(k){tr.scrollTo({left:cs[k].offsetLeft-pad(),behavior:rm.matches?"auto":"smooth"})}
+  function mark(){var i=idx();ds.forEach(function(d,k){d.classList.toggle("on",k===i)})}
+  tr.addEventListener("scroll",function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(mark)},{passive:true});
+  ds.forEach(function(d,k){d.addEventListener("click",function(){hold=Date.now()+7000;go(k)})});
+  ["touchstart","pointerdown","wheel","focusin","keydown"].forEach(function(e){tr.addEventListener(e,function(){hold=Date.now()+7000},{passive:true})});
+  tr.addEventListener("mouseenter",function(){hov=1});tr.addEventListener("mouseleave",function(){hov=0});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.4}).observe(tr);else vis=1;
+  setInterval(function(){if(!mq.matches||rm.matches||hov||!vis||Date.now()<hold)return;go((idx()+1)%cs.length)},3600);
+  function mw(){[].forEach.call(document.querySelectorAll("#hot .wn-btn .lb"),function(l){var p=l.parentNode;p.style.setProperty("--w",l.offsetWidth+"px");p.style.setProperty("--aw",p.querySelector(".ar").offsetWidth+"px")})}
+  mw();addEventListener("resize",mw);addEventListener("load",mw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mw);
+  mark();
+})();
+</script>
 
 <section id="yt-section" aria-labelledby="yt-title">
   <div class="yt-wrap">
