@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/plan", "destination": "/business-square-floor-plan.html" }
+    { "source": "/plan", "destination": "/business-square-floor-plan.html" },
+    { "source": "/pasban-lg", "destination": "/pasban-lower-ground-floor-plan.html" }
   ]
 }
