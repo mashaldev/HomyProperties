@@ -39,6 +39,9 @@
 .pp .faq details.closing{border-color:var(--line);box-shadow:none}
 .pp .faq details.closing summary::after{transform:none;background:var(--tint);color:var(--t-dark)}
 .pp .pb-faq-more{text-align:center;margin-top:28px}
+/* Floor picture inside the floor panel (optional per floor, set img in FLOORS) */
+.stk-panel .stk-img{display:block;width:calc(100% + 60px);max-width:none;height:210px;margin:-34px -30px 22px;object-fit:cover;border-radius:20px 20px 0 0;background:#dcebfa}
+@media (max-width:640px){.stk-panel .stk-img{border-radius:0;height:180px}}
 .pp .pb-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:44px}
 .pp .pb-note{max-width:640px;margin:18px auto 0;text-align:center;font-size:13.5px;line-height:1.55}
 .pp .bs-steps li:hover,.pp .bs-steps li:focus-within{transform:translateY(-8px);border-color:rgba(46,196,182,.55);box-shadow:0 18px 40px rgba(30,95,168,.16)}
@@ -161,6 +164,8 @@
 <script>
 /* Interactive floor stack: hover, focus or tap a floor to read how it is planned. Edit FLOORS to change the copy. */
 (function(){
+  /* FLOORS: f = short label in the list, n = optional full name shown in the panel (default: f + " floor"),
+     t = title, d = text, img = optional picture shown at the top of the panel (e.g. img:"pasban-9th.webp"). */
   var FLOORS=[
     {f:"9th",t:"Masjid & rooftop restaurant",d:"Prayer facilities for the whole building, with a rooftop restaurant above the city."},
     {f:"8th",t:"Corporate offices",d:"Student visa and immigration offices, a brokerage house, marketing companies, e-commerce startups and a digital clinic."},
@@ -169,14 +174,16 @@
     {f:"4th \u2013 5th",t:"BPOs & call centres",d:"Floors for BPOs, medical billing companies and call centres."},
     {f:"3rd",t:"Food court & wellness",d:"A food court, wellness centre, gym, nutrition centre and clinic."},
     {f:"G, 1st & 2nd",t:"Retail stores",d:"Retail stores across the ground, first and second floors."},
-    {f:"LG",t:"Mobile & laptop mall",d:"A mobile phone and laptop mall on the lower ground floor."},
+    {f:"LG",n:"Lower ground floor",t:"Mobile & laptop mall",d:"A mobile phone and laptop mall on the lower ground floor.",img:"pasban-lg-3d.webp"},
     {f:"B1 & B2",t:"Secure parking",d:"Basement parking for 300 cars."}
   ];
   var list=document.getElementById("stkList"),panel=document.getElementById("stkPanel"),btns=[];
   function show(i){
     btns.forEach(function(b,j){b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
     var x=FLOORS[i];
-    panel.innerHTML='<span class="k">'+x.f+' floor</span><h3>'+x.t+'</h3><p>'+x.d+'</p>';
+    var name=x.n||x.f+" floor";
+    panel.innerHTML=(x.img?'<img class="stk-img" src="'+x.img+'" alt="'+name+': '+x.t+'" width="1200" height="900" loading="lazy" decoding="async">':'')+
+      '<span class="k">'+name+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p>';
     panel.setAttribute("aria-labelledby",btns[i].id);
   }
   FLOORS.forEach(function(x,i){
