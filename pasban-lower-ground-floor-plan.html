@@ -41,7 +41,6 @@ button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#svg.fd{animation:none}}
 .tools{position:absolute;top:10px;right:10px;z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}
 .tools button{padding:6px 12px;font-size:12px;box-shadow:0 2px 8px rgba(22,52,110,.1)}
-.tools .rtb{display:none;width:34px;height:34px;padding:0;font-size:18px;line-height:1}
 .tools .z{width:34px;height:34px;padding:0;font-size:18px;line-height:1}
 .rot{position:absolute;bottom:6px;left:calc(50% + var(--x));z-index:4;width:76px;height:48px;padding:0;border:0;background:none;border-radius:10px;touch-action:none}
 .rot svg,#fsb svg{display:block;fill:none;stroke:var(--cu);stroke-linecap:round;stroke-linejoin:round}
@@ -124,7 +123,7 @@ button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 @media(max-width:900px){
 .stage{--shh:140px}
 .hd{display:none}.hp{display:inline}
-#pan{display:inline-block}.tools .rtb{display:inline-block;touch-action:none}.tools{gap:5px}.tools button{padding:6px 9px}
+#pan{display:inline-block;min-height:34px}#pan .mvt,#share .mvt{display:inline}.tools #pan,.tools #share{font-size:12px;padding:6px 12px}.tools .z,.stage .rot,.stage.foc .rot,.stage.foc .rot[data-r]{display:none!important}
 .dcard{display:none}
 .grid:not(.fs) .stage{height:70vh;height:70svh;min-height:420px;max-height:680px}
 .grid:not(.fs) .stage.foc{height:min(660px,calc(100vh - 16px));height:min(660px,calc(100svh - 16px))}
@@ -150,6 +149,7 @@ h1{font-size:21px;margin:6px 0 10px}
 .grid.fs .stage.foc{height:calc(100vh - 64px);height:calc(100dvh - 64px)}
 .stage.foc #mini{display:none}
 .stage.foc.mm #mini{display:block;width:150px;height:206px;left:8px;bottom:calc(var(--shh) + 66px)}
+.grid.fs{padding:0}.grid.fs .card{padding:4px;border-radius:0;box-shadow:none}.grid.fs .stage,.grid.fs .stage:not(.foc),.grid.fs .stage.foc{height:calc(100vh - 8px);height:calc(100dvh - 8px);border-radius:10px}
 }
 </style></head><body>
 <div class="top"><a class="brand" href="pasban-business-centre.html" style="text-decoration:none">Homy Properties</a><a class="call" href="tel:+923181118989">Call 0318 111 8989</a></div>
@@ -160,7 +160,7 @@ h1{font-size:21px;margin:6px 0 10px}
 <div class="grid" id="grid">
   <div class="card">
     <div class="stage mv" id="stage">
-      <div class="tools"><button type="button" data-v="top">Top view</button><button type="button" data-v="iso" class="on">3D view</button><button type="button" id="pan" class="on" aria-pressed="true" title="Drag to move the plan up, down, left or right">✥<span class="mvt"> Move</span></button><button type="button" class="rtb" data-r="-1" aria-label="Rotate left" title="Rotate left (hold to spin)">⟲</button><button type="button" class="rtb" data-r="1" aria-label="Rotate right" title="Rotate right (hold to spin)">⟳</button><button type="button" id="share" aria-label="Share this view" title="Share this view">↗<span class="mvt"> Share</span></button><button type="button" class="z" data-z="-1" aria-label="Zoom out">−</button><button type="button" class="z" data-z="1" aria-label="Zoom in">+</button></div>
+      <div class="tools"><button type="button" data-v="top">Top view</button><button type="button" data-v="iso" class="on">3D view</button><button type="button" id="pan" class="on" aria-pressed="true" title="Drag to move the plan up, down, left or right">✥<span class="mvt"> Move</span></button><button type="button" id="share" aria-label="Share this view" title="Share this view">↗<span class="mvt"> Share</span></button><button type="button" class="z" data-z="-1" aria-label="Zoom out">−</button><button type="button" class="z" data-z="1" aria-label="Zoom in">+</button></div>
       <button type="button" id="fsb"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M6 26L26 6M16 6H26V16M6 16V26H16"/></svg><span id="fst">Full screen</span></button>
       <button type="button" class="back" id="back" aria-label="Back to all shops" title="All shops"><svg viewBox="0 0 62 34" width="62" height="34" aria-hidden="true"><path d="M60 17H3M18 2L3 17L18 32"/></svg></button>
       <svg id="mini" role="group" aria-label="Choose another shop"></svg>
@@ -172,7 +172,7 @@ h1{font-size:21px;margin:6px 0 10px}
       <div class="sheet" id="sheet" aria-live="polite"></div>
       <div class="lg"><span><i style="background:#e4eadc;border:2px solid #14957f"></i>Available</span><span><i style="background:#ecd3a0;border:2px solid #c98a1c"></i>Reserved</span><span><i style="background:#b5b2ac;border:2px solid #737b8c"></i>Sold</span></div>
     </div>
-    <p class="hintbar"><span class="hd">Move is on: drag to slide the plan · tap Move to switch to drag-to-rotate · pinch or +/− to zoom</span><span class="hp">Drag to turn the plan · tap Move to drag it without scrolling the page · ⟲ ⟳ rotate · use two fingers to move and zoom · tap a shop for its details</span></p>
+    <p class="hintbar"><span class="hd">Move is on: drag to slide the plan · tap Move to switch to drag-to-rotate · pinch or +/− to zoom</span><span class="hp">One finger moves the plan · twist two fingers (thumb + index) to rotate · pinch to zoom · turn Move off to scroll the page · tap a shop for its details</span></p>
   </div>
   <div class="card dcard" id="detail"></div>
   <div class="rv" id="rv" hidden role="dialog" aria-modal="true" aria-labelledby="rvT"><div class="rv-b" data-rvx="1"></div><div class="rv-p"><button type="button" class="rv-x" data-rvx="1" aria-label="Close">&times;</button><div id="rvBody"></div></div></div>
@@ -660,7 +660,7 @@ function fitTarget(a,t){var pts=[],cx,cy;
  else{cx=495;cy=800;[34,971].forEach(function(x){[24,1571].forEach(function(y){[-30,130].forEach(function(z){pts.push([x,y,z])})})})}
  var ar=a*Math.PI/180,tr=t*Math.PI/180,ca=Math.cos(ar),sa=Math.sin(ar),ct=Math.cos(tr),st=Math.sin(tr),mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
  pts.forEach(function(p){var dx=p[0]-cx,dy=p[1]-cy,X=dx*ca-dy*sa,Y=(dx*sa+dy*ca)*ct-p[2]*st;mnx=Math.min(mnx,X);mxx=Math.max(mxx,X);mny=Math.min(mny,Y);mxy=Math.max(mxy,Y)});
- var pad=foc?Math.max(30,STW*.1):26,small=STW<500,top=foc?(small?175:130)+(t<5?38:0):pad,bot=foc?(small?218:230):pad,s=Math.min(6,(STW-2*pad)/(mxx-mnx),(STH-top-bot)/(mxy-mny));
+ var pad=foc?Math.max(30,STW*.1):(phone()?8:26),small=STW<500,top=foc?(small?175:130)+(t<5?38:0):pad,bot=foc?(small?218:230):pad,s=Math.min(6,(STW-2*pad)/(mxx-mnx),(STH-top-bot)/(mxy-mny));
  return{a:a,t:t,cx:cx,cy:cy,s:s,px:-s*(mnx+mxx)/2,py:-s*(mny+mxy)/2+(top-bot)/2}}
 function modeAT(){if(foc)return view==='top'?{a:0,t:0}:{a:-34,t:48};return view==='top'?{a:0,t:0}:{a:-12,t:48}}
 var tw=0;
@@ -780,11 +780,11 @@ document.querySelectorAll('[data-r]').forEach(function(b){var d=+b.dataset.r;b.a
  ['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,rotEnd)})});
 /* drag = rotate (3D) or pan (top); shift/right-drag = pan; two fingers = pinch zoom + pan */
 var ptr={},pinch=null;
-function pinfo(){var k=Object.keys(ptr),a=ptr[k[0]],b=ptr[k[1]];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+function pinfo(){var k=Object.keys(ptr),a=ptr[k[0]],b=ptr[k[1]];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2,g:Math.atan2(b.y-a.y,b.x-a.x)}}
 stage.addEventListener('pointerdown',function(e){if(e.target.closest('button,#mini,#sheet'))return;cancelAnimationFrame(tw);ptr[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;
  if(Object.keys(ptr).length===2){pinch=pinfo();pinch.z=zm;moved=1}});
 window.addEventListener('pointermove',function(e){var p=ptr[e.pointerId];if(!p)return;
- if(pinch){ptr[e.pointerId]={x:e.clientX,y:e.clientY};var c=pinfo();zm=clampZ(pinch.z*c.d/pinch.d);cam.px+=(c.x-pinch.x)/zm;cam.py+=(c.y-pinch.y)/zm;pinch.x=c.x;pinch.y=c.y;lod=slow();draw();return}
+ if(pinch){ptr[e.pointerId]={x:e.clientX,y:e.clientY};var c=pinfo();zm=clampZ(pinch.z*c.d/pinch.d);cam.px+=(c.x-pinch.x)/zm;cam.py+=(c.y-pinch.y)/zm;var dg=c.g-pinch.g;dg=Math.atan2(Math.sin(dg),Math.cos(dg));cam.a+=dg*180/Math.PI;pinch.g=c.g;pinch.x=c.x;pinch.y=c.y;lod=slow();draw();return}
  var dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>5)moved=1;if(!moved)return;
  stage.classList.add('pan');ptr[e.pointerId]={x:e.clientX,y:e.clientY};
  if(pan||view==='top'||e.shiftKey||(e.buttons&2)){movePlan(dx,dy);return}
@@ -809,7 +809,7 @@ if(window.ResizeObserver)new ResizeObserver(onSize).observe(stage);else window.a
 updSize();var at0=modeAT();goto(fitTarget(at0.a,at0.t),0,1);detail();
 (function(){var t0=performance.now();render();svg.getBoundingClientRect();if(performance.now()-t0>140){LITE=true;render()}})();
 openShared();
-function applyPhone(){if(phone()){pan=false;var b=$('pan');b.classList.remove('on');b.setAttribute('aria-pressed','false');stage.classList.remove('mv')}touchMode()}
+function applyPhone(){if(phone()){pan=true;var b=$('pan');b.classList.add('on');b.setAttribute('aria-pressed','true');stage.classList.add('mv')}touchMode()}
 applyPhone();if(MQ.addEventListener)MQ.addEventListener('change',applyPhone);else if(MQ.addListener)MQ.addListener(applyPhone);
 ready=true;
 window.addEventListener('hashchange',openShared);
