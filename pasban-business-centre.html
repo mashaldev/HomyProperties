@@ -61,6 +61,17 @@
 @media (prefers-reduced-motion:reduce){.pp .bs-steps li,.pp .bs-steps li::before,.pp .bs-steps h3{transition:none}.pp .bs-steps li:hover{transform:none}.pp .faq details,.pp .faq summary::after{transition:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is Pasban Business Centre?", "acceptedAnswer": {"@type": "Answer", "text": "On 6th Road, Rawalpindi. Call or message us on WhatsApp and we will share directions and arrange a site visit."}}, {"@type": "Question", "name": "What is planned on each floor?", "acceptedAnswer": {"@type": "Answer", "text": "Retail stores on the ground, first and second floors, a mobile and laptop mall on the lower ground floor, a food court and wellness centre on the 3rd, BPOs and call centres on the 4th, 5th and 7th, co-working on the 6th, corporate offices on the 8th, and a masjid and rooftop restaurant on the 9th. Basements are for parking. Ask our team which units are currently available."}}, {"@type": "Question", "name": "What is the payment plan?", "acceptedAnswer": {"@type": "Answer", "text": "Pasban Business Centre offices start from PKR 80 lac on a 2-year plan. Plans can differ by floor and unit, so we confirm the exact price, booking amount and instalments in writing before you pay anything."}}, {"@type": "Question", "name": "Can I visit the site before booking?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Call or WhatsApp us to arrange a visit. We are open Saturday to Thursday, 9:00 AM to 6:00 PM, and closed on Friday."}}]}</script>
+<style>.lg-embed{height:780px;margin:0 0 28px}.lg-embed.idle{height:520px}.lg-embed.idle .lg-frame{display:none}
+.lg-start{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#16346e;color:#fff;font:inherit}
+.lg-start img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.lg-tint{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(22,52,110,.55),rgba(22,52,110,.74))}
+.lg-start:focus-visible{outline:3px solid #2EC4B6;outline-offset:3px}
+.lg-start-in{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:0 20px;width:100%}
+.lg-start-in b{font-size:clamp(20px,3vw,28px);font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.35)}.lg-start-in small{font-size:15px;max-width:520px;line-height:1.5}
+.lg-go{display:inline-flex;gap:8px;margin-top:6px;padding:13px 24px;border-radius:999px;background:#2EC4B6;color:#08333a;font-weight:700;font-size:15px}
+.lg-frame{display:block;width:100%;height:100%;border:0;background:transparent}
+.lg-frame.fs{position:fixed;top:0;left:0;width:100%;height:100%;z-index:2147483000;background:#f2f6fc}
+.lg-open{text-align:center;margin:-10px 0 28px;font-size:14px}.lg-open a{color:#1f5fa8;font-weight:600}</style>
 </head>
 <body>
 <div id="siteHeader"></div>
@@ -112,6 +123,7 @@
 <section class="pg-sec" aria-labelledby="fpT">
   <div class="pg-wrap">
     <div class="pg-head"><h2 id="fpT">Floor plans</h2></div>
+    <div id="lgPlanSlot"></div>
     <!-- When the floor plans are ready, replace this card with an <img> or inline <svg> per floor. -->
     <div class="pj-soon">
       <div class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h8M11 3v18M11 15h10"/></svg></div>
@@ -119,7 +131,6 @@
       <p>We are finalising the plans for each floor. Message us and we will send them to you as soon as they are ready.</p>
       <a class="pg-btn wa" href="https://wa.me/923181118989?text=Hi%2C%20please%20send%20me%20the%20Pasban%20Business%20Centre%20floor%20plans%20when%20they%20are%20ready." target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>
-    <div id="lgPlanSlot"></div>
   </div>
 </section>
 
@@ -141,12 +152,8 @@
 </main>
 
 <template id="lgPlanTpl">
-  <div class="pj-soon" style="margin-bottom:28px">
-    <div class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h8M11 3v18M11 15h10"/></svg></div>
-    <h3>Lower ground floor plan</h3>
-    <p>Explore the indicative layout of the mobile and laptop mall. Shop numbers, sizes and availability are confirmed by our team.</p>
-    <a class="pg-btn" href="pasban-lower-ground-floor-plan.html">Explore the floor plan <span aria-hidden="true">&rarr;</span></a>
-  </div>
+  <div class="lg-embed idle" id="lgEmbed"><button class="lg-start" id="lgStart" type="button" aria-label="Load the interactive lower ground floor plan"><img src="pasban-lg-3d.webp" alt="" loading="lazy" decoding="async" width="1200" height="900"><span class="lg-tint"></span><span class="lg-start-in"><b>Lower ground floor: interactive 3D plan</b><small>Rotate the mobile and laptop mall, open any shop, and see its size, price and payment plan</small><span class="lg-go">Open floor plan <span aria-hidden="true">&rarr;</span></span></span></button><iframe class="lg-frame" id="lgFrame" data-src="pasban-lower-ground-floor-plan.html?embed=1" title="Pasban Business Centre lower ground floor interactive plan"></iframe></div>
+  <p class="lg-open"><a href="pasban-lower-ground-floor-plan.html">Open the plan on its own page &rarr;</a></p>
 </template>
 <div id="siteFooter"></div>
 <script src="nav.js"></script>
@@ -189,15 +196,34 @@
 })();
 </script>
 <script>
-/* Lower ground floor interactive plan. Held back until the plan is confirmed.
-   To publish: upload pasban-lower-ground-floor-plan.html next to this file, then set SHOW_LG_PLAN to true. */
+/* Lower ground floor interactive plan (loads only when needed; phones and weak devices wait for a tap).
+   To hide it again, set SHOW_LG_PLAN to false. */
 (function(){
-  var SHOW_LG_PLAN=false;
+  var SHOW_LG_PLAN=true;
   if(!SHOW_LG_PLAN)return;
   var slot=document.getElementById("lgPlanSlot"),tpl=document.getElementById("lgPlanTpl");
-  if(slot&&tpl&&tpl.content)slot.appendChild(tpl.content.cloneNode(true));
+  if(!slot||!tpl||!tpl.content)return;
+  slot.appendChild(tpl.content.cloneNode(true));
   var soon=document.querySelector(".pj-soon h3");
   if(soon&&soon.textContent==="Floor plans are coming soon")soon.textContent="Other floor plans are coming soon";
+  var frame=document.getElementById("lgFrame"),box=document.getElementById("lgEmbed"),start=document.getElementById("lgStart"),loaded=false;
+  function load(){if(loaded)return;loaded=true;frame.src=frame.getAttribute("data-src");box.classList.remove("idle");start.remove()}
+  start.addEventListener("click",load);
+  var weak=!!((navigator.connection&&navigator.connection.saveData)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(window.matchMedia&&matchMedia("(pointer:coarse),(max-width:900px)").matches));
+  if(!weak&&"IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){io.disconnect();(window.requestIdleCallback||function(f){setTimeout(f,200)})(load,{timeout:1500})}},{threshold:.35});
+    io.observe(box);
+  }
+  function fs(on){frame.classList.toggle("fs",on);document.documentElement.style.overflow=on?"hidden":""}
+  window.addEventListener("message",function(e){
+    if(!frame||e.source!==frame.contentWindow||!e.data)return;
+    var d=e.data;
+    if(d.type==="lg-height"&&d.h>200)box.style.height=d.h+"px";
+    else if(d.type==="lg-fs")fs(!!d.on);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&frame.classList.contains("fs")){try{frame.contentWindow.postMessage({type:"lg-exit"},"*")}catch(x){}}
+  });
 })();
 </script>
 <script src="faq-accordion.js"></script>
