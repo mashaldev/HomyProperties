@@ -38,7 +38,7 @@
 /* while an item is animating shut, show it as closed straight away (see faq-accordion.js) */
 .pp .faq details.closing{border-color:var(--line);box-shadow:none}
 .pp .faq details.closing summary::after{transform:none;background:var(--tint);color:var(--t-dark)}
-.pp .pb-faq-more{text-align:center;margin-top:28px}
+.pp .pb-faq-more{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
 /* Floor picture inside the floor panel (optional per floor, set img in FLOORS) */
 .stk-panel .stk-img{display:block;width:calc(100% + 60px);max-width:none;height:auto;aspect-ratio:4/3;margin:-34px -30px 22px;object-fit:cover;border-radius:20px 20px 0 0;background:#dcebfa}
 .pp .stk-panel{position:static}
@@ -169,13 +169,8 @@
   <div class="pg-wrap">
     <div class="pg-head"><span class="pg-eyebrow">FAQs</span><h2 id="pfT">Pasban Business Centre: your questions answered</h2></div>
     <div class="pb-faq"><div class="faq"><details><summary>Where is Pasban Business Centre?</summary><div class="ans">On 6th Road, Rawalpindi. Call or message us on WhatsApp and we will share directions and arrange a site visit.</div></details><details><summary>What is planned on each floor?</summary><div class="ans">Retail stores on the ground, first and second floors, a mobile and laptop mall on the lower ground floor, a food court and wellness centre on the 3rd, BPOs and call centres on the 4th, 5th and 7th, co-working on the 6th, corporate offices on the 8th, and a masjid and rooftop restaurant on the 9th. Basements are for parking. Ask our team which units are currently available.</div></details><details><summary>What is the payment plan?</summary><div class="ans">Pasban Business Centre offices start from PKR 80 lac on a 2-year plan. Plans can differ by floor and unit, so we confirm the exact price, booking amount and instalments in writing before you pay anything.</div></details><details><summary>Can I visit the site before booking?</summary><div class="ans">Yes. Call or WhatsApp us to arrange a visit. We are open Saturday to Thursday, 9:00 AM to 6:00 PM, and closed on Friday.</div></details></div></div>
-    <div class="pb-faq-more"><a class="pg-btn line" href="faq.html#pasban">See all Pasban questions <span aria-hidden="true">&rarr;</span></a></div>
-    <div class="pb-cta">
-      <a class="pg-btn wa" href="https://wa.me/923181118989?text=Hi%2C%20I%20am%20interested%20in%20Pasban%20Business%20Centre.%20Please%20share%20the%20available%20units%20and%20prices." target="_blank" rel="noopener">Chat on WhatsApp</a>
-      <a class="pg-btn" href="tel:+923181118989">Talk to an Agent</a>
-      <a class="pg-btn line" href="business-square.html">Also see Business Square <span aria-hidden="true">&rarr;</span></a>
-    </div>
-    <p class="pb-note">Floor allocation and plans are indicative and may change. Prices, availability and possession are confirmed by our team in writing before you pay anything.</p>
+    <div class="pb-faq-more"><a class="pg-btn line" href="faq.html#pasban">See all Pasban questions <span aria-hidden="true">&rarr;</span></a>
+      <a class="pg-btn wa" href="https://wa.me/923181118989?text=Hi%2C%20I%20am%20interested%20in%20Pasban%20Business%20Centre.%20Please%20share%20the%20available%20units%20and%20prices." target="_blank" rel="noopener">Chat on WhatsApp</a></div>
   </div>
 </section>
 
