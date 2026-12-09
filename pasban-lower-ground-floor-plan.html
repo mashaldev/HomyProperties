@@ -133,13 +133,19 @@ button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 .sh-o{flex:none;font-size:12px;padding:5px 12px}
 .sh-m{margin:4px 0 10px;font-size:13px;color:var(--mut)}
 .sheet .cta{margin-top:0}
-.rot{left:auto;width:60px}.rot svg{width:60px}
-.rot[data-r="-1"]{right:72px}.rot[data-r="1"]{right:8px}
+.rot{width:60px;bottom:8px}.rot svg{width:60px}
+.stage .rot[data-r="-1"],.stage.foc .rot[data-r="-1"]{left:8px;right:auto}
+.stage .rot[data-r="1"],.stage.foc .rot[data-r="1"]{right:8px;left:auto}
 .stage.foc .rot,.stage.foc .rot[data-r]{bottom:calc(var(--shh) + 10px);width:60px}
-.stage.foc .rot[data-r="-1"]{right:72px}.stage.foc .rot[data-r="1"]{right:8px}
 .stage.foc .rot svg{width:60px}
+.stage .lg{left:50%;right:auto;transform:translateX(-50%);bottom:10px;flex-direction:row;gap:9px;font-size:10.5px;white-space:nowrap;padding:5px 9px}
+.stage .lg i{margin-right:4px;width:10px;height:10px}
+.eyebrow,.sub{display:none}
+h1{font-size:21px;margin:6px 0 10px}
+.top{padding-top:8px}.wrap{padding-top:6px}
+.grid:not(.fs) .stage{height:calc(100vh - 150px);height:calc(100svh - 150px)}
 .stage.foc #mini{display:none}
-.stage.foc.mm #mini{display:block;width:150px;height:206px;left:8px;bottom:calc(var(--shh) + 10px)}
+.stage.foc.mm #mini{display:block;width:150px;height:206px;left:8px;bottom:calc(var(--shh) + 66px)}
 }
 </style></head><body>
 <div class="top"><a class="brand" href="pasban-business-centre.html" style="text-decoration:none">Homy Properties</a><a class="call" href="tel:+923181118989">Call 0318 111 8989</a></div>
