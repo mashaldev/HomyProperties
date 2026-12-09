@@ -560,7 +560,8 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
 #hot .wn-head h2{display:block;margin:0 0 10px;font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-.022em;line-height:1.15;color:var(--b)}
 #hot .wn-new{font:inherit;letter-spacing:inherit;color:inherit}
 #hot .wn-head p{margin:0;font-size:16px;line-height:1.5;color:var(--grey)}
-#hot .wn-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+#hot .wn-track{display:grid;grid-template-columns:repeat(var(--wn-cols,3),minmax(0,1fr));gap:28px}
+@media (min-width:1025px){#hot .wn-track[data-n="4"]{gap:22px}}
 #hot .wn-card{height:100%;background:#fff;overflow:hidden;box-shadow:0 6px 24px rgba(30,95,168,.08);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 #hot .wn-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(30,95,168,.17)}
 #hot .wn-media{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#dcebfa}
@@ -604,33 +605,8 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
     </div>
 
     <div class="wn reveal">
-      <div class="wn-track" id="wnTrack" role="region" aria-label="What’s new at Homy" tabindex="0">
-      <article class="wn-card">
-        <a class="wn-media" href="business-square-floor-plan.html" tabindex="-1" aria-hidden="true"><img src="business-square-3d.webp" alt="Interactive 3D floor plan of Business Square" width="1177" height="597" loading="lazy"></a>
-        <div class="wn-body">
-          <h3>Walk through Business Square in 3D</h3>
-          <p>Tap any unit to see its size, price and payment plan.</p>
-          <a class="wn-btn" href="business-square-floor-plan.html" aria-label="Open the interactive 3D floor plan of Business Square"><span class="lb">Open floor plan</span><span class="ar" aria-hidden="true">→</span></a>
-        </div>
-      </article>
-      <article class="wn-card">
-        <a class="wn-media" href="pasban-business-centre.html" tabindex="-1" aria-hidden="true"><img src="pasban-building.webp" alt="Pasban Business Centre, a glass and concrete commercial tower" width="630" height="740" loading="lazy"></a>
-        <div class="wn-body">
-          <h3>Pasban Business Centre</h3>
-          <p>Retail, offices, co-working and food on 6th Road, Rawalpindi.</p>
-          <a class="wn-btn" href="pasban-business-centre.html" aria-label="View the Pasban Business Centre project"><span class="lb">View project</span><span class="ar" aria-hidden="true">→</span></a>
-        </div>
-      </article>
-      <article class="wn-card">
-        <a class="wn-media" href="business-square.html" tabindex="-1" aria-hidden="true"><img src="business-square-building.webp" alt="Business Square building with glass front" width="894" height="740" loading="lazy"></a>
-        <div class="wn-body">
-          <h3>Business Square</h3>
-          <p>Units of 234 to 290 sq ft from PKR 29 lac, with an 18-month instalment plan.</p>
-          <a class="wn-btn" href="business-square.html" aria-label="View the Business Square project"><span class="lb">View project</span><span class="ar" aria-hidden="true">→</span></a>
-        </div>
-      </article>
-      </div>
-      <div class="wn-dots" id="wnDots"><button type="button" aria-label="Show card 1"></button><button type="button" aria-label="Show card 2"></button><button type="button" aria-label="Show card 3"></button></div>
+      <div class="wn-track" id="wnTrack" role="region" aria-label="What’s new at Homy" tabindex="0"></div>
+      <div class="wn-dots" id="wnDots"></div>
     </div>
 
     <article class="hot-about reveal" aria-labelledby="haTitle">
@@ -653,6 +629,41 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
     </article>
   </div>
 </section>
+
+<script>
+/* What's new: edit WN_CARDS to add, remove or reorder cards. One line per card:
+   title, text, img (+ alt, w, h), href, btn (button label), label (screen-reader text for the button). */
+(function(){
+  var WN_CARDS=[
+    {title:"Pasban lower ground floor in 3D",text:"Tap any shop in the mobile and laptop mall to see its size, price and payment plan.",
+     img:"pasban-lg-3d.webp",alt:"Interactive 3D floor plan of the Pasban Business Centre lower ground floor",w:1200,h:900,
+     href:"pasban-lower-ground-floor-plan.html",btn:"Open floor plan",label:"Open the interactive 3D floor plan of the Pasban Business Centre lower ground floor"},
+    {title:"Walk through Business Square in 3D",text:"Tap any unit to see its size, price and payment plan.",
+     img:"business-square-3d.webp",alt:"Interactive 3D floor plan of Business Square",w:1177,h:597,
+     href:"business-square-floor-plan.html",btn:"Open floor plan",label:"Open the interactive 3D floor plan of Business Square"},
+    {title:"Pasban Business Centre",text:"Retail, offices, co-working and food on 6th Road, Rawalpindi.",
+     img:"pasban-building.webp",alt:"Pasban Business Centre, a glass and concrete commercial tower",w:630,h:740,
+     href:"pasban-business-centre.html",btn:"View project",label:"View the Pasban Business Centre project"},
+    {title:"Business Square",text:"Units of 234 to 290 sq ft from PKR 29 lac, with an 18-month instalment plan.",
+     img:"business-square-building.webp",alt:"Business Square building with glass front",w:894,h:740,
+     href:"business-square.html",btn:"View project",label:"View the Business Square project"}
+  ];
+  var tr=document.getElementById("wnTrack"),dots=document.getElementById("wnDots");if(!tr||!dots)return;
+  function el(tag,cls,attrs){var n=document.createElement(tag);if(cls)n.className=cls;for(var k in attrs||{})n.setAttribute(k,attrs[k]);return n}
+  WN_CARDS.forEach(function(c,i){
+    var card=el("article","wn-card"),media=el("a","wn-media",{href:c.href,tabindex:"-1","aria-hidden":"true"}),
+        img=el("img","",{src:c.img,alt:c.alt||"",width:c.w,height:c.h,loading:"lazy"}),
+        body=el("div","wn-body"),h=el("h3"),p=el("p"),btn=el("a","wn-btn",{href:c.href,"aria-label":c.label||c.btn}),
+        lb=el("span","lb"),ar=el("span","ar",{"aria-hidden":"true"}),dot=el("button","",{type:"button","aria-label":"Show card "+(i+1)});
+    h.textContent=c.title;p.textContent=c.text;lb.textContent=c.btn;ar.textContent="→";
+    media.appendChild(img);btn.appendChild(lb);btn.appendChild(ar);
+    body.appendChild(h);body.appendChild(p);body.appendChild(btn);card.appendChild(media);card.appendChild(body);
+    tr.appendChild(card);dots.appendChild(dot);
+  });
+  /* 4 cards sit in one row on desktop; any other count uses the 3-column grid */
+  tr.setAttribute("data-n",WN_CARDS.length);tr.style.setProperty("--wn-cols",WN_CARDS.length===4?4:3);
+})();
+</script>
 
 <script>
 /* What's new: carousel dots, auto-slide on tablet/phone, button swap widths */
