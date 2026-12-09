@@ -117,6 +117,30 @@ button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 .rv .err{color:#b3372b;font-size:12px;margin:6px 0 0;min-height:16px}
 .rv .go{display:block;width:100%;margin-top:12px;padding:13px;border-radius:999px;background:var(--cu);border-color:var(--cu);color:#fff;font-size:15px;font-weight:700;text-align:center;text-decoration:none}
 .rv .tiny{font-size:12px;color:var(--mut);margin:10px 0 0}
+/* ---- phones and small tablets: details sheet, one-finger turn, thumb-friendly buttons ---- */
+.sheet{display:none}
+.hp{display:none}
+@media(max-width:900px){
+.stage{--shh:140px}
+.hd{display:none}.hp{display:inline}
+#pan{display:none}
+.dcard{display:none}
+.grid:not(.fs) .stage{height:70vh;height:70svh;min-height:420px;max-height:680px}
+.grid:not(.fs) .stage.foc{height:min(660px,calc(100vh - 16px));height:min(660px,calc(100svh - 16px))}
+.stage.foc .sheet{display:block;position:absolute;left:0;right:0;bottom:0;z-index:6;background:#fff;border-radius:18px 18px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 22px rgba(22,52,110,.18);touch-action:manipulation;cursor:default}
+.sh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sh-t{font-size:19px;font-weight:800;color:var(--cu);line-height:1.2}.sh-t .chip{margin-left:8px}
+.sh-o{flex:none;font-size:12px;padding:5px 12px}
+.sh-m{margin:4px 0 10px;font-size:13px;color:var(--mut)}
+.sheet .cta{margin-top:0}
+.rot{left:auto;width:60px}.rot svg{width:60px}
+.rot[data-r="-1"]{right:72px}.rot[data-r="1"]{right:8px}
+.stage.foc .rot,.stage.foc .rot[data-r]{bottom:calc(var(--shh) + 10px);width:60px}
+.stage.foc .rot[data-r="-1"]{right:72px}.stage.foc .rot[data-r="1"]{right:8px}
+.stage.foc .rot svg{width:60px}
+.stage.foc #mini{display:none}
+.stage.foc.mm #mini{display:block;width:150px;height:206px;left:8px;bottom:calc(var(--shh) + 10px)}
+}
 </style></head><body>
 <div class="top"><a class="brand" href="pasban-business-centre.html" style="text-decoration:none">Homy Properties</a><a class="call" href="tel:+923181118989">Call 0318 111 8989</a></div>
 <div class="wrap">
@@ -135,9 +159,10 @@ button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
       <div class="wallc" aria-label="Wall height"><button type="button" data-w="1" aria-label="Raise walls"><svg viewBox="0 0 30 40"><path d="M15 38V4M4 15L15 4L26 15"/></svg></button><div class="wtrack" id="wtrack"><i id="wfill"></i></div><button type="button" data-w="-1" aria-label="Lower walls"><svg viewBox="0 0 30 40"><path d="M15 2V36M4 25L15 36L26 25"/></svg></button><span>WALLS<br><b id="wpct">11%</b></span></div>
       <button type="button" class="rot" data-r="-1" style="--x:-86px" aria-label="Rotate left"><svg viewBox="0 0 76 48" width="76" height="48" aria-hidden="true"><g><path class="h" d="M70 40H36C22 40 16 32 16 10M7 19L16 9L25 19"/><path d="M70 40H36C22 40 16 32 16 10M7 19L16 9L25 19"/></g></svg></button>
       <button type="button" class="rot" data-r="1" style="--x:10px" aria-label="Rotate right"><svg viewBox="0 0 76 48" width="76" height="48" aria-hidden="true"><g transform="matrix(-1 0 0 1 76 0)"><path class="h" d="M70 40H36C22 40 16 32 16 10M7 19L16 9L25 19"/><path d="M70 40H36C22 40 16 32 16 10M7 19L16 9L25 19"/></g></svg></button>
+      <div class="sheet" id="sheet" aria-live="polite"></div>
       <div class="lg"><span><i style="background:#e4eadc;border:2px solid #14957f"></i>Available</span><span><i style="background:#ecd3a0;border:2px solid #c98a1c"></i>Reserved</span><span><i style="background:#b5b2ac;border:2px solid #737b8c"></i>Sold</span></div>
     </div>
-    <p class="hintbar">Move is on: drag to slide the plan · tap Move to switch to drag-to-rotate · pinch or +/− to zoom</p>
+    <p class="hintbar"><span class="hd">Move is on: drag to slide the plan · tap Move to switch to drag-to-rotate · pinch or +/− to zoom</span><span class="hp">Drag with one finger to turn the plan · use two fingers to move and zoom · tap a shop for its details</span></p>
   </div>
   <div class="card dcard" id="detail"></div>
   <div class="rv" id="rv" hidden role="dialog" aria-modal="true" aria-labelledby="rvT"><div class="rv-b" data-rvx="1"></div><div class="rv-p"><button type="button" class="rv-x" data-rvx="1" aria-label="Close">&times;</button><div id="rvBody"></div></div></div>
@@ -625,7 +650,7 @@ function fitTarget(a,t){var pts=[],cx,cy;
  else{cx=495;cy=800;[34,971].forEach(function(x){[24,1571].forEach(function(y){[-30,130].forEach(function(z){pts.push([x,y,z])})})})}
  var ar=a*Math.PI/180,tr=t*Math.PI/180,ca=Math.cos(ar),sa=Math.sin(ar),ct=Math.cos(tr),st=Math.sin(tr),mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
  pts.forEach(function(p){var dx=p[0]-cx,dy=p[1]-cy,X=dx*ca-dy*sa,Y=(dx*sa+dy*ca)*ct-p[2]*st;mnx=Math.min(mnx,X);mxx=Math.max(mxx,X);mny=Math.min(mny,Y);mxy=Math.max(mxy,Y)});
- var pad=foc?Math.max(30,STW*.1):26,small=STW<500,top=foc?(small?175:130)+(t<5?38:0):pad,bot=foc?(small?250:230):pad,s=Math.min(6,(STW-2*pad)/(mxx-mnx),(STH-top-bot)/(mxy-mny));
+ var pad=foc?Math.max(30,STW*.1):26,small=STW<500,top=foc?(small?175:130)+(t<5?38:0):pad,bot=foc?(small?218:230):pad,s=Math.min(6,(STW-2*pad)/(mxx-mnx),(STH-top-bot)/(mxy-mny));
  return{a:a,t:t,cx:cx,cy:cy,s:s,px:-s*(mnx+mxx)/2,py:-s*(mny+mxy)/2+(top-bot)/2}}
 function modeAT(){if(foc)return view==='top'?{a:0,t:0}:{a:-34,t:48};return view==='top'?{a:0,t:0}:{a:-12,t:48}}
 var tw=0;
@@ -638,28 +663,32 @@ function goto(tg,ms,zr){cancelAnimationFrame(tw);
   if(zr)zm=z0+(1-z0)*e;if(p>=1)lod=false;render();if(p<1)tw=requestAnimationFrame(step)})(t0)}
 function refit(){goto(fitTarget(cam.a,cam.t),0,0)}
 function updSize(){offX=offY=0;STW=stage.clientWidth||600;STH=stage.clientHeight||800;svg.setAttribute('viewBox','0 0 '+STW+' '+STH)}
-function touchMode(){stage.style.touchAction='none'}
+var MQ=window.matchMedia('(max-width:900px)');function phone(){return MQ.matches}
+function touchMode(){stage.style.touchAction=(phone()&&!foc&&!grid.classList.contains('fs'))?'pan-y':'none'}
 function fade(){svg.classList.remove('fd');void svg.getBoundingClientRect();svg.classList.add('fd')}
 function setView(v){view=v;document.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});var at=modeAT();goto(fitTarget(at.a,at.t),500,1)}
-function enter(id){foc=id;sel=id;hov=null;zm=1;stage.classList.add('foc');var u=byId[id];$('ftt').textContent=u.id+' · '+brandOf(u);$('fta').textContent=u.a+' sq ft · '+u.d+' · Illustrative fit-out';
- var at=modeAT();goto(fitTarget(at.a,at.t),0,1);miniMap();fade();detail()}
+function enter(id){foc=id;sel=id;hov=null;zm=1;stage.classList.add('foc');stage.classList.remove('mm');touchMode();var u=byId[id];$('ftt').textContent=u.id+' · '+brandOf(u);$('fta').textContent=u.a+' sq ft · '+u.d+' · Illustrative fit-out';
+ var at=modeAT();goto(fitTarget(at.a,at.t),0,1);miniMap();fade();detail();if(ready&&phone()&&!EMB&&!grid.classList.contains('fs')){try{stage.scrollIntoView({block:'start',behavior:'smooth'})}catch(x){}}}
 function miniMap(){var m=$('mini');m.setAttribute('viewBox','45 280 915 1280');m.innerHTML=U.map(function(u){var on=u.id===foc,st=status(u);
  return '<g data-go="'+u.id+'" role="button" tabindex="0" aria-label="Open shop '+u.id+'"><polygon points="'+(SHAPES[u.id]?SHAPES[u.id].pts:[[u.x,u.y],[u.x+u.w,u.y],[u.x+u.w,u.y+u.h],[u.x,u.y+u.h]]).join(' ')+'" fill="'+(on?'#1f5fa8':{available:'#dbe5f4',reserved:'#f8dfa6',sold:'#c9ccd4'}[st])+'" stroke="#fff" stroke-width="8"/><text x="'+(u.x+u.w/2)+'" y="'+(u.y+u.h/2+17)+'" font-size="48" font-weight="700" text-anchor="middle" fill="'+(on?'#fff':'#1e2b52')+'">'+u.id.slice(3)+'</text></g>'}).join('')}
-function leave(){foc=null;hov=null;zm=1;stage.classList.remove('foc');var at=modeAT();goto(fitTarget(at.a,at.t),0,1);fade();detail()}
+function leave(){foc=null;hov=null;zm=1;stage.classList.remove('foc');stage.classList.remove('mm');touchMode();var at=modeAT();goto(fitTarget(at.a,at.t),0,1);fade();detail()}
 /* ---------- detail card ---------- */
 function detail(){var u=byId[foc||hov||sel];
  if(!u){$('detail').innerHTML='<h2>Shop details</h2><div class="price">Choose a shop</div><p class="ph">Hover over or tap any shop on the plan to see its size, price and payment plan.</p>';return}
  var s=status(u),p=price(u),q=pp(p),T={available:'Available',reserved:'Reserved',sold:'Sold out'}[s],row=function(a,b){return '<div class="prow"><span>'+a+'</span><b>'+b+'</b></div>'},msg=encodeURIComponent("Hi, I'd like to know about available shops at Pasban Business Centre (lower ground floor).");
- $('detail').innerHTML='<h2>Shop details</h2><div class="price">Shop '+u.id+'<span class="chip '+s+'">'+T+'</span></div><div class="mut">Pasban Business Centre · Lower ground · Mobile shop · '+tlab(u)+'</div>'
+ var html='<h2>Shop details</h2><div class="price">Shop '+u.id+'<span class="chip '+s+'">'+T+'</span></div><div class="mut">Pasban Business Centre · Lower ground · Mobile shop · '+tlab(u)+'</div>'
  +'<div class="stats"><div><b>'+u.a+' sq ft</b><span>Area</span></div><div><b>'+u.d+'</b><span>Shop size</span></div><div><b>'+pk(RATE)+'</b><span>Rate per sq ft</span></div><div><b>'+pk(p)+'</b><span>Total price</span></div></div>'
  +(s==='sold'?'<p class="ph" style="margin-top:12px">This shop has been sold.</p>':'<div class="pay"><h2>Payment plan</h2>'+row('Total price',pk(p))+row('Booking (30%)',pk(q.bk))+row('12 instalments (40%), each',pk(q.inst))+row('Possession (30%)',pk(q.ps))+'</div>')
  +(EXTRA[u.id]?'<div class="note">Includes 10% extra for a corner / main-road shop.</div>':'')
  +'<div class="cta">'+(s==='sold'?'<a class="p" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">Ask about similar shops</a>':'<button type="button" class="p" data-reserve="'+u.id+'">Reserve this shop</button>')+'<a href="tel:+923181118989">Call 0318 111 8989</a></div>'
- +'<p class="ph" style="font-size:12px">Prices and payment terms are subject to change without notice.</p>'}
+ +'<p class="ph" style="font-size:12px">Prices and payment terms are subject to change without notice.</p>';$('detail').innerHTML=html;FULLH=html;
+ $('sheet').innerHTML='<div class="sh-top"><div class="sh-t">Shop '+u.id+'<span class="chip '+s+'">'+T+'</span></div><button type="button" class="sh-o" id="mmt">Other shops</button></div><div class="sh-m">'+u.a+' sq ft · '+u.d+' · '+pk(p)+'</div><div class="cta">'+(s==='sold'?'<a class="p" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">Ask about similar shops</a>':'<button type="button" class="p" data-reserve="'+u.id+'">Reserve this shop</button>')+'<button type="button" data-full="1">Full details</button></div>'}
+var FULLH='',ready=false;
+function openFull(){if(!FULLH)return;rvBody.innerHTML=FULLH;rv.hidden=false}
 /* ---------- full screen ---------- */
 function setWalls(v){wl=Math.max(0,Math.min(1,v));HS=Math.round(14+wl*56);HF=Math.round(26+wl*64);var f=$('wfill');if(f)f.style.height=Math.round(wl*100)+'%';var t=$('wpct');if(t)t.textContent=Math.round(wl*100)+'%';
  var at=modeAT(),t2=fitTarget(cam.a,cam.t);cam.s=t2.s;cam.px=t2.px;cam.py=t2.py;render()}
-function fs(on){grid.classList.toggle('fs',on);document.documentElement.style.overflow=on?'hidden':'';$('fst').textContent=on?'Exit full screen':'Full screen';setTimeout(function(){updSize();refit()},60)}
+function fs(on){grid.classList.toggle('fs',on);document.documentElement.style.overflow=on?'hidden':'';touchMode();$('fst').textContent=on?'Exit full screen':'Full screen';setTimeout(function(){updSize();refit()},60)}
 /* ---------- share the current view ---------- */
 function viewLink(){setTrig();var X=-cam.px/cam.s,Y=CT>.05?-cam.py/(cam.s*CT):0,
   q=['v='+view,'a='+Math.round(cam.a),'t='+Math.round(cam.t),'z='+zm.toFixed(2),'x='+Math.round(cam.cx+X*CA+Y*SA),'y='+Math.round(cam.cy-X*SA+Y*CA)];
@@ -719,6 +748,8 @@ document.addEventListener('click',function(e){var t=e.target,b=t.closest('button
  else if(t.closest('[data-rvx]'))rv.hidden=true;
  else if(b&&b.dataset.rvsend)sendReserve(b.dataset.rvsend);
  else if(b&&b.dataset.reserve)openReserve(b.dataset.reserve);
+ else if(b&&b.dataset.full)openFull();
+ else if(b&&b.id==='mmt')stage.classList.toggle('mm');
  else if(b&&b.dataset.w)setWalls(wl+(+b.dataset.w)*.15);
  else if(b&&b.id==='share')shareView();
  else if(b&&b.id==='shC')copyLink(b);
@@ -739,14 +770,14 @@ document.querySelectorAll('[data-r]').forEach(function(b){var d=+b.dataset.r;b.a
 /* drag = rotate (3D) or pan (top); shift/right-drag = pan; two fingers = pinch zoom + pan */
 var ptr={},pinch=null;
 function pinfo(){var k=Object.keys(ptr),a=ptr[k[0]],b=ptr[k[1]];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
-stage.addEventListener('pointerdown',function(e){if(e.target.closest('button,#mini'))return;cancelAnimationFrame(tw);ptr[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;
+stage.addEventListener('pointerdown',function(e){if(e.target.closest('button,#mini,#sheet'))return;cancelAnimationFrame(tw);ptr[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;
  if(Object.keys(ptr).length===2){pinch=pinfo();pinch.z=zm;moved=1}});
 window.addEventListener('pointermove',function(e){var p=ptr[e.pointerId];if(!p)return;
  if(pinch){ptr[e.pointerId]={x:e.clientX,y:e.clientY};var c=pinfo();zm=clampZ(pinch.z*c.d/pinch.d);cam.px+=(c.x-pinch.x)/zm;cam.py+=(c.y-pinch.y)/zm;pinch.x=c.x;pinch.y=c.y;lod=slow();draw();return}
  var dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>5)moved=1;if(!moved)return;
  stage.classList.add('pan');ptr[e.pointerId]={x:e.clientX,y:e.clientY};
  if(pan||view==='top'||e.shiftKey||(e.buttons&2)){movePlan(dx,dy);return}
- lod=slow();cam.a+=dx*.45;cam.t=Math.max(22,Math.min(80,cam.t-dy*.3));draw()});
+ lod=slow();cam.a+=dx*.45;if(!(phone()&&!foc))cam.t=Math.max(22,Math.min(80,cam.t-dy*.3));draw()});
 /* moving only slides the finished drawing (no redraw), so it stays smooth on slow phones */
 function movePlan(dx,dy){var lx=Math.max(STW*.5,cam.s*zm*480)/zm,ly=Math.max(STH*.5,cam.s*zm*760)/zm,
   nx=Math.max(-lx,Math.min(lx,cam.px+dx/zm)),ny=Math.max(-ly,Math.min(ly,cam.py+dy/zm));
@@ -767,6 +798,9 @@ if(window.ResizeObserver)new ResizeObserver(onSize).observe(stage);else window.a
 updSize();var at0=modeAT();goto(fitTarget(at0.a,at0.t),0,1);detail();
 (function(){var t0=performance.now();render();svg.getBoundingClientRect();if(performance.now()-t0>140){LITE=true;render()}})();
 openShared();
+function applyPhone(){if(phone()){pan=false;var b=$('pan');b.classList.remove('on');b.setAttribute('aria-pressed','false');stage.classList.remove('mv')}touchMode()}
+applyPhone();if(MQ.addEventListener)MQ.addEventListener('change',applyPhone);else if(MQ.addListener)MQ.addListener(applyPhone);
+ready=true;
 window.addEventListener('hashchange',openShared);
 </script>
 </body></html>
