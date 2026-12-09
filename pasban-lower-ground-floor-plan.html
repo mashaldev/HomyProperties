@@ -41,6 +41,7 @@ button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#svg.fd{animation:none}}
 .tools{position:absolute;top:10px;right:10px;z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}
 .tools button{padding:6px 12px;font-size:12px;box-shadow:0 2px 8px rgba(22,52,110,.1)}
+.tools .rtb{display:none;width:34px;height:34px;padding:0;font-size:18px;line-height:1}
 .tools .z{width:34px;height:34px;padding:0;font-size:18px;line-height:1}
 .rot{position:absolute;bottom:6px;left:calc(50% + var(--x));z-index:4;width:76px;height:48px;padding:0;border:0;background:none;border-radius:10px;touch-action:none}
 .rot svg,#fsb svg{display:block;fill:none;stroke:var(--cu);stroke-linecap:round;stroke-linejoin:round}
@@ -123,7 +124,7 @@ button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 @media(max-width:900px){
 .stage{--shh:140px}
 .hd{display:none}.hp{display:inline}
-#pan{display:none}
+#pan{display:inline-block}.tools .rtb{display:inline-block;touch-action:none}.tools{gap:5px}.tools button{padding:6px 9px}
 .dcard{display:none}
 .grid:not(.fs) .stage{height:70vh;height:70svh;min-height:420px;max-height:680px}
 .grid:not(.fs) .stage.foc{height:min(660px,calc(100vh - 16px));height:min(660px,calc(100svh - 16px))}
@@ -159,7 +160,7 @@ h1{font-size:21px;margin:6px 0 10px}
 <div class="grid" id="grid">
   <div class="card">
     <div class="stage mv" id="stage">
-      <div class="tools"><button type="button" data-v="top">Top view</button><button type="button" data-v="iso" class="on">3D view</button><button type="button" id="pan" class="on" aria-pressed="true" title="Drag to move the plan up, down, left or right">✥<span class="mvt"> Move</span></button><button type="button" id="share" aria-label="Share this view" title="Share this view">↗<span class="mvt"> Share</span></button><button type="button" class="z" data-z="-1" aria-label="Zoom out">−</button><button type="button" class="z" data-z="1" aria-label="Zoom in">+</button></div>
+      <div class="tools"><button type="button" data-v="top">Top view</button><button type="button" data-v="iso" class="on">3D view</button><button type="button" id="pan" class="on" aria-pressed="true" title="Drag to move the plan up, down, left or right">✥<span class="mvt"> Move</span></button><button type="button" class="rtb" data-r="-1" aria-label="Rotate left" title="Rotate left (hold to spin)">⟲</button><button type="button" class="rtb" data-r="1" aria-label="Rotate right" title="Rotate right (hold to spin)">⟳</button><button type="button" id="share" aria-label="Share this view" title="Share this view">↗<span class="mvt"> Share</span></button><button type="button" class="z" data-z="-1" aria-label="Zoom out">−</button><button type="button" class="z" data-z="1" aria-label="Zoom in">+</button></div>
       <button type="button" id="fsb"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M6 26L26 6M16 6H26V16M6 16V26H16"/></svg><span id="fst">Full screen</span></button>
       <button type="button" class="back" id="back" aria-label="Back to all shops" title="All shops"><svg viewBox="0 0 62 34" width="62" height="34" aria-hidden="true"><path d="M60 17H3M18 2L3 17L18 32"/></svg></button>
       <svg id="mini" role="group" aria-label="Choose another shop"></svg>
@@ -171,7 +172,7 @@ h1{font-size:21px;margin:6px 0 10px}
       <div class="sheet" id="sheet" aria-live="polite"></div>
       <div class="lg"><span><i style="background:#e4eadc;border:2px solid #14957f"></i>Available</span><span><i style="background:#ecd3a0;border:2px solid #c98a1c"></i>Reserved</span><span><i style="background:#b5b2ac;border:2px solid #737b8c"></i>Sold</span></div>
     </div>
-    <p class="hintbar"><span class="hd">Move is on: drag to slide the plan · tap Move to switch to drag-to-rotate · pinch or +/− to zoom</span><span class="hp">Drag with one finger to turn the plan · use two fingers to move and zoom · tap a shop for its details</span></p>
+    <p class="hintbar"><span class="hd">Move is on: drag to slide the plan · tap Move to switch to drag-to-rotate · pinch or +/− to zoom</span><span class="hp">Drag to turn the plan · tap Move to drag it without scrolling the page · ⟲ ⟳ rotate · use two fingers to move and zoom · tap a shop for its details</span></p>
   </div>
   <div class="card dcard" id="detail"></div>
   <div class="rv" id="rv" hidden role="dialog" aria-modal="true" aria-labelledby="rvT"><div class="rv-b" data-rvx="1"></div><div class="rv-p"><button type="button" class="rv-x" data-rvx="1" aria-label="Close">&times;</button><div id="rvBody"></div></div></div>
@@ -673,7 +674,7 @@ function goto(tg,ms,zr){cancelAnimationFrame(tw);
 function refit(){goto(fitTarget(cam.a,cam.t),0,0)}
 function updSize(){offX=offY=0;STW=stage.clientWidth||600;STH=stage.clientHeight||800;svg.setAttribute('viewBox','0 0 '+STW+' '+STH)}
 var MQ=window.matchMedia('(max-width:900px)');function phone(){return MQ.matches}
-function touchMode(){stage.style.touchAction=(phone()&&!foc&&!grid.classList.contains('fs'))?'pan-y':'none'}
+function touchMode(){stage.style.touchAction=(phone()&&!foc&&!pan&&!grid.classList.contains('fs'))?'pan-y':'none'}
 function fade(){svg.classList.remove('fd');void svg.getBoundingClientRect();svg.classList.add('fd')}
 function setView(v){view=v;document.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});var at=modeAT();goto(fitTarget(at.a,at.t),500,1)}
 function enter(id){foc=id;sel=id;hov=null;zm=1;stage.classList.add('foc');stage.classList.remove('mm');touchMode();var u=byId[id];$('ftt').textContent=u.id+' · '+brandOf(u);$('fta').textContent=u.a+' sq ft · '+u.d+' · Illustrative fit-out';
@@ -698,7 +699,7 @@ function openFull(){if(!FULLH)return;rvBody.innerHTML=FULLH;rv.hidden=false}
 /* ---------- full screen ---------- */
 function setWalls(v){wl=Math.max(0,Math.min(1,v));HS=Math.round(14+wl*56);HF=Math.round(26+wl*64);var f=$('wfill');if(f)f.style.height=Math.round(wl*100)+'%';var t=$('wpct');if(t)t.textContent=Math.round(wl*100)+'%';
  var at=modeAT(),t2=fitTarget(cam.a,cam.t);cam.s=t2.s;cam.px=t2.px;cam.py=t2.py;render()}
-function fs(on){grid.classList.toggle('fs',on);document.documentElement.style.overflow=on?'hidden':'';touchMode();$('fst').textContent=on?'Exit full screen':'Full screen';setTimeout(function(){updSize();refit()},60)}
+function fs(on){grid.classList.toggle('fs',on);document.documentElement.style.overflow=on?'hidden':'';touchMode();$('fst').textContent=on?'Exit full screen':'Full screen';var fix=function(){updSize();refit();setShh()};setTimeout(fix,60);setTimeout(fix,350);if(!on&&phone()){try{stage.scrollIntoView({block:'start'})}catch(x){}}}
 /* ---------- share the current view ---------- */
 function viewLink(){setTrig();var X=-cam.px/cam.s,Y=CT>.05?-cam.py/(cam.s*CT):0,
   q=['v='+view,'a='+Math.round(cam.a),'t='+Math.round(cam.t),'z='+zm.toFixed(2),'x='+Math.round(cam.cx+X*CA+Y*SA),'y='+Math.round(cam.cy-X*SA+Y*CA)];
@@ -763,7 +764,7 @@ document.addEventListener('click',function(e){var t=e.target,b=t.closest('button
  else if(b&&b.dataset.w)setWalls(wl+(+b.dataset.w)*.15);
  else if(b&&b.id==='share')shareView();
  else if(b&&b.id==='shC')copyLink(b);
- else if(b&&b.id==='pan'){pan=!pan;b.classList.toggle('on',pan);b.setAttribute('aria-pressed',pan);stage.classList.toggle('mv',pan)}
+ else if(b&&b.id==='pan'){pan=!pan;b.classList.toggle('on',pan);b.setAttribute('aria-pressed',pan);stage.classList.toggle('mv',pan);touchMode()}
  else if(b&&b.dataset.v)setView(b.dataset.v);
  else if(b&&b.dataset.z){zm=clampZ(zm*(+b.dataset.z>0?1.25:.8));render()}
  else if(b&&b.id==='back')leave();
