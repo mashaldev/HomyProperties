@@ -89,6 +89,25 @@
     var topic=TOPICS[$("cTopic").value];
     var text="Hello Homy Properties,\n\n"+m+"\n\nTopic: "+topic+"\nName: "+name+"\nPhone: "+phone+"\nEmail: "+mail;
     var ok=$("ok");ok.hidden=false;ok.classList.remove("err");
+    var saved=fetch("https://miral.app.n8n.cloud/webhook/homy-leads-v2",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
+      body:JSON.stringify({event:"contact_enquiry",name:name,phone:phone,email:mail,topic:topic,message:m,page:location.href})})
+      .then(function(r){if(!r.ok)throw 0});
+    if(via==="mail"){
+      var btn=$("cSend"),label=btn.textContent;
+      btn.disabled=true;btn.textContent="Sending…";ok.textContent="Sending your message…";
+      saved.then(function(){
+        ok.textContent="Thank you, "+name.split(" ")[0]+". Your message has been sent and our team will contact you shortly.";
+        f.reset();
+      }).catch(function(){
+        ok.classList.add("err");
+        ok.textContent="Sorry, your message could not be sent. Please try again, or use WhatsApp or call +92 318 111 8989.";
+      }).then(function(){btn.disabled=false;btn.textContent=label});
+    }else{
+      saved.catch(function(){});
+      ok.textContent="Opening WhatsApp with your message…";
+      HomySend.whatsapp(text);
+    }
+    return;
     if(via==="mail"){
       if(!HomySend.emailReady()){
         /* EmailJS not set up yet: open the visitor's email app instead */

@@ -11,7 +11,7 @@
   "use strict";
 
   var CONFIG = {
-    webhookUrl: "https://miral.app.n8n.cloud/webhook/ea14320a-e46d-4b2b-b6e3-bcf0b07d755c",                       /* n8n webhook URL; leave empty for demo mode */
+    webhookUrl: "https://miral.app.n8n.cloud/webhook/homy-leads-v2",                       /* n8n webhook URL; leave empty for demo mode */
     slots: ["10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"],   /* 24h "HH:MM", edit freely */
     closedWeekdays: [5],                  /* 0 = Sunday ... 5 = Friday (office closed on Fridays) */
     monthsAhead: 3,                       /* how many months forward visitors can book */
@@ -204,8 +204,8 @@
          '<div class="hb-foot" style="justify-content:flex-start;margin-top:6px"><button class="hb-btn line" type="button" data-go="pick">Back</button><button class="hb-btn" type="submit" id="hbSubmit">Confirm booking</button></div></form>';
     }else{
       h+='<div class="hb-done"><div class="hb-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
-         '<h2 id="hbTitle" style="margin-right:0;margin-bottom:14px">Booking confirmed</h2>'+
-         '<p class="hb-note">To ensure the utmost security, your booking token will be shared with <b>'+esc(S.form.contact)+'</b> within 24 hours. If you do not receive it, kindly contact <a href="tel:+923181118989">+92 318 111 8989</a>.</p>'+
+         '<h2 id="hbTitle" style="margin-right:0;margin-bottom:14px">Request received</h2>'+
+         '<p class="hb-note">Your reference is <b>'+esc(S.token)+'</b>. We have received your visit request and our team will contact you to confirm. Questions? Call <a href="tel:+923181118989">+92 318 111 8989</a>.</p>'+
          (window.HomySend&&S.wa?'<p class="hb-note" style="margin-bottom:14px">Want to confirm faster? Send your booking details to our team on WhatsApp.</p><a class="hb-btn" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:10px" target="_blank" rel="noopener" href="'+esc(HomySend.whatsappUrl(S.wa))+'">Send on WhatsApp</a><br>':'')+
          '<button class="hb-btn line" type="button" data-close>Done</button></div>';
     }
@@ -231,11 +231,15 @@
     rec.marketing_consent=!!S.form.updates;
     rec.consent_text=S.form.updates?"Send me the latest property updates from Homy Properties":null;
     rec.consent_time=S.form.updates?rec.createdAt:null;
-    saveBooking(rec);
-    S.token=rec.token;
-    if(CONFIG.webhookUrl){
-      try{fetch(CONFIG.webhookUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec),keepalive:true}).catch(function(){})}catch(e){}
-    }
+    rec.event="viewing_booked";
+    var btn=panel.querySelector("#hbSubmit"); if(btn){if(btn.disabled)return;btn.disabled=true;btn.textContent="Sending…"}
+    fetch(CONFIG.webhookUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec),keepalive:true})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(res){rec.token=res.token||rec.token;saveBooking(rec);S.token=rec.token;finish(rec)})
+      .catch(function(){if(btn){btn.disabled=false;btn.textContent="Confirm booking"}
+        alert("Sorry, your booking could not be sent. Please try again or call +92 318 111 8989.")});
+  }
+  function finish(rec){
     /* tell the team by email (EmailJS, set up in homy-send.js); the visitor never sees an error from this */
     S.wa="Hello Homy Properties, I have booked a viewing.\nToken: "+rec.token+"\nProperty: "+(rec.listing||"Not selected")+"\nDate: "+nice(new Date(rec.date+"T00:00:00"))+"\nTime: "+t12(rec.time)+"\nName: "+rec.name+"\nPhone: "+rec.phone+"\nEmail: "+rec.email;
     if(window.HomySend&&HomySend.emailReady()){

@@ -6,7 +6,7 @@
    To mark a flat as RESERVED, add its number to BS_RESERVED below (e.g. 307 = 3rd floor, flat 7). Remove it again when it is available. */
 window.BS_WA = "923170701616";
 /* n8n webhook for the Reserve button. When set, the request is sent here as JSON and WhatsApp is NOT opened. Leave empty to use WhatsApp. */
-window.BS_WEBHOOK = "https://miral.app.n8n.cloud/webhook/ea14320a-e46d-4b2b-b6e3-bcf0b07d755c";
+window.BS_WEBHOOK = "https://miral.app.n8n.cloud/webhook/homy-leads-v2";
 window.BS_RESERVED = [307];
 window.BS_FLOORS = {
   2: { label: "2nd floor", units: [

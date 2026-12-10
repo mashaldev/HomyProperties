@@ -306,7 +306,7 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
    ===================================================================== */
 (function(){
   var CONFIG={
-    webhookUrl:"",            /* e.g. "https://YOUR-N8N/webhook/sell"; leave empty for demo mode */
+    webhookUrl:"https://miral.app.n8n.cloud/webhook/homy-leads-v2",            /* e.g. "https://YOUR-N8N/webhook/sell"; leave empty for demo mode */
     minPhotos:3,maxPhotos:15,maxPhotoMB:8,
     minVideos:1,maxVideos:3,maxVideoMB:100,
     minDocs:1,maxDocs:10,maxDocMB:10,
@@ -541,7 +541,6 @@ body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;-webkit-font-sm
     var fd=new FormData();
     Object.keys(rec).forEach(function(k){fd.append(k,rec[k]==null?"":rec[k])});
     photos.forEach(function(p){fd.append("photos",p,p.name)});
-    videos.forEach(function(p){fd.append("videos",p,p.name)});
     docs.forEach(function(p){fd.append("documents",p,p.name)});
     btn.disabled=true;btn.textContent="Uploading… please keep this page open";
     fetch(CONFIG.webhookUrl,{method:"POST",body:fd}).then(function(res){
