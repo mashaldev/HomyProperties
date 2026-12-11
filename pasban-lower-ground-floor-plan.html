@@ -118,6 +118,9 @@ button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 .rv .err{color:#b3372b;font-size:12px;margin:6px 0 0;min-height:16px}
 .rv .go{display:block;width:100%;margin-top:12px;padding:13px;border-radius:999px;background:var(--cu);border-color:var(--cu);color:#fff;font-size:15px;font-weight:700;text-align:center;text-decoration:none}
 .rv .tiny{font-size:12px;color:var(--mut);margin:10px 0 0}
+.rv label.ck{display:flex;align-items:flex-start;gap:12px;margin:16px 0 0;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:13px;font-weight:500;line-height:1.4;cursor:pointer}
+.rv label.ck input{flex:none;width:22px;height:22px;margin:0;padding:0;accent-color:var(--cu);cursor:pointer}
+.rv label.ck:has(input:checked){border-color:var(--cu);background:#f2f7fd}
 /* ---- phones and small tablets: details sheet, one-finger turn, thumb-friendly buttons ---- */
 .sheet{display:none}
 .hp{display:none}
@@ -732,15 +735,19 @@ function openReserve(id){var u=byId[id];if(!u||status(u)==='sold')return;var p=p
  +'<div class="sum"><div class="prow"><span>Shop</span><b>'+u.id+' · Lower ground</b></div><div class="prow"><span>Area</span><b>'+u.a+' sq ft</b></div><div class="prow"><span>Price</span><b>'+pk(p)+'</b></div><div class="prow"><span>Booking (30%)</span><b>'+pk(q.bk)+'</b></div></div>'
  +'<label for="rvN">Your name</label><input id="rvN" autocomplete="name" maxlength="60">'
  +'<label for="rvP">WhatsApp / mobile number</label><input id="rvP" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" maxlength="20">'
+ +'<label for="rvEm">Email</label><input id="rvEm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" maxlength="80">'
  +'<label for="rvM">Message (optional)</label><textarea id="rvM" rows="3" maxlength="200" placeholder="e.g. Please call me after 5 pm."></textarea>'
+ +'<label class="ck" for="rvC"><input type="checkbox" id="rvC"><span>Yes, send me the latest property updates from Homy Properties. You can unsubscribe at any time.</span></label>'
  +'<p class="err" id="rvE"></p><button type="button" class="go" data-rvsend="'+u.id+'">Send reservation request</button><p class="tiny">We will contact you on this number to confirm.</p>';
  rv.hidden=false;setTimeout(function(){var n=$('rvN');if(n)n.focus()},60)}
-function sendReserve(id){var u=byId[id],p=price(u),q=pp(p),n=$('rvN').value.trim(),ph=normPhone($('rvP').value),m=$('rvM').value.trim(),e=$('rvE');
+function sendReserve(id){var u=byId[id],p=price(u),q=pp(p),n=$('rvN').value.trim(),ph=normPhone($('rvP').value),m=$('rvM').value.trim(),em=$('rvEm').value.trim().toLowerCase(),ok=$('rvC').checked,e=$('rvE');
  if(n.length<2){e.textContent='Please enter your name.';return}
  if(!ph){e.textContent='Please enter a Pakistani mobile number like 0300 1234567.';return}
- var msg='Hi, I would like to reserve Pasban Business Centre, lower ground shop '+id+' ('+tlab(u)+', '+u.a+' sq ft, '+pk(p)+'). Booking amount: '+pk(q.bk)+'.\nName: '+n+'\nPhone: '+ph+(m?'\nMessage: '+m:''),url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+ if(!em){e.textContent='Please enter your email address.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){e.textContent='That email address does not look right. Please check it.';return}
+ var msg='Hi, I would like to reserve Pasban Business Centre, lower ground shop '+id+' ('+tlab(u)+', '+u.a+' sq ft, '+pk(p)+'). Booking amount: '+pk(q.bk)+'.\nName: '+n+'\nPhone: '+ph+'\nEmail: '+em+(m?'\nMessage: '+m:'')+'\nProperty updates: '+(ok?'Yes, please send me updates':'No'),url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
  if(WEBHOOK){var b=rvBody.querySelector('[data-rvsend]');b.disabled=true;b.textContent='Sending…';
-  fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'reservation_request',project:'Pasban Business Centre',floor:'Lower ground',unit:id,size_sqft:u.a,price:p,booking:q.bk,name:n,phone:ph,message:m,page:location.href,time:new Date().toISOString()})})
+  fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'reservation_request',project:'Pasban Business Centre',floor:'Lower ground',unit:id,size_sqft:u.a,price:p,booking:q.bk,name:n,phone:ph,email:em,marketing_consent:ok,consent_text:ok?'Send me the latest property updates from Homy Properties':null,consent_time:ok?new Date().toISOString():null,message:m,page:location.href,time:new Date().toISOString()})})
   .then(function(r){if(!r.ok)throw 0;rvBody.innerHTML='<h3>Request sent</h3><p class="sub2">Thank you, '+esc(n.split(' ')[0])+'. Your request for shop '+id+' has been received. We will contact you on '+esc(ph)+'.</p><button type="button" class="go" data-rvx="1">Close</button>'})
   .catch(function(){b.disabled=false;b.textContent='Send reservation request';e.innerHTML='Sorry, your request could not be sent. Please try again, or <a target="_blank" rel="noopener" href="'+url+'">send it on WhatsApp</a>.'});return}
  rvBody.innerHTML='<h3>Almost done</h3><p class="sub2">Tap the button below and press <b>Send</b> in WhatsApp to complete your request for shop '+id+'.</p><a class="go" target="_blank" rel="noopener" href="'+url+'">Open WhatsApp</a><button type="button" class="go" style="background:#fff;color:var(--cu)" data-rvx="1">Close</button>'}
