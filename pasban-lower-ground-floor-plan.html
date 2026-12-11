@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<script src="unit-status.js"></script>
 <script>if(/[?&]embed/.test(location.search))document.documentElement.className+=" emb"</script>
 <title>Lower Ground Floor – Interactive 3D Floor Plan | Pasban Business Centre</title>
 <meta name="description" content="Explore the lower ground floor mobile shops at Pasban Business Centre in 3D, check sizes and payment plans, and reserve your shop online.">
@@ -812,6 +813,8 @@ openShared();
 function applyPhone(){if(phone()){pan=true;var b=$('pan');b.classList.add('on');b.setAttribute('aria-pressed','true');stage.classList.add('mv')}touchMode()}
 applyPhone();if(MQ.addEventListener)MQ.addEventListener('change',applyPhone);else if(MQ.addListener)MQ.addListener(applyPhone);
 ready=true;
+/* statuses set in the POS replace the STATUS list above */
+homyUnits(function(m){STATUS=m;render();if(foc)miniMap();detail()});
 window.addEventListener('hashchange',openShared);
 </script>
 </body></html>
