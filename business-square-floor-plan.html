@@ -240,6 +240,7 @@ html.emb{overflow:hidden}
 </div>
 </div>
 <script src="business-square-units.js"></script>
+<script src="unit-status.js"></script>
 <script src="homy-send.js"></script>
 <script>
 var LOWP=!!((navigator.connection&&navigator.connection.saveData)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.deviceMemory&&navigator.deviceMemory<=2));
@@ -657,6 +658,16 @@ if(SMALL)plan.classList.add('lite');
 if(window.IntersectionObserver){new IntersectionObserver(function(es){document.documentElement.classList.toggle('offscr',!es[es.length-1].isIntersecting)},{rootMargin:'80px'}).observe(document.getElementById('stage'))}
 var scb=document.querySelector('[data-sc]');if(scb)scb.classList.toggle('on',!!sur);
 build();plan.classList.add('anim');apply();note();
+/* statuses set in the POS replace the ones in business-square-units.js */
+homyUnits(function(m){
+ var res=[];
+ [2,3].forEach(function(f){((BSF[f]||{}).units||[]).forEach(function(r,i){
+  var id=f*100+i+1,s=m['BS-'+id]||stat(id);
+  /* a flat re-opened after being sold needs its instalment back */
+  r[3]=s==='sold'?0:(r[3]||(r[0]>=35?80000:75000));
+  if(s==='reserved')res.push(id)})});
+ window.BS_RESERVED=res;build();apply();detail();
+});
 
 </script><script src="subscribe.js" defer></script>
 </body></html>
