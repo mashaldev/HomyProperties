@@ -7,7 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Homy Properties">
 <meta property="og:title" content="Business Square – Interactive Floor Plan">
 <meta property="og:description" content="View the building in 3D, see prices and payment plans, and reserve your unit.">
-<meta property="og:image" content="https://homypk.vercel.app/business-square-building.webp">
+<meta property="og:image" content="https://homypk.vercel.app/assets/images/projects/business-square-building.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2f6fc;--line:#d9e3f1;--tx:#0f2147;--mut:#6b7a99;--cu:#1f5fa8;--ok:#12b8a0;--rs:#f0a82c;--sd:#e0584b;--ink:#1e2b52;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -211,7 +211,7 @@ html.emb{overflow:hidden}
 </style>
 <script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('emb')</script>
 </head><body>
-<div class="top"><a href="index.html" aria-label="Homy Properties"><img src="logo.png" alt="Homy Properties" onerror="this.style.display='none'"></a><a class="call" href="tel:+923181118989">Call 0318 111 8989</a></div>
+<div class="top"><a href="index.html" aria-label="Homy Properties"><img src="assets/images/brand/logo.png" alt="Homy Properties" onerror="this.style.display='none'"></a><a class="call" href="tel:+923181118989">Call 0318 111 8989</a></div>
 <div class="wrap">
 <div class="eyebrow">Business Square · Interactive floor plan</div>
 <h1>Hover or tap a unit</h1>
@@ -239,9 +239,9 @@ html.emb{overflow:hidden}
 </div>
 </div>
 </div>
-<script src="business-square-units.js"></script>
-<script src="unit-status.js"></script>
-<script src="homy-send.js"></script>
+<script src="assets/js/business-square-units.js"></script>
+<script src="assets/js/unit-status.js"></script>
+<script src="assets/js/homy-send.js"></script>
 <script>
 var LOWP=!!((navigator.connection&&navigator.connection.saveData)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.deviceMemory&&navigator.deviceMemory<=2));
 var SMALL=!!(window.matchMedia&&(matchMedia('(max-width:900px)').matches||matchMedia('(pointer:coarse)').matches)||LOWP);
@@ -306,7 +306,7 @@ var KITS=[[13.9,0.4,2,3.5],[9.7,22.5,7.4,1.9],[4.9,33.1,1.8,5.4],[0.4,38.9,9.1,1
 var BALS=[[0,52.6,5.2,5.4],[17.2,52.6,5.7,5.4,1]];
 var floor=3,sel=null,view='top',lv=.52,hov=null,layer='',rx=0,rz=0,moved=0,kon=1,foc=0,zm=1,NORTH=0,season=1,hr=12,ori=0;
 var $=function(i){return document.getElementById(i)},plan=$('plan'),stage=$('stage');
-/* Prices, sold units and the WhatsApp number come from business-square-units.js (the same file the page's payment table uses). */
+/* Prices, sold units and the WhatsApp number come from assets/js/business-square-units.js (the same file the page's payment table uses). */
 var BSF=window.BS_FLOORS||{},WA=window.BS_WA||'923170701616',EMB=/[?&]embed/.test(location.search);
 function rowOf(id){var f=BSF[Math.floor(id/100)];return f&&f.units[id%100-1]}
 function stat(id){var r=rowOf(id);if(r&&!r[3])return 'sold';return (window.BS_RESERVED||[]).indexOf(id)>-1?'reserved':'available'}
@@ -658,7 +658,7 @@ if(SMALL)plan.classList.add('lite');
 if(window.IntersectionObserver){new IntersectionObserver(function(es){document.documentElement.classList.toggle('offscr',!es[es.length-1].isIntersecting)},{rootMargin:'80px'}).observe(document.getElementById('stage'))}
 var scb=document.querySelector('[data-sc]');if(scb)scb.classList.toggle('on',!!sur);
 build();plan.classList.add('anim');apply();note();
-/* statuses set in the POS replace the ones in business-square-units.js */
+/* statuses set in the POS replace the ones in assets/js/business-square-units.js */
 homyUnits(function(m){
  var res=[];
  [2,3].forEach(function(f){((BSF[f]||{}).units||[]).forEach(function(r,i){
@@ -669,5 +669,5 @@ homyUnits(function(m){
  window.BS_RESERVED=res;build();apply();detail();
 });
 
-</script><script src="subscribe.js" defer></script>
+</script><script src="assets/js/subscribe.js" defer></script>
 </body></html>

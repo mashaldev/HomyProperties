@@ -1,7 +1,7 @@
 /* Haya: books visits inside the chat, answers questions about a listing, runs a guided budget search
    and captures leads for the CRM (Automation 1).
-   Drop-in: <script src="homy-chat.js" defer></script> before </body> on every page.
-   Reads HOMY_LISTINGS (index.html inline list or listings-data.js). Each listing may carry
+   Drop-in: <script src="assets/js/homy-chat.js" defer></script> before </body> on every page.
+   Reads HOMY_LISTINGS (from assets/js/listings-data.js). Each listing may carry
    status: "Available" | "Reserved" | "Sold" (from inventory). The bot only lists and books Available units.
 
    n8n: set CONFIG.WEBHOOK (or window.HOMY_CHAT_WEBHOOK before this script loads).
@@ -282,13 +282,13 @@
     ".hc-form{padding:14px 20px;gap:10px}.hc-in{padding:13px 20px}" +
     "@media (max-width:520px){.hc{right:10px;bottom:10px;left:10px;width:auto;max-width:none;height:min(540px,calc(100vh - 96px));height:min(540px,calc(100dvh - 96px));border-radius:16px}.hc-log{padding:16px 14px;gap:16px}.hc-m.bot,.hc-m.me{padding:14px 16px}.hc-row.me .hc-col{max-width:94%}.hc-form{padding:12px}}";
   /* Haya: the full-body looping video IS the chat launcher (transparent WebM; animated WebP on Safari/iOS; still poster for reduced motion) */
-  var FACE = "<img class='hc-face' src='homy-haya-face.png' alt='' width='80' height='80' decoding='async'>";
+  var FACE = "<img class='hc-face' src='assets/images/haya/homy-haya-face.png' alt='' width='80' height='80' decoding='async'>";
   var MASCOT_VIDEO = (function () {
     var ua = navigator.userAgent || "", webkit = /iPad|iPhone|iPod/.test(ua) || (/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(ua));
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still) return "<img class='hc-vid' src='homy-haya-poster.png' alt='' width='150' height='225'>";
-    if (webkit) return "<img class='hc-vid' src='homy-haya-loop.webp' alt='' width='150' height='225'>";
-    return "<video class='hc-vid' src='homy-haya-loop.webm' poster='homy-haya-poster.png' width='150' height='225' autoplay loop muted playsinline preload='auto' disablepictureinpicture tabindex='-1' aria-hidden='true'></video>";
+    if (still) return "<img class='hc-vid' src='assets/images/haya/homy-haya-poster.png' alt='' width='150' height='225'>";
+    if (webkit) return "<img class='hc-vid' src='assets/images/haya/homy-haya-loop.webp' alt='' width='150' height='225'>";
+    return "<video class='hc-vid' src='assets/videos/haya/homy-haya-loop.webm' poster='assets/images/haya/homy-haya-poster.png' width='150' height='225' autoplay loop muted playsinline preload='auto' disablepictureinpicture tabindex='-1' aria-hidden='true'></video>";
   })();
   css += ".hc-launch{width:150px;height:225px;right:12px;bottom:6px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;filter:drop-shadow(0 10px 12px rgba(11,27,58,.28));transition:transform .18s}" +
     ".hc-launch:hover{transform:translateY(-4px) scale(1.04);box-shadow:none}.hc-launch::after{display:none}" +

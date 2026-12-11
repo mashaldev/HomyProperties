@@ -8,7 +8,7 @@
    While SAMPLE is true, the badge notes and the chatbot say "demo rates" so nobody mistakes
    them for real figures.
 
-   Load after listings-data.js. Pages call HomyFairPrice.line(listing), .pill(listing) and
+   Load after assets/js/listings-data.js. Pages call HomyFairPrice.line(listing), .pill(listing) and
    .answer(listing). Set ENABLED to false to switch the whole feature off. */
 (function (root) {
   'use strict';

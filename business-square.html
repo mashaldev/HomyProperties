@@ -6,14 +6,14 @@
 <title>Business Square | Homy Properties</title>
 <meta name="description" content="Business Square units on the 2nd and 3rd floors: 234 to 290 sq ft, from PKR 29 lac, with an 18-month instalment plan. Explore the interactive floor plan and payment plans.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/images/brand/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="hero-house.webp" media="(min-width:641px)">
-<link rel="stylesheet" href="site.css">
+<link rel="preload" as="image" href="assets/images/brand/hero-house.webp" media="(min-width:641px)">
+<link rel="stylesheet" href="assets/css/site.css">
 <style>body{margin:0;background:#fff}*{box-sizing:border-box}
 .fp-embed{height:900px}
 .fp-embed.idle{height:560px}.fp-embed.idle .fp-frame{display:none}
@@ -39,7 +39,7 @@
 
 <section class="pg-sec" aria-labelledby="bsOv">
   <div class="pg-wrap pj-split rev">
-    <figure class="pj-photo"><img src="business-square-building.webp" width="894" height="740" alt="Business Square building with a glass front and signage" loading="eager"></figure>
+    <figure class="pj-photo"><img src="assets/images/projects/business-square-building.webp" width="894" height="740" alt="Business Square building with a glass front and signage" loading="eager"></figure>
     <div class="pj-copy">
       <h2 id="bsOv">Own a unit at Business Square</h2>
       <p>Business Square offers compact units on the <strong>2nd and 3rd floors</strong>. Book with a small amount, confirm and allocate your unit, then pay <strong>18 monthly instalments</strong>. Whatever remains is paid on possession.</p>
@@ -57,7 +57,7 @@
 <section class="pg-sec alt" id="plan" aria-labelledby="fpT">
   <div class="pg-wrap">
     <div class="pg-head"><span class="pg-eyebrow">Interactive floor plan</span><h2 id="fpT">Hover or tap a unit</h2><p>See each unit&rsquo;s size, price and payment plan. Pick a floor to switch.</p></div>
-    <div class="fp-embed idle" id="fpEmbed"><button class="fp-start" id="fpStart" type="button" aria-label="Load the interactive floor plan"><img src="business-square-3d.webp" alt="" loading="lazy" decoding="async"><span class="fp-tint"></span><span class="fp-start-in"><b>Interactive floor plan</b><small>Pick a floor, rotate the building in 3D and check each unit&rsquo;s price</small><span class="fp-start-go">Open floor plan <span aria-hidden="true">&rarr;</span></span></span></button><iframe class="fp-frame" id="fpFrame" data-src="business-square-floor-plan.html?embed=1" title="Business Square interactive floor plan"></iframe></div>
+    <div class="fp-embed idle" id="fpEmbed"><button class="fp-start" id="fpStart" type="button" aria-label="Load the interactive floor plan"><img src="assets/images/projects/business-square-3d.webp" alt="" loading="lazy" decoding="async"><span class="fp-tint"></span><span class="fp-start-in"><b>Interactive floor plan</b><small>Pick a floor, rotate the building in 3D and check each unit&rsquo;s price</small><span class="fp-start-go">Open floor plan <span aria-hidden="true">&rarr;</span></span></span></button><iframe class="fp-frame" id="fpFrame" data-src="business-square-floor-plan.html?embed=1" title="Business Square interactive floor plan"></iframe></div>
     <div style="text-align:center;margin-top:32px"><a class="pg-btn line" href="pasban-business-centre.html">Also see Pasban Business Centre <span aria-hidden="true">&rarr;</span></a></div>
   </div>
 </section>
@@ -65,11 +65,11 @@
 </main>
 
 <div id="siteFooter"></div>
-<script src="nav.js"></script>
-<script src="site.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/site.js"></script>
 <script>
 /* Business Square: hosts the interactive floor plan (the plan sits in the iframe above).
-   Prices, sizes and sold flats are edited in business-square-units.js (used by the floor plan). */
+   Prices, sizes and sold flats are edited in assets/js/business-square-units.js (used by the floor plan). */
 (function(){
   var frame=document.getElementById("fpFrame"),box=document.getElementById("fpEmbed");
   var start=document.getElementById("fpStart"),loaded=false;
@@ -103,7 +103,7 @@
   });
 })();
 </script>
-<script src="homy-chat.js" defer></script>
-<script src="subscribe.js" defer></script>
+<script src="assets/js/homy-chat.js" defer></script>
+<script src="assets/js/subscribe.js" defer></script>
 </body>
 </html>
