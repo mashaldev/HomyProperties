@@ -1,4 +1,4 @@
-/* Single source for the main menu. Used by site.js (inner pages) and index.html (home page).
+/* Single source for the main menu. Used by assets/js/site.js (inner pages) and index.html (home page).
    Change the links here once and every page follows. */
 window.HOMY_NAV=(function(){
   var PROPS=[["listings.html","All Listings"],["pasban-business-centre.html","Pasban Business Centre"],["business-square.html","Business Square"]];

@@ -73,13 +73,13 @@ html{scroll-behavior:smooth}
 
 
 /* =====================================================================
-   Reusable inner-page hero  (.hy-hero)  — rendered by site.js from #pageHero
+   Reusable inner-page hero  (.hy-hero)  — rendered by ../js/site.js from #pageHero
    Layout reference: full-width image, floating nav on top, content block on the left.
    ===================================================================== */
 body.has-hero #siteHeader{margin-bottom:calc(var(--hdr-h,76px)*-1)}   /* header floats over the hero */
 .hy-hero{position:relative;isolation:isolate;overflow:hidden;background:#dcebfb;color:var(--navy);
   min-height:clamp(420px,31vw,540px);display:flex;align-items:center}
-.hy-hero__bg{position:absolute;inset:0;z-index:-2;background:#dcebfb url("hero-house.webp") 74% 62%/cover no-repeat}
+.hy-hero__bg{position:absolute;inset:0;z-index:-2;background:#dcebfb url("../images/brand/hero-house.webp") 74% 62%/cover no-repeat}
 /* keeps the left side light so dark-blue type always reads, without hiding the house */
 .hy-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,rgba(226,238,252,.9) 0%,rgba(226,238,252,.62) 34%,rgba(226,238,252,0) 62%)}
@@ -100,14 +100,14 @@ body.has-hero #siteHeader{margin-bottom:calc(var(--hdr-h,76px)*-1)}   /* header 
 @media (max-width:860px){
   .hy-hero{min-height:0;display:block;background:linear-gradient(180deg,#e2eefc 0%,#cfe2f8 100%)}
   .hy-hero::before{display:none}
-  .hy-hero__bg{inset:auto 0 0 0;height:min(50vw,340px);background:url("hero-house.webp") 100% 58%/cover no-repeat;
+  .hy-hero__bg{inset:auto 0 0 0;height:min(50vw,340px);background:url("../images/brand/hero-house.webp") 100% 58%/cover no-repeat;
     -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 45%);mask-image:linear-gradient(180deg,transparent 0,#000 45%)}
   .hy-hero__in{padding:calc(var(--hdr-h,66px) + 34px) 20px calc(min(50vw,340px) + 26px)}
   .hy-hero h1{font-size:clamp(30px,6.2vw,46px)}
   .hy-hero p{font-size:16.5px;max-width:540px}
 }
 @media (max-width:640px){
-  .hy-hero__bg{height:min(62vw,270px);background-image:url("hero-house-sm.webp");background-position:100% 56%}   /* taller band so the whole house fits, centred */
+  .hy-hero__bg{height:min(62vw,270px);background-image:url("../images/brand/hero-house-sm.webp");background-position:100% 56%}   /* taller band so the whole house fits, centred */
   .hy-hero__in{padding:calc(var(--hdr-h,66px) + 30px) 20px calc(min(62vw,270px) + 22px)}
   .hy-hero h1{font-size:clamp(30px,9vw,38px)}
   .hy-hero p{font-size:16px;max-width:none}
@@ -492,7 +492,7 @@ html.cmp-lock{overflow:hidden}
 .pr-facts{position:relative;overflow:hidden;background:#fff;padding:44px 0;font-family:"Instrument Sans",system-ui,sans-serif}
 .paper{box-sizing:border-box;max-width:1080px;margin:0 auto;color:#fff;
   border:solid transparent;border-width:34px 52px 38px 52px;
-  border-image:url("paper-blue.webp") 46 70 50 70 fill/34px 52px 38px 52px stretch;
+  border-image:url("../images/brand/paper-blue.webp") 46 70 50 70 fill/34px 52px 38px 52px stretch;
   padding:26px 28px;filter:drop-shadow(0 16px 22px rgba(23,66,122,.22))}
 .paper-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:0}
 .pr-h{margin:0;padding-right:32px;font-size:clamp(26px,3vw,38px);line-height:1.12;font-weight:700;letter-spacing:-.025em;color:#fff}
@@ -509,7 +509,7 @@ html.cmp-lock{overflow:hidden}
 .pr-js .pr-facts.in .pr-rv{opacity:1;transform:none}
 @media (max-width:760px){
   .pr-facts{padding:32px 0}
-  .paper{border-width:26px 30px 30px 30px;border-image:url("paper-blue.webp") 46 70 50 70 fill/26px 30px 30px 30px stretch;padding:28px 16px 26px}
+  .paper{border-width:26px 30px 30px 30px;border-image:url("../images/brand/paper-blue.webp") 46 70 50 70 fill/26px 30px 30px 30px stretch;padding:28px 16px 26px}
   .paper-grid,.paper-grid.has-cta{grid-template-columns:1fr;gap:12px}
   .pr-h{padding-right:0}
   .pr-p{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.4);padding-top:14px}

@@ -1,5 +1,5 @@
 /* Homy send: ONE place to send a message by EMAIL (EmailJS) and by WHATSAPP.
-   Used by: contact.html, booking.js (viewing booking), business-square-floor-plan.html (reserve a unit).
+   Used by: contact.html, assets/js/booking.js (viewing booking), business-square-floor-plan.html (reserve a unit).
 
    SET UP (once):
    1. Go to emailjs.com, make a free account, add an Email Service (for example Gmail) and ONE Email Template.

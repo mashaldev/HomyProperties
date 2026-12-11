@@ -240,7 +240,7 @@
         alert("Sorry, your booking could not be sent. Please try again or call +92 318 111 8989.")});
   }
   function finish(rec){
-    /* tell the team by email (EmailJS, set up in homy-send.js); the visitor never sees an error from this */
+    /* tell the team by email (EmailJS, set up in assets/js/homy-send.js); the visitor never sees an error from this */
     S.wa="Hello Homy Properties, I have booked a viewing.\nToken: "+rec.token+"\nProperty: "+(rec.listing||"Not selected")+"\nDate: "+nice(new Date(rec.date+"T00:00:00"))+"\nTime: "+t12(rec.time)+"\nName: "+rec.name+"\nPhone: "+rec.phone+"\nEmail: "+rec.email;
     if(window.HomySend&&HomySend.emailReady()){
       HomySend.email({name:rec.name,phone:rec.phone,email:rec.email,topic:"Viewing booking "+rec.token,message:S.wa.replace("Hello Homy Properties, I have booked a viewing.\n","")}).catch(function(){});

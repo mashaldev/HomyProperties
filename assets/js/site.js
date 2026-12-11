@@ -8,8 +8,8 @@
     social:{youtube:"https://www.youtube.com/@HomyTeampakistan",facebook:"https://www.facebook.com/homyproperties",instagram:"https://www.instagram.com/homy_properties/",whatsapp:"https://wa.me/923181118989"},
     whatsappLabel:"+92 318 1118989"
   };
-  var NAV=window.HOMY_NAV; /* menu links live in nav.js */
-  var logo='<img src="logo.png" alt="Homy Properties - Connecting Dots">';
+  var NAV=window.HOMY_NAV; /* menu links live in assets/js/nav.js */
+  var logo='<img src="assets/images/brand/logo.png" alt="Homy Properties - Connecting Dots">';
 
   var hd=document.getElementById("siteHeader");
   if(hd){

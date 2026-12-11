@@ -6,14 +6,14 @@
 <title>Pasban Business Centre, 6th Road Rawalpindi | Homy Properties</title>
 <meta name="description" content="Pasban Business Centre on 6th Road, Rawalpindi: offices, shops, a mobile and laptop market, food court, BPO and co-working floors, and parking for 300 cars.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/images/brand/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="hero-house.webp" media="(min-width:641px)">
-<link rel="stylesheet" href="site.css">
+<link rel="preload" as="image" href="assets/images/brand/hero-house.webp" media="(min-width:641px)">
+<link rel="stylesheet" href="assets/css/site.css">
 <style>body{margin:0;background:#fff}*{box-sizing:border-box}</style>
 <style>
 /* Pasban page extras: buying steps, FAQ, lower ground plan teaser (page-local, follows the FAQ and How it works patterns) */
@@ -35,7 +35,7 @@
 .pp .faq summary{transition:color .25s ease}
 .pp .faq summary::after{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
 @media (hover:hover){.pp .faq details:hover{border-color:rgba(46,196,182,.45);box-shadow:0 8px 24px rgba(30,95,168,.07)}.pp .faq summary:hover{color:var(--b)}.pp .faq summary:hover::after{background:var(--t);color:#fff}}
-/* while an item is animating shut, show it as closed straight away (see faq-accordion.js) */
+/* while an item is animating shut, show it as closed straight away (see assets/js/faq-accordion.js) */
 .pp .faq details.closing{border-color:var(--line);box-shadow:none}
 .pp .faq details.closing summary::after{transform:none;background:var(--tint);color:var(--t-dark)}
 .pp .pb-faq-more{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
@@ -75,12 +75,12 @@
 <section class="pg-sec pj-stand" aria-labelledby="ovT">
   <div class="pg-wrap pj-split">
     <div class="pj-copy">
-      <img class="pj-logo" src="pasban-logo.png" alt="Pasban Business Centre logo" width="120" height="132">
+      <img class="pj-logo" src="assets/images/projects/pasban-logo.png" alt="Pasban Business Centre logo" width="120" height="132">
       <h2 id="ovT">A complete business and lifestyle destination</h2>
       <p>Pasban Business Centre brings retail, offices, call centres, co-working space, food and prayer facilities together on <strong>6th Road, Rawalpindi</strong>. Whether you are a startup, an established company or an investor looking for steady rental income, there is a floor planned for you.</p>
       <div class="pj-cta"><a class="pg-btn" href="tel:+923181118989">Call +92 318 111 8989</a><a class="pg-btn line" href="#floors">See the floors</a></div>
     </div>
-    <img class="pj-cut" src="pasban-cutout.webp" width="624" height="664" alt="Architect's render of Pasban Business Centre, a glass and concrete commercial tower" loading="eager">
+    <img class="pj-cut" src="assets/images/projects/pasban-cutout.webp" width="624" height="664" alt="Architect's render of Pasban Business Centre, a glass and concrete commercial tower" loading="eager">
   </div>
 </section>
 
@@ -147,7 +147,7 @@
     </div>
     <div class="wn-track">
       <article class="wn-card">
-        <a class="wn-media" href="pasban-lower-ground-floor-plan.html" tabindex="-1" aria-hidden="true"><img src="pasban-lg-3d.webp" alt="Interactive 3D floor plan of the Pasban Business Centre lower ground floor" width="1200" height="900" loading="lazy"></a>
+        <a class="wn-media" href="pasban-lower-ground-floor-plan.html" tabindex="-1" aria-hidden="true"><img src="assets/images/projects/pasban-lg-3d.webp" alt="Interactive 3D floor plan of the Pasban Business Centre lower ground floor" width="1200" height="900" loading="lazy"></a>
         <div class="wn-body">
           <h3>Pasban lower ground floor in 3D</h3>
           <p>Tap any shop in the mobile and laptop mall to see its size, price and payment plan.</p>
@@ -177,8 +177,8 @@
 </main>
 
 <div id="siteFooter"></div>
-<script src="nav.js"></script>
-<script src="site.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/site.js"></script>
 <script>
 /* Interactive floor stack: hover, focus or tap a floor to read how it is planned. Edit FLOORS to change the copy. */
 (function(){
@@ -192,7 +192,7 @@
     {f:"4th \u2013 5th",t:"BPOs & call centres",d:"Floors for BPOs, medical billing companies and call centres."},
     {f:"3rd",t:"Food court & wellness",d:"A food court, wellness centre, gym, nutrition centre and clinic."},
     {f:"G, 1st & 2nd",t:"Retail stores",d:"Retail stores across the ground, first and second floors."},
-    {f:"LG",n:"Lower ground floor",t:"Mobile & laptop mall",d:"A mobile phone and laptop mall on the lower ground floor.",img:"pasban-lg-3d.webp"},
+    {f:"LG",n:"Lower ground floor",t:"Mobile & laptop mall",d:"A mobile phone and laptop mall on the lower ground floor.",img:"assets/images/projects/pasban-lg-3d.webp"},
     {f:"B1 & B2",t:"Secure parking",d:"Basement parking for 300 cars."}
   ];
   var list=document.getElementById("stkList"),panel=document.getElementById("stkPanel"),btns=[];
@@ -220,8 +220,8 @@
   show(0);
 })();
 </script>
-<script src="faq-accordion.js"></script>
-<script src="homy-chat.js" defer></script>
-<script src="subscribe.js" defer></script>
+<script src="assets/js/faq-accordion.js"></script>
+<script src="assets/js/homy-chat.js" defer></script>
+<script src="assets/js/subscribe.js" defer></script>
 </body>
 </html>
