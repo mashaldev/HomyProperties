@@ -204,9 +204,8 @@
          '<div class="hb-foot" style="justify-content:flex-start;margin-top:6px"><button class="hb-btn line" type="button" data-go="pick">Back</button><button class="hb-btn" type="submit" id="hbSubmit">Confirm booking</button></div></form>';
     }else{
       h+='<div class="hb-done"><div class="hb-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
-         '<h2 id="hbTitle" style="margin-right:0;margin-bottom:14px">Request received</h2>'+
-         '<p class="hb-note">Your reference is <b>'+esc(S.token)+'</b>. We have received your visit request and our team will contact you to confirm. Questions? Call <a href="tel:+923181118989">+92 318 111 8989</a>.</p>'+
-         (window.HomySend&&S.wa?'<p class="hb-note" style="margin-bottom:14px">Want to confirm faster? Send your booking details to our team on WhatsApp.</p><a class="hb-btn" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:10px" target="_blank" rel="noopener" href="'+esc(HomySend.whatsappUrl(S.wa))+'">Send on WhatsApp</a><br>':'')+
+         '<h2 id="hbTitle" style="margin-right:0;margin-bottom:14px">Thank you</h2>'+
+         '<p class="hb-note">We will contact you at <b>'+esc(S.form.phone.trim())+'</b>.</p>'+
          '<button class="hb-btn line" type="button" data-close>Done</button></div>';
     }
     panel.innerHTML=h;
