@@ -82,6 +82,22 @@
 @media (max-width:350px){.tm-role,.tm-spec{white-space:normal}.tm-role{font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.tm-card,.tm-photo img,.tm-wa{transition:none}.tm-card:hover,.tm-wa:hover{transform:none}.tm-card:hover .tm-photo img{transform:none}}
 </style>
+<style id="cities-hover">
+/* Where we work: city cards lift, pick up a teal edge and grow a teal underline on hover / keyboard focus / tap */
+.pg-cities .pg-card{position:relative;overflow:hidden;border:1px solid transparent;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.pg-cities .pg-card::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,#2EC4B6,#1E5FA8);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.pg-cities .pg-card h3{transition:color .3s}
+@media (hover:hover){
+  .pg-cities .pg-card:hover{transform:translateY(-8px);border-color:rgba(46,196,182,.55);box-shadow:0 18px 40px rgba(30,95,168,.16)}
+  .pg-cities .pg-card:hover::after{transform:scaleX(1)}
+  .pg-cities .pg-card:hover h3{color:#1E5FA8}
+}
+@media (hover:none){
+  .pg-cities .pg-card:active{transform:translateY(-4px);border-color:rgba(46,196,182,.55);box-shadow:0 14px 30px rgba(30,95,168,.14)}
+  .pg-cities .pg-card:active::after{transform:scaleX(1)}
+}
+@media (prefers-reduced-motion:reduce){.pg-cities .pg-card,.pg-cities .pg-card::after{transition:none}.pg-cities .pg-card:hover,.pg-cities .pg-card:active{transform:none}}
+</style>
 </head>
 <body>
 <div id="siteHeader"></div>
@@ -167,7 +183,7 @@
 <section class="pg-sec" aria-labelledby="cityT">
   <div class="pg-wrap">
     <div class="pg-head"><span class="pg-eyebrow">Where we work</span><h2 id="cityT">We cover 3 cities</h2><p>Islamabad, Rawalpindi, Lahore</p></div>
-    <div class="pg-grid3">
+    <div class="pg-grid3 pg-cities">
       <div class="pg-card"><h3>Islamabad</h3><p>DHA, Bahria Enclave, Blue Area and more. Homes and offices in the capital.</p></div>
       <div class="pg-card"><h3>Rawalpindi</h3><p>Bahria Town phases and key commercial addresses across the twin city.</p></div>
       <div class="pg-card"><h3>Lahore</h3><p>Gulberg, DHA and Main Boulevard, with residential and retail options.</p></div>
