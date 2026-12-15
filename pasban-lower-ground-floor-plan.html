@@ -155,11 +155,21 @@ h1{font-size:21px;margin:6px 0 10px}
 .stage.foc.mm #mini{display:block;width:150px;height:206px;left:8px;bottom:calc(var(--shh) + 66px)}
 .grid.fs{padding:0}.grid.fs .card{padding:4px;border-radius:0;box-shadow:none}.grid.fs .stage,.grid.fs .stage:not(.foc),.grid.fs .stage.foc{height:calc(100vh - 8px);height:calc(100dvh - 8px);border-radius:10px}
 }
+
+/* page back arrow: sits beside the heading, shown only when the visitor came from another page of this site */
+.hrow{position:relative}
+button.pgback{background:none!important;box-shadow:none!important;color:inherit;min-height:0;min-width:0;width:auto;height:auto;margin:0;position:absolute;left:0;top:50%;transform:translateY(-50%);display:none;align-items:center;justify-content:center;padding:6px;border:0;border-radius:10px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pgback.on{display:inline-flex}
+.pgback svg{display:block;width:46px;height:26px;fill:none;stroke:var(--cu);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.pgback:hover svg{transform:translateX(-3px)}
+.pgback:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.emb .pgback{display:none!important}
+@media(max-width:700px){.pgback svg{width:38px;height:22px}}
 </style></head><body>
 <div class="top"><a class="brand" href="pasban-business-centre.html" style="text-decoration:none">Homy Properties</a><a class="call" href="tel:+923181118989">Call 0318 111 8989</a></div>
 <div class="wrap">
 <div class="eyebrow">Pasban Business Centre · Lower ground floor</div>
-<h1>Hover or tap a shop</h1>
+<div class="hrow"><button type="button" class="pgback" id="pgBack" aria-label="Go back" title="Back"><svg viewBox="0 0 62 34" aria-hidden="true"><path d="M60 17H3M18 2L3 17L18 32"/></svg></button><h1>Hover or tap a shop</h1></div>
 <p class="sub">Tap a mobile shop to open it in 3D, see its size and payment plan, then reserve it online.</p>
 <div class="grid" id="grid">
   <div class="card">
@@ -823,5 +833,14 @@ ready=true;
 /* statuses set in the POS replace the STATUS list above */
 homyUnits(function(m){STATUS=m;render();if(foc)miniMap();detail()});
 window.addEventListener('hashchange',openShared);
+/* ---------- back arrow: return to the page the visitor came from, exactly as they left it ----------
+   Shown only for a visitor who clicked through from another page of this site (home, project page, ...).
+   Hidden for shared links, direct visits, new tabs and the embedded view. */
+(function(){var b=document.getElementById('pgBack');if(!b)return;
+ var ref=document.referrer||'',ok=false;
+ try{ok=ref!==''&&(new URL(ref).origin===location.origin||(ref.indexOf('file:')===0&&location.protocol==='file:'))}catch(e){}
+ if(/[?&]embed/.test(location.search)||/(^#|&)(v|shop)=/.test(location.hash)||!ok||history.length<2)return;
+ b.classList.add('on');
+ b.addEventListener('click',function(){history.back()})})();
 </script>
 </body></html>
