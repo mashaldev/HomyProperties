@@ -82,7 +82,7 @@
     measure();addEventListener("resize",measure);addEventListener("load",measure);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
   }
-  /* ---------- floating "Back to top" button (bottom-right; Haya lives bottom-left) ---------- */
+  /* ---------- floating "Back to top" button (bottom-left; shows only near the footer / end of the page; Haya lives bottom-right) ---------- */
   if(!document.getElementById("hyToTop")){
     var tb=document.createElement("button");
     tb.type="button";tb.id="hyToTop";tb.className="hy-totop";tb.hidden=true;
@@ -93,7 +93,12 @@
       window.scrollTo({top:0,behavior:calm?"auto":"smooth"});
     });
     document.body.appendChild(tb);
-    var tick=false,sync=function(){tick=false;var show=(window.pageYOffset||document.documentElement.scrollTop)>500;tb.hidden=!show};
+    var tick=false,sync=function(){tick=false;
+      var ftr=document.querySelector(".hy-footer"),vh=window.innerHeight||document.documentElement.clientHeight,show;
+      if(ftr){show=ftr.getBoundingClientRect().top<vh-40}
+      else{var de=document.documentElement;show=(window.pageYOffset||de.scrollTop)+vh>=de.scrollHeight-400}
+      tb.hidden=!show};
+    addEventListener("resize",sync);addEventListener("load",sync);
     addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(sync)}},{passive:true});
     sync();
   }
