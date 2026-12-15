@@ -55,7 +55,7 @@
         '<li>'+I.clk+'<span class="hy-lines">'+SITE.hours.map(function(h){return '<span>'+h+'</span>'}).join('')+'</span></li></ul></div>'+
     '</div>'+
     '<div class="hy-bottom"><div class="hy-bottom-in"><span>\u00A9 '+new Date().getFullYear()+' Homy Properties. All rights reserved.</span>'+
-    '<nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a><a class="hy-top" href="#" onclick="window.scrollTo({top:0,behavior:\'smooth\'});return false">Back to top \u2191</a></nav></div></div>';
+    '<nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a></nav></div></div>';
   }
   /* ---------- reusable inner-page hero ----------
      Usage: <div id="pageHero" data-eyebrow="LISTINGS" data-heading="..." data-description="..."></div>
@@ -81,5 +81,20 @@
     var measure=function(){document.documentElement.style.setProperty("--hdr-h",hdr.offsetHeight+"px")};
     measure();addEventListener("resize",measure);addEventListener("load",measure);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+  }
+  /* ---------- floating "Back to top" button (bottom-right; Haya lives bottom-left) ---------- */
+  if(!document.getElementById("hyToTop")){
+    var tb=document.createElement("button");
+    tb.type="button";tb.id="hyToTop";tb.className="hy-totop";tb.hidden=true;
+    tb.setAttribute("aria-label","Back to top");
+    tb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Back to top</span>';
+    tb.addEventListener("click",function(){
+      var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({top:0,behavior:calm?"auto":"smooth"});
+    });
+    document.body.appendChild(tb);
+    var tick=false,sync=function(){tick=false;var show=(window.pageYOffset||document.documentElement.scrollTop)>500;tb.hidden=!show};
+    addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(sync)}},{passive:true});
+    sync();
   }
 })();
