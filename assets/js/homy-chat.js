@@ -300,6 +300,16 @@
     "@media (max-width:520px){.hc-launch{width:108px;height:162px;right:6px;bottom:4px}.hc-nudge{right:12px;bottom:172px;max-width:calc(100vw - 40px)}body:has(.cmp-bar:not([hidden])) .hc-launch{bottom:84px}body:has(.cmp-bar:not([hidden])) .hc-nudge{bottom:252px}}";
 
 
+  /* Haya sits in the bottom-LEFT corner. Her speech bubble and the chat window open on the left too, so nothing she does is hidden. */
+  css += "@media (min-width:521px){.hc-launch{left:0;right:auto;bottom:0}" +
+    ".hc-nudge{left:24px;right:auto;bottom:228px;border-bottom-right-radius:16px;border-bottom-left-radius:4px}" +
+    "body:has(.cmp-bar:not([hidden])) .hc-launch{bottom:90px}body:has(.cmp-bar:not([hidden])) .hc-nudge{bottom:318px}" +
+    ".hc{left:20px;right:auto}}" +
+    "@media (max-width:520px){.hc-launch{left:0;right:auto;bottom:0}" +
+    ".hc-nudge{left:12px;right:auto;bottom:164px;border-bottom-right-radius:16px;border-bottom-left-radius:4px}" +
+    "body:has(.cmp-bar:not([hidden])) .hc-launch{bottom:84px}body:has(.cmp-bar:not([hidden])) .hc-nudge{bottom:248px}}";
+
+
   /* chat polish: user messages use the full width, language toggle + send icons, no layout jump when Urdu loads */
   css += ".hc-log{overflow-x:hidden}" +
     ".hc-row{width:100%;box-sizing:border-box}.hc-row.me{align-self:stretch;justify-content:flex-end}" +
