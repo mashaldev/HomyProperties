@@ -169,14 +169,14 @@ html.emb{overflow:hidden}
 .top a.call{font-weight:700;font-size:13px;text-decoration:none;color:#fff;background:var(--cu);border-radius:999px;padding:9px 16px;white-space:nowrap}
 .emb .top{display:none}
 /* page back arrow: sits beside the heading, shown only when the visitor came from another page of this site */
-.hrow{position:relative}
+.hrow{position:relative;padding:0 50px}
 button.pgback{background:none!important;box-shadow:none!important;color:inherit;min-height:0;min-width:0;width:auto;height:auto;margin:0;position:absolute;left:0;top:50%;transform:translateY(-50%);display:none;align-items:center;justify-content:center;padding:6px;border:0;border-radius:10px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pgback.on{display:inline-flex}
 .pgback svg{display:block;width:46px;height:26px;fill:none;stroke:var(--cu);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 .pgback:hover svg{transform:translateX(-3px)}
 .pgback:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 .emb .pgback{display:none!important}
-@media(max-width:700px){.pgback svg{width:38px;height:22px}}
+@media(max-width:700px){.pgback svg{width:30px;height:20px}.hrow{padding:0 38px}}
 /* buttons inside the unit card */
 .cta button{flex:1;text-align:center;padding:10px;border-radius:999px;font-weight:700;font-size:13px}
 .cta button.p{background:var(--cu);border-color:var(--cu);color:#fff}
@@ -223,8 +223,8 @@ button.pgback{background:none!important;box-shadow:none!important;color:inherit;
 <div class="top"><a href="index.html" aria-label="Homy Properties"><img src="assets/images/brand/logo.png" alt="Homy Properties" onerror="this.style.display='none'"></a><a class="call" href="tel:+923181118989">Call 0318 111 8989</a></div>
 <div class="wrap">
 <div class="eyebrow">Business Square · Interactive floor plan</div>
-<div class="hrow"><button type="button" class="pgback" id="pgBack" aria-label="Go back" title="Back"><svg viewBox="0 0 62 34" aria-hidden="true"><path d="M60 17H3M18 2L3 17L18 32"/></svg></button><h1>Hover or tap a unit</h1></div>
-<p class="sub">Tap a unit to see its size and payment plan, view the building in 3D, then reserve your unit.</p>
+<div class="hrow"><button type="button" class="pgback" id="pgBack" aria-label="Go back" title="Back"><svg viewBox="0 0 62 34" aria-hidden="true"><path d="M60 17H3M18 2L3 17L18 32"/></svg></button><h1>Explore Business Square in 3D</h1></div>
+<p class="sub">Choose a floor, tap any unit and see its size, price and payment plan, then reserve it online.</p>
 <div class="pills" id="floors"></div>
 <div class="grid">
 <div class="card">
