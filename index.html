@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Homy Properties</title>
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/images/brand/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/images/brand/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/brand/apple-touch-icon.png">
 <meta name="description" content="Forget the energy market, weather conditions and seasons. Our Smart Controller guarantees you get no electricity bill for seven years.">
-<script>const LISTINGS_PAGE_URL = "listings.html";</script>
-<script src="assets/js/listings-data.js"></script>
-<script src="assets/js/media.js"></script>
-<script src="assets/js/fair-price.js"></script>
+<script>const LISTINGS_PAGE_URL = "/properties/listings.html";</script>
+<script src="/assets/js/listings-data.js"></script>
+<script src="/assets/js/media.js"></script>
+<script src="/assets/js/fair-price.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -414,7 +414,7 @@ html.intro-on .nav,html.intro-on .nav .cta,html.intro-on .ui h1,html.intro-on .u
   #yt-section .yt-card:nth-child(n+3){display:none}
 }
 </style>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
 <div id="intro" aria-hidden="true">
@@ -431,23 +431,23 @@ else{document.cookie="homy_intro_seen=1; path=/; SameSite=Lax";document.document
 </script>
 <header class="nav" id="nav">
   <div class="bar">
-      <a class="logo" href="index.html" aria-label="Homy Properties"><img src="assets/images/brand/logo-nav.png" alt="Homy Properties - Connecting Dots"></a>
+      <a class="logo" href="/" aria-label="Homy Properties"><img src="/assets/images/brand/logo-nav.png" alt="Homy Properties - Connecting Dots"></a>
       <ul class="links" id="homeLinks"></ul>
-      <div class="side"><a class="cta" href="contact.html">Let’s Work Together!</a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button></div>
+      <div class="side"><a class="cta" href="/website-pages/contact.html">Let’s Work Together!</a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button></div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile menu">
   </nav>
 </header>
-<script src="assets/js/nav.js"></script>
-<script>document.getElementById("homeLinks").innerHTML=HOMY_NAV.desktop("index.html");document.getElementById("mnav").innerHTML=HOMY_NAV.mobile("index.html");</script>
+<script src="/assets/js/nav.js"></script>
+<script>document.getElementById("homeLinks").innerHTML=HOMY_NAV.desktop("/");document.getElementById("mnav").innerHTML=HOMY_NAV.mobile("/");</script>
 <main class="hero">
   <div class="layer sky">
     <div id="skyM"></div>
     <div id="skyN"></div>
   </div>
   <div class="layer home">
-    <div class="set" id="setM"><img class="cut apt" alt="Modern illuminated glass office building" src="assets/images/hero/hero-office-cutout.webp"></div>
-    <div class="set is-on" id="setN"><img class="cut house" alt="Luxury modern mansion with a swimming pool" src="assets/images/hero/hero-house-cutout.webp"></div>
+    <div class="set" id="setM"><img class="cut apt" alt="Modern illuminated glass office building" src="/assets/images/hero/hero-office-cutout.webp"></div>
+    <div class="set is-on" id="setN"><img class="cut house" alt="Luxury modern mansion with a swimming pool" src="/assets/images/hero/hero-house-cutout.webp"></div>
   </div>
   <div class="tilt"></div>
   <canvas id="fog" aria-hidden="true"></canvas>
@@ -602,7 +602,7 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
 
     <article class="hot-about reveal" aria-labelledby="haTitle">
       <div class="ha-photo">
-        <img src="assets/images/team/arshad-meeting.webp" alt="Arshad Mehmood Awan speaking at a real estate event" width="900" height="1200" loading="lazy">
+        <img src="/assets/images/team/arshad-meeting.webp" alt="Arshad Mehmood Awan speaking at a real estate event" width="900" height="1200" loading="lazy">
       </div>
       <div class="ha-body">
         <h3 id="haTitle">Meet Arshad Mehmood Awan</h3>
@@ -613,7 +613,7 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
           <li><b>PropTech</b>Bridging IT and property</li>
         </ul>
         <div class="ha-cta">
-          <a class="ha-btn p" href="about.html">Read his story <span aria-hidden="true">→</span></a>
+          <a class="ha-btn p" href="/website-pages/about.html">Read his story <span aria-hidden="true">→</span></a>
           <a class="ha-btn s" href="https://wa.me/923181118989" target="_blank" rel="noopener">Chat on WhatsApp</a>
         </div>
       </div>
@@ -627,17 +627,17 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
 (function(){
   var WN_CARDS=[
     {title:"Pasban lower ground floor in 3D",text:"Tap any shop in the mobile and laptop mall to see its size, price and payment plan.",
-     img:"assets/images/projects/pasban-lg-3d.webp",alt:"Interactive 3D floor plan of the Pasban Business Centre lower ground floor",w:1200,h:900,
-     href:"pasban-lower-ground-floor-plan.html",btn:"Open floor plan",label:"Open the interactive 3D floor plan of the Pasban Business Centre lower ground floor"},
+     img:"/assets/images/projects/pasban-lg-3d.webp",alt:"Interactive 3D floor plan of the Pasban Business Centre lower ground floor",w:1200,h:900,
+     href:"/properties/pasban/pasban-lower-ground-floor-plan.html",btn:"Open floor plan",label:"Open the interactive 3D floor plan of the Pasban Business Centre lower ground floor"},
     {title:"Walk through Business Square in 3D",text:"Tap any unit to see its size, price and payment plan.",
-     img:"assets/images/projects/business-square-3d.webp",alt:"Interactive 3D floor plan of Business Square",w:1177,h:597,
-     href:"business-square-floor-plan.html",btn:"Open floor plan",label:"Open the interactive 3D floor plan of Business Square"},
+     img:"/assets/images/projects/business-square-3d.webp",alt:"Interactive 3D floor plan of Business Square",w:1177,h:597,
+     href:"/properties/business-square/business-square-floor-plan.html",btn:"Open floor plan",label:"Open the interactive 3D floor plan of Business Square"},
     {title:"Pasban Business Centre",text:"Retail, offices, co-working and food on 6th Road, Rawalpindi.",
-     img:"assets/images/projects/pasban-building.webp",alt:"Pasban Business Centre, a glass and concrete commercial tower",w:630,h:740,
-     href:"pasban-business-centre.html",btn:"View project",label:"View the Pasban Business Centre project"},
+     img:"/assets/images/projects/pasban-building.webp",alt:"Pasban Business Centre, a glass and concrete commercial tower",w:630,h:740,
+     href:"/properties/pasban/pasban-business-centre.html",btn:"View project",label:"View the Pasban Business Centre project"},
     {title:"Business Square",text:"Units of 234 to 290 sq ft from PKR 29 lac, with an 18-month instalment plan.",
-     img:"assets/images/projects/business-square-building.webp",alt:"Business Square building with glass front",w:894,h:740,
-     href:"business-square.html",btn:"View project",label:"View the Business Square project"}
+     img:"/assets/images/projects/business-square-building.webp",alt:"Business Square building with glass front",w:894,h:740,
+     href:"/properties/business-square/business-square.html",btn:"View project",label:"View the Business Square project"}
   ];
   var tr=document.getElementById("wnTrack"),dots=document.getElementById("wnDots");if(!tr||!dots)return;
   function el(tag,cls,attrs){var n=document.createElement(tag);if(cls)n.className=cls;for(var k in attrs||{})n.setAttribute(k,attrs[k]);return n}
@@ -747,7 +747,7 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
           <button class="tab" role="tab" id="tabC" data-type="commercial" aria-selected="false">Commercial</button>
           <button class="tab" role="tab" id="tabRent" data-type="rentals" aria-selected="false">Rentals</button>
         </div>
-        <a class="viewall" id="viewAll" href="listings.html">View All Listings <span aria-hidden="true">→</span></a>
+        <a class="viewall" id="viewAll" href="/properties/listings.html">View All Listings <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="grid" id="grid" role="tabpanel" aria-live="polite"></div>
@@ -795,7 +795,7 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
       <div class="sc-copy">
         <h2 id="sellCtaTitle">Own a property? Sell it with Homy</h2>
         <p>Tell us about your house, plot or commercial space and we will handle the rest, from valuation to the final transfer.</p>
-        <a class="sc-btn" href="sell.html">Sell Your Property <span aria-hidden="true">&rarr;</span></a>
+        <a class="sc-btn" href="/website-pages/sell.html">Sell Your Property <span aria-hidden="true">&rarr;</span></a>
       </div>
       <ul class="sc-points">
         <li><div class="sc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20V10m4 10V6m4 14v-8m4 8V4"/></svg></div><div><b>Free valuation</b><span class="d">A realistic asking price from people who know your market.</span></div></li>
@@ -1071,16 +1071,16 @@ requestAnimationFrame(loop);
     const fav=favs.has(l.id),rent=l.category==='rentals',label=rent?'For Rent':(l.type==='residential'?'Residential':'Commercial');
     const src=(window.HomyMedia&&HomyMedia.cover(l))||l.image||placeholder(l,i);
     return `<div class="cell reveal${seen?' in':''}" data-category="${esc(l.category||'sale')}" style="--d:${i*.09}s"><article class="card">
-      <div class="media"><a class="mlink" href="property.html?id=${encodeURIComponent(l.id)}" aria-label="View details: ${esc(l.title)}"><img src="${esc(src)}" alt="${esc(l.title)}" loading="lazy" data-ph="${esc(placeholder(l,i))}" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph"></a>
+      <div class="media"><a class="mlink" href="/properties/property.html?id=${encodeURIComponent(l.id)}" aria-label="View details: ${esc(l.title)}"><img src="${esc(src)}" alt="${esc(l.title)}" loading="lazy" data-ph="${esc(placeholder(l,i))}" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph"></a>
         <span class="badge ${l.type}">${label}</span>
         <button class="heart" type="button" data-id="${l.id}" aria-pressed="${fav}" aria-label="${fav?'Remove from':'Save to'} favourites: ${esc(l.title)}">${ic(P.heart)}</button>
       </div>
-      <div class="body"><h3><a class="tlink" href="property.html?id=${encodeURIComponent(l.id)}">${esc(l.title)}</a></h3>
+      <div class="body"><h3><a class="tlink" href="/properties/property.html?id=${encodeURIComponent(l.id)}">${esc(l.title)}</a></h3>
         <p class="loc">${ic(P.pin)}${esc(l.location)}</p>
         <ul class="specs">${specs(l)}</ul>
         ${l.description?`<p class="desc">${esc(l.description)}</p>`:''}
         <div class="priceRow"><span class="price">${money(l.price)}${l.period?`<small>/ ${esc(l.period)}</small>`:''}</span>${rent?'<span class="tag">Available now</span>':''}</div>
-        <div class="acts"><a class="btn fill" href="property.html?id=${encodeURIComponent(l.id)}">View Details</a><a class="btn line" href="contact.html?property=${encodeURIComponent(l.title+' ('+l.location+')')}&intent=viewing" data-book="${esc(l.title+' ('+l.location+')')}">Book Visit</a></div>
+        <div class="acts"><a class="btn fill" href="/properties/property.html?id=${encodeURIComponent(l.id)}">View Details</a><a class="btn line" href="/website-pages/contact.html?property=${encodeURIComponent(l.title+' ('+l.location+')')}&intent=viewing" data-book="${esc(l.title+' ('+l.location+')')}">Book Visit</a></div>
       </div></article></div>`;
   }
 
@@ -1365,10 +1365,10 @@ requestAnimationFrame(loop);
 })();
 </script>
 <div id="siteFooter"></div>
-<script src="assets/js/site.js"></script>
-<script src="assets/js/homy-chat.js" defer></script>
-<script src="assets/js/homy-send.js"></script>
-<script src="assets/js/booking.js" defer></script>
-<script src="assets/js/subscribe.js" defer></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/homy-chat.js" defer></script>
+<script src="/assets/js/homy-send.js"></script>
+<script src="/assets/js/booking.js" defer></script>
+<script src="/assets/js/subscribe.js" defer></script>
 </body>
 </html>

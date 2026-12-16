@@ -1,6 +1,94 @@
 {
   "rewrites": [
-    { "source": "/plan", "destination": "/business-square-floor-plan.html" },
-    { "source": "/pasban-lg", "destination": "/pasban-lower-ground-floor-plan.html" }
+    {
+      "source": "/plan",
+      "destination": "/properties/business-square/business-square-floor-plan.html"
+    },
+    {
+      "source": "/pasban-lg",
+      "destination": "/properties/pasban/pasban-lower-ground-floor-plan.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/listings.html",
+      "destination": "/properties/listings.html",
+      "permanent": true
+    },
+    {
+      "source": "/properties.html",
+      "destination": "/properties/properties.html",
+      "permanent": true
+    },
+    {
+      "source": "/property.html",
+      "destination": "/properties/property.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects.html",
+      "destination": "/properties/projects.html",
+      "permanent": true
+    },
+    {
+      "source": "/business-square.html",
+      "destination": "/properties/business-square/business-square.html",
+      "permanent": true
+    },
+    {
+      "source": "/business-square-floor-plan.html",
+      "destination": "/properties/business-square/business-square-floor-plan.html",
+      "permanent": true
+    },
+    {
+      "source": "/pasban-business-centre.html",
+      "destination": "/properties/pasban/pasban-business-centre.html",
+      "permanent": true
+    },
+    {
+      "source": "/pasban-lower-ground-floor-plan.html",
+      "destination": "/properties/pasban/pasban-lower-ground-floor-plan.html",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/website-pages/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/website-pages/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/faq.html",
+      "destination": "/website-pages/faq.html",
+      "permanent": true
+    },
+    {
+      "source": "/how-it-works.html",
+      "destination": "/website-pages/how-it-works.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/website-pages/privacy-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/sell.html",
+      "destination": "/website-pages/sell.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms-of-service.html",
+      "destination": "/website-pages/terms-of-service.html",
+      "permanent": true
+    }
   ]
 }
