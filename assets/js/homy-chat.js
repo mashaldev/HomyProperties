@@ -1242,7 +1242,9 @@
     var act = AI_ACTIONS.indexOf(res.action) > -1 ? res.action : "none";
     var s = res.slots && typeof res.slots === "object" ? res.slots : {};
     var l = aiListing(s.property_id);
-    if (reply) say(reply, "", true);
+    /* navigate: navOffer() already says its own line, so skip the AI sentence to avoid a double reply */
+    var navTarget = act === "navigate" ? SITE.filter(function (x) { return x.id === s.page; })[0] : null;
+    if (reply && !navTarget) say(reply, "", true);
     /* projects have no listing to search, open or book here: visits are arranged by the team */
     if (project && !l && (act === "search" || act === "book" || act === "ask_property")) act = "agent";
     switch (act) {
