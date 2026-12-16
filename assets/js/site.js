@@ -9,15 +9,15 @@
     whatsappLabel:"+92 318 1118989"
   };
   var NAV=window.HOMY_NAV; /* menu links live in assets/js/nav.js */
-  var logo='<img src="assets/images/brand/logo.png" alt="Homy Properties - Connecting Dots">';
+  var logo='<img src="/assets/images/brand/logo.png" alt="Homy Properties - Connecting Dots">';
 
   var hd=document.getElementById("siteHeader");
   if(hd){
     var li=NAV.desktop(),ml=NAV.mobile();
     hd.className="sp-header";
-    hd.innerHTML='<div class="sp-bar"><a class="sp-logo" href="index.html" aria-label="Homy Properties home">'+logo+'</a>'+
+    hd.innerHTML='<div class="sp-bar"><a class="sp-logo" href="/" aria-label="Homy Properties home">'+logo+'</a>'+
       '<ul class="sp-links">'+li+'</ul>'+
-      '<div class="sp-side"><a class="sp-cta" href="contact.html">Let\u2019s Work Together!</a>'+
+      '<div class="sp-side"><a class="sp-cta" href="/website-pages/contact.html">Let\u2019s Work Together!</a>'+
       '<button class="sp-burger" id="spBurger" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button></div>'+
       '<nav class="sp-mnav" aria-label="Mobile menu">'+ml+'</nav></div>';
     var b=document.getElementById("spBurger");
@@ -43,11 +43,11 @@
     ft.className="hy-footer";ft.id="contact";
     ft.innerHTML=
     '<div class="hy-main">'+
-      '<div class="hy-brand"><a class="hy-logo" href="index.html" aria-label="Homy Properties home">'+logo+'</a>'+
+      '<div class="hy-brand"><a class="hy-logo" href="/" aria-label="Homy Properties home">'+logo+'</a>'+
       '<p class="hy-about">Connecting people with the right homes and commercial spaces across Islamabad, Rawalpindi and Lahore \u2014 with honest advice at every step.</p>'+
       '<div class="hy-social"><a href="'+s.youtube+'" target="_blank" rel="noopener" aria-label="YouTube">'+I.yt+'</a><a href="'+s.facebook+'" target="_blank" rel="noopener" aria-label="Facebook">'+I.fb+'</a><a href="'+s.instagram+'" target="_blank" rel="noopener" aria-label="Instagram">'+I.ig+'</a><a href="'+s.whatsapp+'" target="_blank" rel="noopener" aria-label="WhatsApp ('+SITE.whatsappLabel+')">'+I.wa+'</a></div></div>'+
-      '<div class="hy-col"><h4>Explore</h4><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="properties.html">Properties</a></li><li><a href="sell.html">Sell Your Property</a></li><li><a href="faq.html">FAQs</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>'+
-      '<div class="hy-col"><h4>Properties</h4><ul><li><a href="listings.html?type=residential">Residential</a></li><li><a href="listings.html?type=commercial">Commercial</a></li><li><a href="listings.html?type=rentals">Rentals</a></li><li><a href="pasban-business-centre.html">Pasban Business Centre</a></li><li><a href="business-square.html">Business Square</a></li><li><a href="business-square-floor-plan.html">Business Square Floor Plan</a></li></ul></div>'+
+      '<div class="hy-col"><h4>Explore</h4><ul><li><a href="/website-pages/how-it-works.html">How It Works</a></li><li><a href="/properties/properties.html">Properties</a></li><li><a href="/website-pages/sell.html">Sell Your Property</a></li><li><a href="/website-pages/faq.html">FAQs</a></li><li><a href="/website-pages/about.html">About Us</a></li><li><a href="/website-pages/contact.html">Contact Us</a></li></ul></div>'+
+      '<div class="hy-col"><h4>Properties</h4><ul><li><a href="/properties/listings.html?type=residential">Residential</a></li><li><a href="/properties/listings.html?type=commercial">Commercial</a></li><li><a href="/properties/listings.html?type=rentals">Rentals</a></li><li><a href="/properties/pasban/pasban-business-centre.html">Pasban Business Centre</a></li><li><a href="/properties/business-square/business-square.html">Business Square</a></li><li><a href="/properties/business-square/business-square-floor-plan.html">Business Square Floor Plan</a></li></ul></div>'+
       '<div class="hy-col hy-contact-col"><h4>Contact</h4><ul class="hy-contact">'+
         '<li>'+I.ph+'<span class="hy-lines">'+SITE.phones.slice(0,1).map(function(p){return '<a href="'+p.href+'">'+p.label+'</a>'}).join('')+'</span></li>'+
         '<li>'+I.ml+'<a href="mailto:'+SITE.email+'">'+SITE.email+'</a></li>'+
@@ -55,7 +55,7 @@
         '<li>'+I.clk+'<span class="hy-lines">'+SITE.hours.map(function(h){return '<span>'+h+'</span>'}).join('')+'</span></li></ul></div>'+
     '</div>'+
     '<div class="hy-bottom"><div class="hy-bottom-in"><span>\u00A9 '+new Date().getFullYear()+' Homy Properties. All rights reserved.</span>'+
-    '<nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a></nav></div></div>';
+    '<nav aria-label="Legal"><a href="/website-pages/privacy-policy.html">Privacy Policy</a><a href="/website-pages/terms-of-service.html">Terms of Service</a></nav></div></div>';
   }
   /* ---------- reusable inner-page hero ----------
      Usage: <div id="pageHero" data-eyebrow="LISTINGS" data-heading="..." data-description="..."></div>
