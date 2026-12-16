@@ -404,6 +404,13 @@
   var voice = { rec: null, listening: false, speak: false, lang: "en-US" };
   function hasUrdu(t) { return /[\u0600-\u06FF]/.test(t); }
   function stopSpeaking() { try { if (TTS) TTS.cancel(); } catch (e) {} if (reading) doneReading(reading); }
+  var FEMALE = /female|woman|uzma|gul\b|zira|aria|jenny|samantha|karen|moira|tessa|victoria|fiona|veena|heera|neerja|hazel|susan|sonia|libby|natasha|clara|michelle|ava\b|allison|serena|kate\b|google us english/i;
+  var MALE = /\bmale\b|david|mark\b|guy\b|ryan|george|daniel|alex\b|fred\b|asad|salman|ravi|prabhat|thomas|james|rishi|aaron|arthur/i;
+  /* best female voice for the language, else any voice that is not known to be male */
+  function pickVoice(vs, lang) {
+    var same = vs.filter(function (v) { return v.lang.replace("_", "-").toLowerCase().indexOf(lang) === 0; });
+    return same.filter(function (v) { return FEMALE.test(v.name); })[0] || same.filter(function (v) { return !MALE.test(v.name); })[0] || same[0] || null;
+  }
   function speakText(t, asked, done) {
     done = done || function () {};
     if (!TTS || !(asked || voice.speak) || typeof SpeechSynthesisUtterance === "undefined") return;
@@ -418,7 +425,9 @@
         for (var k = 0; k < vs.length; k++) { if (vs[k].lang.replace("_", "-").toLowerCase().indexOf("ur") === 0) { hasUrVoice = true; break; } }
         if (!hasUrVoice) { if (!voice.noUrNote) { voice.noUrNote = true; note("Your device has no Urdu voice, so I cannot read Urdu aloud. Replies stay in text."); } return done(); }
       }
-      for (var i = 0; i < vs.length; i++) { if (vs[i].lang.replace("_", "-").toLowerCase().indexOf(u.lang.slice(0, 2)) === 0) { u.voice = vs[i]; break; } }
+      var v = pickVoice(vs, u.lang.slice(0, 2));
+      if (v) u.voice = v;
+      u.pitch = v && FEMALE.test(v.name) ? 1.05 : 1.3;   /* unnamed or male voice: raise the pitch */
       TTS.speak(u);
     } catch (e) { done(); }
   }
@@ -828,6 +837,7 @@
     { id: "home", url: "index.html", k: /\bhome ?page\b|main page|go (back )?home|back (to )?home|start page/, en: "Home", ur: "ہوم", d: "Back to the start." }
   ];
   var NAV_VERB = /\b(go to|goto|open|take me|bring me|navigate|where('s| is| can i find| do i find)|how do i (get|find)|find (the|your)|link (to|for)|visit (the|your)|show me (the|your)|page|section|website|site)\b/;
+  var NAV_GO = /^\s*(?:(?:hey|hi|hello)\s+\w+[\s,]+)?(?:please\s+)?open\b|\b(?:can|could|will|would) you (?:please )?open\b|\bplease open\b|\bopen\b.*\bpage\b|\bpage\b.*\b(?:open|kholo|khol do)\b|\b(?:take me|go to|goto|bring me|navigate)\b/;
   var NAV_BARE = /^(the |your |a )?(faqs?|about( us)?|privacy( policy)?|terms( of service)?|how it works|sell( your property)?|floor ?plan|3 ?d floor ?plan|pasban( business centre)?|business square|listings?|home)\??$/;
   function L(en, ur) { return state.lang === "ur" ? ur : en; }
   function curPage() { return (location.pathname.split("/").pop() || "index.html").toLowerCase(); }
@@ -840,7 +850,7 @@
   function goPage(p) {
     say(L("Taking you to " + p.en + "…", "آپ کو " + p.ur + " پر لے جا رہی ہوں…"));
     try { sessionStorage.setItem("hc_nav", JSON.stringify({ id: p.id, lang: state.lang })); } catch (e) {}
-    setTimeout(function () { location.href = p.url; }, 700);
+    setTimeout(function () { location.href = p.url; }, voice.speak ? 2500 : 700);   /* let her finish the sentence */
   }
   function navOffer(p) {
     state.step = "idle";
@@ -1281,7 +1291,7 @@
     var t = text.toLowerCase();
     if (/install?ment|kist|kisht|payment plan/.test(t)) state.installment = true;
     if (/^((hi|hello|hey)\b|salam|assalam|aoa|slam)/.test(t) && t.length < 25 && state.step === "idle") { say("Assalam o Alaikum! How can I help you today?"); return menu(); }
-    if (state.step === "idle") { var ask = (state.focus && !/\b(page|website|site)\b/.test(t)) || (aiOn() && PROJECT.test(t) && /\b(where|located|location|map)\b/.test(t) && !WANTS_PAGE.test(t)); var nv = ask ? null : navMatch(t); if (nv) return navOffer(nv); if (/\b(sitemap|site map|explore|menu|all pages|what can i see|what do you have)\b/.test(t) && /\b(website|site|pages|explore|sitemap|site map)\b/.test(t)) return explore(); }
+    if (state.step === "idle") { var go = NAV_GO.test(t) && !/^\s*(how|where)\b/.test(t), ask = (state.focus && !go && !/\b(page|website|site)\b/.test(t)) || (aiOn() && PROJECT.test(t) && /\b(where|located|location|map)\b/.test(t) && !WANTS_PAGE.test(t)); var nv = ask ? null : navMatch(t); if (nv) return go && curPage() !== nv.url ? goPage(nv) : navOffer(nv); if (/\b(sitemap|site map|explore|menu|all pages|what can i see|what do you have)\b/.test(t) && /\b(website|site|pages|explore|sitemap|site map)\b/.test(t)) return explore(); }
     if (/\b(agent|human|call me|talk to|whatsapp|contact (me|us|you|an? agent|the team))\b/.test(t) && state.step !== "name" && state.step !== "phone") return agent();
 
     /* capture steps (name, phone, consent, confirm) and day/time are never interrupted */
