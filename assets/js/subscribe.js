@@ -31,7 +31,7 @@
     var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
     var box=document.createElement("div");
     box.className="hs";box.setAttribute("role","dialog");box.setAttribute("aria-label","Homy Properties updates");
-    box.innerHTML='<img src="assets/images/brand/logo.png" alt="Homy Properties"><div class="hs-body"></div>';
+    box.innerHTML='<img src="/assets/images/brand/logo.png" alt="Homy Properties"><div class="hs-body"></div>';
     document.body.appendChild(box);
     var body=box.querySelector(".hs-body");
     function close(){box.remove()}
