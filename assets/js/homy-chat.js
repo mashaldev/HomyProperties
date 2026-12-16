@@ -24,7 +24,7 @@
     AI_MAX_PER_SESSION: 30,                    /* AI replies per visitor per page session: protects your free quota */
     WHATSAPP: "https://wa.me/923181118989",
     PHONE: "+92 318 111 8989",
-    PRIVACY_URL: "privacy-policy.html",
+    PRIVACY_URL: "/website-pages/privacy-policy.html",
     OPEN_DAYS: [6, 0, 1, 2, 3, 4],             /* Sat-Thu; Friday (5) closed */
     SLOTS: ["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM"],
     /* budget chips for the guided search (client content: replace with the approved ranges) */
@@ -286,13 +286,13 @@
     ".hc-form{padding:14px 20px;gap:10px}.hc-in{padding:13px 20px}" +
     "@media (max-width:520px){.hc{right:10px;bottom:10px;left:10px;width:auto;max-width:none;height:min(540px,calc(100vh - 96px));height:min(540px,calc(100dvh - 96px));border-radius:16px}.hc-log{padding:16px 14px;gap:16px}.hc-m.bot,.hc-m.me{padding:14px 16px}.hc-row.me .hc-col{max-width:94%}.hc-form{padding:12px}}";
   /* Haya: the full-body looping video IS the chat launcher (transparent WebM; animated WebP on Safari/iOS; still poster for reduced motion) */
-  var FACE = "<img class='hc-face' src='assets/images/haya/homy-haya-face.png' alt='' width='80' height='80' decoding='async'>";
+  var FACE = "<img class='hc-face' src='/assets/images/haya/homy-haya-face.png' alt='' width='80' height='80' decoding='async'>";
   var MASCOT_VIDEO = (function () {
     var ua = navigator.userAgent || "", webkit = /iPad|iPhone|iPod/.test(ua) || (/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(ua));
     var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still) return "<img class='hc-vid' src='assets/images/haya/homy-haya-poster.png' alt='' width='150' height='225'>";
-    if (webkit) return "<img class='hc-vid' src='assets/images/haya/homy-haya-loop.webp' alt='' width='150' height='225'>";
-    return "<video class='hc-vid' src='assets/videos/haya/homy-haya-loop.webm' poster='assets/images/haya/homy-haya-poster.png' width='150' height='225' autoplay loop muted playsinline preload='auto' disablepictureinpicture tabindex='-1' aria-hidden='true'></video>";
+    if (still) return "<img class='hc-vid' src='/assets/images/haya/homy-haya-poster.png' alt='' width='150' height='225'>";
+    if (webkit) return "<img class='hc-vid' src='/assets/images/haya/homy-haya-loop.webp' alt='' width='150' height='225'>";
+    return "<video class='hc-vid' src='/assets/videos/haya/homy-haya-loop.webm' poster='/assets/images/haya/homy-haya-poster.png' width='150' height='225' autoplay loop muted playsinline preload='auto' disablepictureinpicture tabindex='-1' aria-hidden='true'></video>";
   })();
   css += ".hc-launch{width:150px;height:225px;right:12px;bottom:6px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;filter:drop-shadow(0 10px 12px rgba(11,27,58,.28));transition:transform .18s}" +
     ".hc-launch:hover{transform:translateY(-4px) scale(1.04);box-shadow:none}.hc-launch::after{display:none}" +
@@ -793,7 +793,7 @@
   function propInfo(l) {
     return { id: l.id, title: l.title, location: l.location, price: l.price, period: l.period || null, type: l.type, rental: isRental(l), status: status(l) };
   }
-  function pageUrl(l) { return "property.html?id=" + encodeURIComponent(l.id); }
+  function pageUrl(l) { return "/properties/property.html?id=" + encodeURIComponent(l.id); }
 
   /* the structured search: every filter is optional; only Available units are returned */
   function searchListings(c) {
@@ -850,7 +850,7 @@
   function goPage(p) {
     say(L("Taking you to " + p.en + "…", "آپ کو " + p.ur + " پر لے جا رہی ہوں…"));
     try { sessionStorage.setItem("hc_nav", JSON.stringify({ id: p.id, lang: state.lang })); } catch (e) {}
-    setTimeout(function () { location.href = p.url; }, voice.speak ? 2500 : 700);   /* let her finish the sentence */
+    setTimeout(function () { location.href = (window.HOMY_NAV && HOMY_NAV.url ? HOMY_NAV.url(p.url) : p.url); }, voice.speak ? 2500 : 700);   /* let her finish the sentence */
   }
   function navOffer(p) {
     state.step = "idle";
@@ -982,14 +982,14 @@
   function showResults(found, intro) {
     if (!found.length) {
       say(SCRIPT.noMatch);
-      chips([{ label: "Save my search", go: function () { startCapture("lead_captured"); } }, { label: "Browse all listings", go: function () { location.href = "listings.html"; } }, { label: "Talk to an agent", go: agent }]);
+      chips([{ label: "Save my search", go: function () { startCapture("lead_captured"); } }, { label: "Browse all listings", go: function () { location.href = "/properties/listings.html"; } }, { label: "Talk to an agent", go: agent }]);
       return;
     }
     say(intro || "Here is what I found:");
     var top = found.slice(0, 3);
     top.forEach(card);
     chips(top.map(function (l) { return { label: "Ask or book: " + l.title, go: function () { focusOn(l); } }; })
-      .concat([{ label: "Save this search", go: function () { startCapture("lead_captured"); } }, { label: "See all listings", go: function () { location.href = "listings.html"; } }]));
+      .concat([{ label: "Save this search", go: function () { startCapture("lead_captured"); } }, { label: "See all listings", go: function () { location.href = "/properties/listings.html"; } }]));
   }
 
   /* ---- property questions ---- */
