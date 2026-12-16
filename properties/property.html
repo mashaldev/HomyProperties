@@ -166,6 +166,15 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
   var id=new URLSearchParams(location.search).get("id"),idx=-1;
   HOMY_LISTINGS.forEach(function(l,i){if(l.id===id)idx=i});
 
+  if(idx<0&&window.HOMY_LIVE_PENDING&&id){
+    root.innerHTML='<div class="pd-empty"><h1>Loading property...</h1></div>';
+    addEventListener("homy:listings",function(){
+      var k="homy:pd-retry";
+      if(HOMY_LISTINGS.some(function(l){return l.id===id})&&sessionStorage.getItem(k)!==id){try{sessionStorage.setItem(k,id)}catch(e){}location.reload()}
+      else root.innerHTML='<div class="pd-empty"><h1>Property not found</h1><p>This property may have been sold or removed. Browse our current listings to find another one.</p><a class="pd-btn" href="listings.html">Back to listings</a></div>';
+    });
+    return;
+  }
   if(idx<0){
     document.title="Property not found | Homy Properties";
     root.innerHTML='<div class="pd-empty"><h1>Property not found</h1><p>This property may have been sold or removed. Browse our current listings to find another one.</p><a class="pd-btn" href="listings.html">Back to listings</a></div>';
