@@ -167,8 +167,8 @@
       cities.forEach(function (c) { if (t.indexOf(c) > -1 && hay.indexOf(c) > -1) s += 2; });
       if (budget && l.price > budget && !ignoreBudget) return { l: l, s: -1 };
       if (wantRent !== isRental(l)) return { l: l, s: -1 };
-      if (/\b(ghar|house|home|residential|apartment|flat|villa|bed|marla)\b/.test(t) && l.type === "commercial") return { l: l, s: -1 };
-      if (/\b(commercial|office|shop|showroom|retail)\b/.test(t) && l.type === "residential") return { l: l, s: -1 };
+      if (/\b(ghar|houses?|homes?|residential|apartments?|flats?|villas?|beds?|marla)\b/.test(t) && l.type === "commercial") return { l: l, s: -1 };
+      if (/\b(commercial|offices?|shops?|showrooms?|retail)\b/.test(t) && l.type === "residential") return { l: l, s: -1 };
       return { l: l, s: s };
     }).filter(function (x) { return x.s > 0; })
       .sort(function (a, b) { return b.s - a.s; })
@@ -664,7 +664,7 @@
 
   /* ---------- answers about one listing (uses its features / nearby fields) ---------- */
   var NEAR = [
-    ["school", /school|skool|college|university/, "a school"], ["park", /park/, "a park"], ["hospital", /hospital|clinic|doctor/, "a hospital"],
+    ["school", /school|skool|college|university/, "a school"], ["park", /\bparks?\b/, "a park"], ["hospital", /hospital|clinic|doctor/, "a hospital"],
     ["market", /market|mall|shopping|bazaar|bazar/, "a market"], ["mosque", /mosque|masjid/, "a mosque"], ["mainroad", /main ?road|highway|motorway|\broad\b/, "the main road"]
   ];
   var FEAT = [
@@ -674,8 +674,11 @@
     [/basement/, /basement/i, "a basement"], [/servant|quarter/, /servant/i, "servant quarters"], [/theat?re|cinema/, /theat/i, "a home theatre"],
     [/parking|garage|porch/, /parking|porch/i, "parking"], [/\bac\b|air ?condition/, /\bAC\b|air/i, "air conditioning"]
   ];
+  /* "car park", "where can I park", "gari park karni" are about parking, not a park nearby */
+  var PARKING_VERB = /\bcar[\s-]?park\b|\b(?:can|to|i|we|you|where|car|cars|gari|gaari|bike) park\b(?!\s+(?:near|nearby|close|around))|\bpark (?:my|our|your|the|a) (?:car|cars|vehicle|bike|gari|gaari)\b|\bpark (?:karn[aei]|kar sak)/g;
   function answerAbout(l, t) {
     var out = [], i;
+    t = t.replace(PARKING_VERB, " parking ");
     for (i = 0; i < NEAR.length; i++) {
       if (NEAR[i][1].test(t)) {
         var m = l.nearby && l.nearby[NEAR[i][0]];
@@ -706,7 +709,7 @@
     if (/bed(room)?s?\b|kamr/.test(t) && l.beds && asking) out.push(l.title + " has " + l.beds + " bedrooms" + (l.baths ? " and " + l.baths + " bathrooms." : "."));
     else if (/bath|washroom/.test(t) && l.baths && asking) out.push("It has " + l.baths + " bathrooms.");
     if (asking && /\b(size|area|sq ?ft|marla|kanal|square)\b/.test(t)) out.push("The area is " + l.area + ".");
-    if (asking && /where|location|address|kahan|located/.test(t)) out.push("It is in " + l.location + ".");
+    if (asking && /where|location|address|kahan|located/.test(t) && !(/ parking /.test(t) && out.length)) out.push("It is in " + l.location + ".");
     return out.length ? out.join("\n") : null;
   }
 
@@ -736,7 +739,7 @@
     }).sort(function (x, y) { return x.price - y.price; });
   }
   function searchFromText(t) {
-    var type = /\b(commercial|office|shop|showroom|retail)\b/.test(t) ? "commercial" : /\b(residential|ghar|house|home|apartment|flat|villa|bed|marla)\b/.test(t) ? "residential" : null, area = null;
+    var type = /\b(commercial|offices?|shops?|showrooms?|retail)\b/.test(t) ? "commercial" : /\b(residential|ghar|houses?|homes?|apartments?|flats?|villas?|beds?|marla)\b/.test(t) ? "residential" : null, area = null;
     CITIES.forEach(function (c) { if (t.indexOf(c.k) > -1) area = c.v; });
     return { rent: /\b(rent|rental|kiraya|kiray)\b/.test(t), type: type, budget: parseBudget(t), area: area };
   }
@@ -867,7 +870,7 @@
 
   /* ---- guided budget search ---- */
   function startSearch() {
-    state.search = {}; state.step = "intent";
+    state.topic = null; state.search = {}; state.step = "intent";
     say("Let's find your property. Are you looking to buy or rent?");
     chips([{ label: "Buy", go: function () { setIntent(false); } }, { label: "Rent", go: function () { setIntent(true); } }]);
   }
@@ -931,7 +934,7 @@
     propertyChips(focusOn);
   }
   function focusOn(l) {
-    state.focus = l; state.step = "idle";
+    state.topic = null; state.focus = l; state.step = "idle";
     card(l);
     if (!isAvail(l)) say("This property is currently " + status(l) + ". You can still ask about it, but I can't book a visit for it.");
     else say("Ask me anything about it, for example \"Is it near a school?\" or \"What features does it have?\"");
@@ -968,7 +971,7 @@
 
   /* ---- booking ---- */
   function startBooking(prefilled) {
-    state.lead = {}; state.flow = "viewing_booked";
+    state.topic = null; state.lead = {}; state.flow = "viewing_booked";
     if (prefilled && prefilled.id) return pickProperty(prefilled);
     state.step = "property";
     say("Which property would you like to see? Pick one or type its name or area.");
@@ -1150,7 +1153,7 @@
       body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined
     }).then(function (r) { clearTimeout(to); if (!r.ok) throw new Error("http " + r.status); return r.json(); });
   }
-  function askAI(text) {
+  function askAI(text, project) {
     state.aiCount++;
     var w = wait();
     postAI({
@@ -1159,17 +1162,19 @@
       history: state.history.slice(-4).map(scrub),
       installment: !!state.installment,
       listings: aiListings()
-    }).then(function (res) { w.done(); applyAI(res); },
+    }).then(function (res) { w.done(); applyAI(res, project); },
             function () { w.done(); say("Sorry, I could not process that just now."); agent(); });
   }
   function aiListing(id) { return id ? listings().filter(function (x) { return x.id === String(id); })[0] || null : null; }
-  function applyAI(res) {
+  function applyAI(res, project) {
     res = res && typeof res === "object" ? res : {};
     var reply = typeof res.reply === "string" ? res.reply.trim().slice(0, 700) : "";
     var act = AI_ACTIONS.indexOf(res.action) > -1 ? res.action : "none";
     var s = res.slots && typeof res.slots === "object" ? res.slots : {};
     var l = aiListing(s.property_id);
     if (reply) say(reply, "", true);
+    /* projects have no listing to search, open or book here: visits are arranged by the team */
+    if (project && !l && (act === "search" || act === "book" || act === "ask_property")) act = "agent";
     switch (act) {
       case "search":
         var b = +s.budget, bd = +s.beds;
@@ -1192,12 +1197,45 @@
     if (state.focus) askChips(state.focus); else menu();
   }
 
+  /* Pasban / Business Square are projects, not rows in HOMY_LISTINGS: the listing matcher must not answer for them */
+  var PROJECT = /pa+sba+n|\bpbc\b|business (square|centre|center)|\bbsq\b|\u067e\u0627\u0633\u0628\u0627\u0646|\u0628\u0632\u0646\u0633\s*(\u0627?\u0633\u06a9\u0648[\u0627\u0626]*\u0631|\u0633\u06cc\u0646\u0679\u0631)/i;
+  var WANTS_PAGE = /\b(page|website|open|take me|go ?to|show me|link|section)\b/;
+  /* questions about Homy itself or how deals work */
+  var GENERAL = /\b(homy|your (office|company|team|fees?|charges?)|service charges?|commission|fees?|documents?|paperwork|cnic|receipt|transfer|possession|install?ments?|payment plan|kist|kisht)\b/;
+  var PLACE = /\b(islamabad|rawalpindi|lahore|bahria|dha|gulberg|blue area|main boulevard|enclave)\b/;
+  var SEEKING = /\b(rent|rental|kiraya|kiray|buy|sale|purchase|show|find|looking|need|want|available|chahiye|dikhao)\b/;
+  /* the visitor is looking through the listings (place, budget, size or "show me / for rent") */
+  function newSearch(t) { return !!parseBudget(t) || PLACE.test(t) || SEEKING.test(t) || /\d\s*-?\s*(bed|marla|kanal)/.test(t); }
+  /* enough to trust the listing matcher: a search, a property type, or a listing's own title */
+  function aboutListings(t) {
+    return newSearch(t) || /\b(apartments?|flats?|houses?|home|ghar|villas?|offices?|shops?|showrooms?|retail|commercial|residential|property|properties)\b/.test(t) ||
+      listings().some(function (l) { return t.indexOf(l.title.toLowerCase()) > -1; });
+  }
+  function aiOn() { return !!CONFIG.AI_WEBHOOK && state.aiCount < CONFIG.AI_MAX_PER_SESSION; }
+  function sendToAI(text, project) {
+    state.step = "idle"; state.focus = null; state.lead = {}; state.flow = null;
+    return askAI(state.raw != null ? state.raw : text, project);
+  }
+
   function handle(text) {
     var t = text.toLowerCase();
     if (/install?ment|kist|kisht|payment plan/.test(t)) state.installment = true;
     if (/^((hi|hello|hey)\b|salam|assalam|aoa|slam)/.test(t) && t.length < 25 && state.step === "idle") { say("Assalam o Alaikum! How can I help you today?"); return menu(); }
     if (state.step === "idle") { var nv = (state.focus && !/\b(page|website|site)\b/.test(t)) ? null : navMatch(t); if (nv) return navOffer(nv); if (/\b(sitemap|site map|explore|menu|all pages|what can i see|what do you have)\b/.test(t) && /\b(website|site|pages|explore|sitemap|site map)\b/.test(t)) return explore(); }
     if (/\b(agent|human|call me|talk to|whatsapp|contact (me|us|you|an? agent|the team))\b/.test(t) && state.step !== "name" && state.step !== "phone") return agent();
+
+    /* capture steps (name, phone, consent, confirm) and day/time are never interrupted */
+    if (/^(idle|property|askprop|intent|type|budget|area)$/.test(state.step)) {
+      var named = PROJECT.test(t) || PROJECT.test(state.raw || "");
+      var followUp = state.topic && state.step === "idle" && !newSearch(t);
+      if (named || followUp) {
+        state.topic = "project";
+        if (aiOn()) return sendToAI(text, true);
+        var pid = /pa+sba+n|\u067e\u0627\u0633\u0628\u0627\u0646/i.test(t + " " + (state.raw || "")) ? "pasban" : "bsq";
+        return navOffer(SITE.filter(function (x) { return x.id === pid; })[0]);
+      }
+      state.topic = null;
+    }
 
     switch (state.step) {
       case "property":
@@ -1263,12 +1301,14 @@
 
     /* idle */
     var wantsView = /\b(view|viewing|visit|see|book|appointment|dekh|dekhna|dikhao|dikhana|mulaqat)\b/.test(t);
+    if (state.focus && newSearch(t) && /\b(show|find|looking|any|other|another|do you have|chahiye|dikhao)\b/.test(t)) state.focus = null;
     if (state.focus) {
       if (wantsView) return startBooking(state.focus);
       var a = answerAbout(state.focus, t);
       if (a) { say(a); return askChips(state.focus); }
     }
     var found = matchListings(t), every = matchListings(t, false, true);
+    if (!wantsView && aiOn() && (GENERAL.test(t) || (QWORDS.test(t) && !aboutListings(t)))) return sendToAI(text, false);
     if (every.length && !isAvail(every[0]) && (!found.length || every[0].id !== found[0].id) && !wantsView) return unavailable(every[0]);
     if (wantsView) {
       if (every.length === 1) return startBooking(every[0]);
