@@ -1264,7 +1264,11 @@
         return pg ? navOffer(pg) : menu();
     }
     if (!reply) say(SCRIPT.notSure);
-    if (state.focus) askChips(state.focus); else menu();
+    chips([
+      { label: L("Ask another question", "ایک اور سوال پوچھیں"), go: function () { el.input.focus(); } },
+      { label: "Talk to an agent", go: agent },
+      { label: L("Main menu", "مین مینو"), go: menu }
+    ]);
   }
 
   /* Pasban / Business Square are projects, not rows in HOMY_LISTINGS: the listing matcher must not answer for them */
