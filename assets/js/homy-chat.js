@@ -18,6 +18,10 @@
   "use strict";
   var CONFIG = {
     WEBHOOK: window.HOMY_CHAT_WEBHOOK || "https://miral.app.n8n.cloud/webhook/homy-leads-v2",   /* e.g. "https://YOUR-N8N/webhook/homy-chat" */
+    /* AI layer (Gemini via n8n). Paste the Production URL of the "Haya AI" workflow, or set window.HOMY_CHAT_AI_WEBHOOK.
+       Empty = AI off, Haya behaves exactly as before. */
+    AI_WEBHOOK: window.HOMY_CHAT_AI_WEBHOOK || "https://poision.app.n8n.cloud/webhook/haya-ai",
+    AI_MAX_PER_SESSION: 30,                    /* AI replies per visitor per page session: protects your free quota */
     WHATSAPP: "https://wa.me/923181118989",
     PHONE: "+92 318 111 8989",
     PRIVACY_URL: "privacy-policy.html",
@@ -518,7 +522,7 @@
     }
   }
   var lastChipItems = null;
-  var el = {}, state = { lang: "en", step: "idle", lead: {}, open: false, greeted: false, busy: false, focus: null, search: null, known: {}, history: [], installment: false, flow: null };
+  var el = {}, state = { lang: "en", step: "idle", lead: {}, open: false, greeted: false, busy: false, focus: null, search: null, known: {}, history: [], installment: false, flow: null, aiCount: 0 };
 
   function make(tag, cls, text) {
     var n = document.createElement(tag);
@@ -726,6 +730,7 @@
       if (c.rent != null && c.rent !== isRental(l)) return false;
       if (c.type && l.type !== c.type) return false;
       if (c.budget && l.price > c.budget) return false;
+      if (c.beds && l.beds !== c.beds) return false;
       if (a && l.location.toLowerCase().indexOf(a) < 0) return false;
       return true;
     }).sort(function (x, y) { return x.price - y.price; });
@@ -1123,12 +1128,76 @@
     });
   }
 
+  /* ---------- AI layer ----------
+     Rules run first (STOP, booking steps, navigation, listing search). Only text they cannot place comes here.
+     The AI answers from the data we send and may only ASK the widget to do one of a few safe things (search, open a
+     property, start booking, hand off, navigate). It never writes to the CRM: booking, consent and lead capture
+     stay in the rule-based flows above. Phone numbers are stripped from anything sent. */
+  var AI_ACTIONS = ["none", "search", "book", "ask_property", "agent", "navigate"];
+  function scrub(x) { return String(x == null ? "" : x).replace(/\+?\d[\d\s\-().]{7,}\d/g, "[number]").slice(0, 500); }
+  function aiListings() {
+    return listings().slice(0, 40).map(function (l) {
+      return { id: l.id, title: l.title, location: l.location, price: l.price, period: l.period || null, type: l.type, rental: isRental(l), status: status(l),
+        beds: l.beds || null, baths: l.baths || null, area: l.area || null, floor: l.floor || null, parking: l.parking || null,
+        features: (l.features || []).slice(0, 10), nearby: l.nearby || null };
+    });
+  }
+  function postAI(payload) {
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var to = setTimeout(function () { ctl && ctl.abort(); }, 20000);
+    return fetch(CONFIG.AI_WEBHOOK, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { clearTimeout(to); if (!r.ok) throw new Error("http " + r.status); return r.json(); });
+  }
+  function askAI(text) {
+    state.aiCount++;
+    var w = wait();
+    postAI({
+      text: scrub(text), lang: state.lang, page: location.pathname, step: state.step,
+      focus_id: state.focus ? state.focus.id : null,
+      history: state.history.slice(-4).map(scrub),
+      installment: !!state.installment,
+      listings: aiListings()
+    }).then(function (res) { w.done(); applyAI(res); },
+            function () { w.done(); say("Sorry, I could not process that just now."); agent(); });
+  }
+  function aiListing(id) { return id ? listings().filter(function (x) { return x.id === String(id); })[0] || null : null; }
+  function applyAI(res) {
+    res = res && typeof res === "object" ? res : {};
+    var reply = typeof res.reply === "string" ? res.reply.trim().slice(0, 700) : "";
+    var act = AI_ACTIONS.indexOf(res.action) > -1 ? res.action : "none";
+    var s = res.slots && typeof res.slots === "object" ? res.slots : {};
+    var l = aiListing(s.property_id);
+    if (reply) say(reply, "", true);
+    switch (act) {
+      case "search":
+        var b = +s.budget, bd = +s.beds;
+        state.search = {
+          rent: typeof s.rent === "boolean" ? s.rent : false,
+          type: s.type === "commercial" || s.type === "residential" ? s.type : null,
+          budget: isFinite(b) && b > 0 ? b : null,
+          beds: isFinite(bd) && bd > 0 && bd < 12 ? bd : null,
+          area: typeof s.area === "string" && s.area.trim() ? s.area.trim().slice(0, 40) : null
+        };
+        return runSearch();
+      case "book": return l ? startBooking(l) : startBooking();
+      case "ask_property": return l ? focusOn(l) : startAsk();
+      case "agent": return agent();
+      case "navigate":
+        var pg = SITE.filter(function (x) { return x.id === s.page; })[0];
+        return pg ? navOffer(pg) : menu();
+    }
+    if (!reply) say(SCRIPT.notSure);
+    if (state.focus) askChips(state.focus); else menu();
+  }
+
   function handle(text) {
     var t = text.toLowerCase();
     if (/install?ment|kist|kisht|payment plan/.test(t)) state.installment = true;
-    if (/^(hi|hello|hey|salam|assalam|aoa|slam)/.test(t) && t.length < 25 && state.step === "idle") { say("Assalam o Alaikum! How can I help you today?"); return menu(); }
+    if (/^((hi|hello|hey)\b|salam|assalam|aoa|slam)/.test(t) && t.length < 25 && state.step === "idle") { say("Assalam o Alaikum! How can I help you today?"); return menu(); }
     if (state.step === "idle") { var nv = (state.focus && !/\b(page|website|site)\b/.test(t)) ? null : navMatch(t); if (nv) return navOffer(nv); if (/\b(sitemap|site map|explore|menu|all pages|what can i see|what do you have)\b/.test(t) && /\b(website|site|pages|explore|sitemap|site map)\b/.test(t)) return explore(); }
-    if (/\b(agent|human|call me|talk to|whatsapp|contact)\b/.test(t) && state.step !== "name" && state.step !== "phone") return agent();
+    if (/\b(agent|human|call me|talk to|whatsapp|contact (me|us|you|an? agent|the team))\b/.test(t) && state.step !== "name" && state.step !== "phone") return agent();
 
     switch (state.step) {
       case "property":
@@ -1223,13 +1292,16 @@
       return chips(near.map(function (l) { return { label: "Ask or book: " + l.title, go: function () { focusOn(l); } }; }).concat([{ label: "Save my search", go: function () { startCapture("lead_captured"); } }, { label: "Talk to an agent", go: agent }]));
     }
 
-    if (CONFIG.WEBHOOK) {
+    /* nothing in the rules understood this: hand it to the AI layer (if configured), else the old n8n "message" event */
+    if (CONFIG.AI_WEBHOOK && state.aiCount < CONFIG.AI_MAX_PER_SESSION) return askAI(state.raw != null ? state.raw : text);
+    if (CONFIG.WEBHOOK && !CONFIG.AI_WEBHOOK) {
       var w = wait();
       post({ event: "message", text: text, context: { page: location.pathname, step: state.step, property: state.focus || null } }).then(function (res) {
         w.done(); say((res && res.reply) || SCRIPT.notSure, "", true); menu();
       }, function () { w.done(); say("Sorry, I could not reach our system just now.", "", true); agent(); });
       return;
     }
+    if (CONFIG.AI_WEBHOOK) { say(SCRIPT.notSure); return agent(); }
     say(SCRIPT.fallback);
     menu();
   }
