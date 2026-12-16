@@ -291,6 +291,14 @@
   if(c){[].slice.call(fCity.options).forEach(function(o){if(o.value.toLowerCase()===c.toLowerCase())fCity.value=o.value})}
   if(u.get("saved"))setPurpose("saved");
   render();
+  /* properties added in the POS arrive a moment after the page opens */
+  addEventListener("homy:listings",function(e){
+    if(!e.detail.changed)return;
+    byId={};HOMY_LISTINGS.forEach(function(l){byId[l.id]=l});
+    var have=[].slice.call(fCity.options).map(function(o){return o.value||o.text});
+    HOMY_LISTINGS.forEach(function(l){var c=city(l);if(c&&have.indexOf(c)<0){have.push(c);var o=document.createElement("option");o.textContent=c;fCity.appendChild(o)}});
+    render();
+  });
 })();
 </script>
 <script src="assets/js/homy-send.js"></script>
