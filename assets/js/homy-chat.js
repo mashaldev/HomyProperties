@@ -1144,7 +1144,7 @@
   }
   function postAI(payload) {
     var ctl = ("AbortController" in window) ? new AbortController() : null;
-    var to = setTimeout(function () { ctl && ctl.abort(); }, 20000);
+    var to = setTimeout(function () { ctl && ctl.abort(); }, 45000);
     return fetch(CONFIG.AI_WEBHOOK, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined
