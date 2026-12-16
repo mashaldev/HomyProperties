@@ -154,7 +154,7 @@ button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
 .offscr .cr{animation-play-state:paused}.offscr .plan{transition:none!important}.lite .cr{display:none}
 .lite .tr3{display:none}
 
-/* ---- embedded inside business-square.html (iframe with ?embed) ---- */
+/* ---- embedded inside /properties/business-square/business-square.html (iframe with ?embed) ---- */
 .emb,.emb body{background:transparent}
 .emb .wrap{padding:0;max-width:none}
 .emb .eyebrow,.emb h1,.emb .sub{display:none}
@@ -220,7 +220,7 @@ button.pgback{background:none!important;box-shadow:none!important;color:inherit;
 </style>
 <script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add('emb')</script>
 </head><body>
-<div class="top"><a href="index.html" aria-label="Homy Properties"><img src="assets/images/brand/logo.png" alt="Homy Properties" onerror="this.style.display='none'"></a><a class="call" href="tel:+923181118989">Call 0318 111 8989</a></div>
+<div class="top"><a href="/" aria-label="Homy Properties"><img src="/assets/images/brand/logo.png" alt="Homy Properties" onerror="this.style.display='none'"></a><a class="call" href="tel:+923181118989">Call 0318 111 8989</a></div>
 <div class="wrap">
 <div class="eyebrow">Business Square · Interactive floor plan</div>
 <div class="hrow"><button type="button" class="pgback" id="pgBack" aria-label="Go back" title="Back"><svg viewBox="0 0 62 34" aria-hidden="true"><path d="M60 17H3M18 2L3 17L18 32"/></svg></button><h1>Explore Business Square in 3D</h1></div>
@@ -248,9 +248,9 @@ button.pgback{background:none!important;box-shadow:none!important;color:inherit;
 </div>
 </div>
 </div>
-<script src="assets/js/business-square-units.js"></script>
-<script src="assets/js/unit-status.js"></script>
-<script src="assets/js/homy-send.js"></script>
+<script src="/assets/js/business-square-units.js"></script>
+<script src="/assets/js/unit-status.js"></script>
+<script src="/assets/js/homy-send.js"></script>
 <script>
 var LOWP=!!((navigator.connection&&navigator.connection.saveData)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.deviceMemory&&navigator.deviceMemory<=2));
 var SMALL=!!(window.matchMedia&&(matchMedia('(max-width:900px)').matches||matchMedia('(pointer:coarse)').matches)||LOWP);
@@ -315,7 +315,7 @@ var KITS=[[13.9,0.4,2,3.5],[9.7,22.5,7.4,1.9],[4.9,33.1,1.8,5.4],[0.4,38.9,9.1,1
 var BALS=[[0,52.6,5.2,5.4],[17.2,52.6,5.7,5.4,1]];
 var floor=3,sel=null,view='top',lv=.52,hov=null,layer='',rx=0,rz=0,moved=0,kon=1,foc=0,zm=1,NORTH=0,season=1,hr=12,ori=0;
 var $=function(i){return document.getElementById(i)},plan=$('plan'),stage=$('stage');
-/* Prices, sold units and the WhatsApp number come from assets/js/business-square-units.js (the same file the page's payment table uses). */
+/* Prices, sold units and the WhatsApp number come from /assets/js/business-square-units.js (the same file the page's payment table uses). */
 var BSF=window.BS_FLOORS||{},WA=window.BS_WA||'923170701616',EMB=/[?&]embed/.test(location.search);
 function rowOf(id){var f=BSF[Math.floor(id/100)];return f&&f.units[id%100-1]}
 function stat(id){var r=rowOf(id);if(r&&!r[3])return 'sold';return (window.BS_RESERVED||[]).indexOf(id)>-1?'reserved':'available'}
@@ -667,7 +667,7 @@ if(SMALL)plan.classList.add('lite');
 if(window.IntersectionObserver){new IntersectionObserver(function(es){document.documentElement.classList.toggle('offscr',!es[es.length-1].isIntersecting)},{rootMargin:'80px'}).observe(document.getElementById('stage'))}
 var scb=document.querySelector('[data-sc]');if(scb)scb.classList.toggle('on',!!sur);
 build();plan.classList.add('anim');apply();note();
-/* statuses set in the POS replace the ones in assets/js/business-square-units.js */
+/* statuses set in the POS replace the ones in /assets/js/business-square-units.js */
 homyUnits(function(m){
  var res=[];
  [2,3].forEach(function(f){((BSF[f]||{}).units||[]).forEach(function(r,i){
@@ -687,5 +687,5 @@ homyUnits(function(m){
  if(/[?&]embed/.test(location.search)||/(^#|&)(v|shop)=/.test(location.hash)||!ok||history.length<2)return;
  b.classList.add('on');
  b.addEventListener('click',function(){history.back()})})();
-</script><script src="assets/js/subscribe.js" defer></script>
+</script><script src="/assets/js/subscribe.js" defer></script>
 </body></html>
