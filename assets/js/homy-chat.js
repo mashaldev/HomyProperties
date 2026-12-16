@@ -319,11 +319,21 @@
     ".hc.ur .hc-m,.hc.ur .hc-chip{overflow-wrap:break-word}.hc.ur .hc-m.bot,.hc.ur .hc-m.me{padding:14px 20px}" +
     ".hc.ur .hc-ts{direction:ltr;unicode-bidi:isolate}" +
     "@media (max-width:520px){.hc-row.me .hc-col,.hc-col{max-width:calc(100% - 44px)}.hc-uav{width:32px;height:32px}.hc-send .hc-sic{display:none}}";
+  /* composer: text on top, voice + send buttons underneath */
+  css += ".hc-form{display:block;padding:10px 14px 14px;border-top:0;background:#fff}" +
+    ".hc-box{display:flex;flex-direction:column;gap:6px;border:1px solid #d5dce7;border-radius:20px;padding:6px 10px 10px;background:#fff;box-shadow:0 2px 10px rgba(11,27,58,.07);cursor:text;transition:border-color .15s,box-shadow .15s}" +
+    ".hc-box:focus-within{border-color:var(--b);box-shadow:0 0 0 3px rgba(30,95,168,.14)}" +
+    ".hc-box .hc-in{flex:none;width:100%;box-sizing:border-box;border:0;border-radius:0;padding:10px 8px;background:none;font-family:inherit;font-size:16px}.hc-box .hc-in:focus{box-shadow:none}" +
+    ".hc-tools{display:flex;justify-content:flex-end;align-items:center;gap:8px}" +
+    ".hc-box .hc-mic,.hc-box .hc-send{flex:none;width:38px;height:38px;padding:0;display:grid;place-items:center;border:0;border-radius:11px;transition:background .15s,color .15s}" +
+    ".hc-box .hc-mic{background:none;color:var(--grey);cursor:pointer}.hc-box .hc-mic:hover{background:var(--grey-bg);color:var(--b)}.hc-box .hc-mic.on{background:#e5484d;color:#fff}" +
+    ".hc-box .hc-send{background:var(--b);color:#fff;cursor:pointer}.hc-box .hc-send:hover{background:var(--b-dark)}" +
+    ".hc-box .hc-send:disabled{background:#d8dee7;color:#fff;cursor:default}";
   var GLOBE_SVG = "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/></svg>";
-  var SEND_SVG = "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 2L11 13\"/><path d=\"M22 2l-7 20-4-9-9-4 20-7z\"/></svg>";
+  var SEND_SVG = "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 19V5M6 11l6-6 6 6\"/></svg>";
   var USER_SVG = "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\"/></svg>";
   var ICON = "<svg class='hc-ic' viewBox='240 255 1120 1090' aria-hidden='true' focusable='false'><path d='M1057 330a51 51 0 0 1 102 0V520H1057Z' fill='#083358'/><g class='hc-smoke'><circle class='hc-sm hc-sm1' cx='1108' cy='318' r='38'/><circle class='hc-sm hc-sm2' cx='1108' cy='318' r='38'/><circle class='hc-sm hc-sm3' cx='1108' cy='318' r='38'/></g><path d='M305 672L800 339L1295 672' fill='none' stroke='#083358' stroke-width='112' stroke-linecap='round' stroke-linejoin='round'/><path d='M755 502Q800 470 845 502L1205 745Q1240 770 1240 815L1240 1255Q1240 1330 1170 1330L430 1330Q360 1330 360 1255L360 815Q360 770 395 745Z' fill='#3FA4F8'/><g class='hc-eyes' fill='#083358'><g class='hc-look'><path d='M560 885C560 858 580 837 607 837C634 837 654 858 654 885C654 895 647 895 640 892C628 886 618 880 607 880C596 880 586 886 574 892C567 895 560 895 560 885Z'/><path transform='translate(437 8)' d='M560 885C560 858 580 837 607 837C634 837 654 858 654 885C654 895 647 895 640 892C628 886 618 880 607 880C596 880 586 886 574 892C567 895 560 895 560 885Z'/></g></g><path d='M752 980C752 958 790 947 835 947C880 947 919 958 919 980C919 1030 880 1066 835 1066C790 1066 752 1030 752 980Z' fill='#083358'/></svg>";
-  var MIC_SVG = "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg>";
+  var MIC_SVG = "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 10v4\"/></svg>";
   var SPK_SVG = "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\"/><path class=\"hc-w\" d=\"M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/><path class=\"hc-sl\" d=\"M17 9l5 6M22 9l-5 6\"/></svg>";
 
   function stamp() {
@@ -377,7 +387,7 @@
     r.onresult = function (ev) {
       var t = "";
       for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript;
-      el.input.value = t;
+      el.input.value = t; syncSend();
       if (ev.results[ev.results.length - 1].isFinal) finalText = t;
     };
     r.onerror = function (ev) {
@@ -497,7 +507,7 @@
     if (!el.box) return;
     if (ur) { el.box.classList.add("ur"); loadUrduFont(); } else el.box.classList.remove("ur");
     el.input.placeholder = ph();
-    el.sendLbl.textContent = ur ? "\u0628\u06be\u06cc\u062c\u06cc\u06ba" : "Send";
+    el.send.title = ur ? "\u0628\u06be\u06cc\u062c\u06cc\u06ba" : "Send"; el.send.setAttribute("aria-label", el.send.title);
     el.sub.textContent = ur ? "\u0622\u067e \u06a9\u06cc \u06c1\u0648\u0645\u06cc \u0627\u06d2 \u0622\u0626\u06cc \u0627\u0633\u0633\u0679\u0646\u0679" : "Your Homy AI Assistant";
     el.btn.setAttribute("aria-label", ur ? "\u062d\u06cc\u0627 \u0633\u06d2 \u0686\u06cc\u0679 \u06a9\u0631\u06cc\u06ba" : "Chat with Haya");
     var ml = ur ? "\u0628\u0648\u0644 \u06a9\u0631 \u067e\u06cc\u063a\u0627\u0645 \u0628\u06be\u06cc\u062c\u06cc\u06ba" : "Speak your message";
@@ -1221,7 +1231,7 @@
     var t = text.toLowerCase();
     if (/install?ment|kist|kisht|payment plan/.test(t)) state.installment = true;
     if (/^((hi|hello|hey)\b|salam|assalam|aoa|slam)/.test(t) && t.length < 25 && state.step === "idle") { say("Assalam o Alaikum! How can I help you today?"); return menu(); }
-    if (state.step === "idle") { var nv = (state.focus && !/\b(page|website|site)\b/.test(t)) ? null : navMatch(t); if (nv) return navOffer(nv); if (/\b(sitemap|site map|explore|menu|all pages|what can i see|what do you have)\b/.test(t) && /\b(website|site|pages|explore|sitemap|site map)\b/.test(t)) return explore(); }
+    if (state.step === "idle") { var ask = (state.focus && !/\b(page|website|site)\b/.test(t)) || (aiOn() && PROJECT.test(t) && /\b(where|located|location|map)\b/.test(t) && !WANTS_PAGE.test(t)); var nv = ask ? null : navMatch(t); if (nv) return navOffer(nv); if (/\b(sitemap|site map|explore|menu|all pages|what can i see|what do you have)\b/.test(t) && /\b(website|site|pages|explore|sitemap|site map)\b/.test(t)) return explore(); }
     if (/\b(agent|human|call me|talk to|whatsapp|contact (me|us|you|an? agent|the team))\b/.test(t) && state.step !== "name" && state.step !== "phone") return agent();
 
     /* capture steps (name, phone, consent, confirm) and day/time are never interrupted */
@@ -1346,11 +1356,13 @@
     menu();
   }
 
+  function syncSend() { el.send.disabled = !el.input.value.trim(); }
+
   function onSubmit(e) {
     e.preventDefault();
     var v = el.input.value.trim();
     if (!v || state.busy) return;
-    el.input.value = "";
+    el.input.value = ""; syncSend();
     clearChips(); me(v.slice(0, 500));
     if (state.lang !== "ur" && /[\u0600-\u06ff]/.test(v)) { state.lang = "ur"; applyLang(); }
     if (OPTOUT.test(v)) return optOut();
@@ -1415,16 +1427,19 @@
     var log = make("div", "hc-log"); log.setAttribute("role", "log"); log.setAttribute("aria-live", "polite");
     var form = make("form", "hc-form");
     var input = make("input", "hc-in"); input.type = "text"; input.placeholder = "Type your message\u2026"; input.setAttribute("aria-label", "Message"); input.autocomplete = "off"; input.maxLength = 500;
-    var send = make("button", "hc-send"); send.type = "submit"; var sendLbl = make("span", null, "Send"); var sendIc = make("span", "hc-sic"); sendIc.setAttribute("aria-hidden", "true"); sendIc.innerHTML = SEND_SVG; send.appendChild(sendIc); send.appendChild(sendLbl);
+    var send = make("button", "hc-send"); send.type = "submit"; send.innerHTML = SEND_SVG; send.disabled = true; send.setAttribute("aria-label", "Send"); send.title = "Send";
     var mic = make("button", "hc-mic"); mic.type = "button"; mic.innerHTML = MIC_SVG; mic.setAttribute("aria-label", "Speak your message"); mic.setAttribute("aria-pressed", "false"); mic.title = "Speak your message";
-    if (SR) form.appendChild(mic);
-    form.appendChild(input); form.appendChild(send);
+    var composer = make("div", "hc-box"), tools = make("div", "hc-tools");
+    if (SR) tools.appendChild(mic);
+    tools.appendChild(send); composer.appendChild(input); composer.appendChild(tools); form.appendChild(composer);
+    input.addEventListener("input", syncSend);
+    composer.addEventListener("click", function (e) { if (e.target === composer || e.target === tools) input.focus(); });
     box.appendChild(head); box.appendChild(log); box.appendChild(form);
     var nudge = make("div", "hc-nudge"); nudge.hidden = true; nudge.setAttribute("role", "status");
     nudge.addEventListener("click", function () { openChat(); });
     document.body.appendChild(btn); document.body.appendChild(nudge); document.body.appendChild(box);
 
-    el = { btn: btn, box: box, log: log, input: input, nudge: nudge, form: form, mic: mic, lang: lang, spk: spk, send: send, sendLbl: sendLbl, sub: sub, lgEn: lgEn, lgUr: lgUr };
+    el = { btn: btn, box: box, log: log, input: input, nudge: nudge, form: form, mic: mic, lang: lang, spk: spk, send: send, sub: sub, lgEn: lgEn, lgUr: lgUr };
     mic.addEventListener("click", function () { if (voice.listening) stopListening(); else startListening(); });
     lang.addEventListener("click", function () { setLang(state.lang === "en" ? "ur" : "en", true); });
     spk.addEventListener("click", function () { setSpeaker(!voice.speak); });
