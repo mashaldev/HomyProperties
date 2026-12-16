@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Property Details | Homy Properties</title>
 <meta name="description" content="Full details of a property listed with Homy Properties.">
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/images/brand/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/images/brand/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css">
 <style>
 body{margin:0;background:#fff}*{box-sizing:border-box}
 .pd{--b:#1E5FA8;--b-dark:#174f8f;--t:#2EC4B6;--t-dark:#138f84;--tint:#e9f9f7;--grey-bg:#F3F6FA;--grey:#5f6f82;--line:#e3eaf2;--navy:#0b1b3a;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--navy);background:var(--grey-bg);padding:28px 0 88px;min-height:60vh}
@@ -122,11 +122,11 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
 </main>
 
 <div id="siteFooter"></div>
-<script src="assets/js/nav.js"></script>
-<script src="assets/js/site.js"></script>
-<script src="assets/js/listings-data.js"></script>
-<script src="assets/js/media.js"></script>
-<script src="assets/js/fair-price.js"></script>
+<script src="/assets/js/nav.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/listings-data.js"></script>
+<script src="/assets/js/media.js"></script>
+<script src="/assets/js/fair-price.js"></script>
 <script>
 (function(){
   var root=document.getElementById("pdRoot");
@@ -171,18 +171,18 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
     addEventListener("homy:listings",function(){
       var k="homy:pd-retry";
       if(HOMY_LISTINGS.some(function(l){return l.id===id})&&sessionStorage.getItem(k)!==id){try{sessionStorage.setItem(k,id)}catch(e){}location.reload()}
-      else root.innerHTML='<div class="pd-empty"><h1>Property not found</h1><p>This property may have been sold or removed. Browse our current listings to find another one.</p><a class="pd-btn" href="listings.html">Back to listings</a></div>';
+      else root.innerHTML='<div class="pd-empty"><h1>Property not found</h1><p>This property may have been sold or removed. Browse our current listings to find another one.</p><a class="pd-btn" href="/properties/listings.html">Back to listings</a></div>';
     });
     return;
   }
   if(idx<0){
     document.title="Property not found | Homy Properties";
-    root.innerHTML='<div class="pd-empty"><h1>Property not found</h1><p>This property may have been sold or removed. Browse our current listings to find another one.</p><a class="pd-btn" href="listings.html">Back to listings</a></div>';
+    root.innerHTML='<div class="pd-empty"><h1>Property not found</h1><p>This property may have been sold or removed. Browse our current listings to find another one.</p><a class="pd-btn" href="/properties/listings.html">Back to listings</a></div>';
     return;
   }
 
   var l=HOMY_LISTINGS[idx],rent=l.category==="rentals",res=l.type==="residential";
-  var full=l.title+" ("+l.location+")",enq="contact.html?property="+encodeURIComponent(full);
+  var full=l.title+" ("+l.location+")",enq="/website-pages/contact.html?property="+encodeURIComponent(full);
   var waText="Hello Homy Properties, I am interested in "+full+". Please share more details.";
   var wa="https://wa.me/923181118989?text="+encodeURIComponent(waText);
   document.title=l.title+" | Homy Properties";
@@ -210,8 +210,8 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
   if(!items.length)items=[{type:"image",src:ph,id:"",poster:""}];
 
   root.innerHTML=
-  '<div class="pd-top"><a class="pd-back" id="pdBack" href="listings.html" aria-label="Go back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Back</a>'+
-  '<nav class="pd-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="listings.html">Listings</a><span aria-hidden="true">/</span><span aria-current="page">'+esc(l.title)+'</span></nav></div>'+
+  '<div class="pd-top"><a class="pd-back" id="pdBack" href="/properties/listings.html" aria-label="Go back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>Back</a>'+
+  '<nav class="pd-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/properties/listings.html">Listings</a><span aria-hidden="true">/</span><span aria-current="page">'+esc(l.title)+'</span></nav></div>'+
   '<div class="pd-grid">'+
     '<div class="pd-info">'+
       '<div class="pd-badges"><span class="pd-badge '+l.type+'">'+(res?"Residential":"Commercial")+'</span><span class="pd-badge sale">'+(rent?"For Rent":"For Sale")+'</span></div>'+
@@ -293,9 +293,9 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
   });
 })();
 </script>
-<script src="assets/js/homy-send.js"></script>
-<script src="assets/js/booking.js" defer></script>
-<script src="assets/js/homy-chat.js" defer></script>
-<script src="assets/js/subscribe.js" defer></script>
+<script src="/assets/js/homy-send.js"></script>
+<script src="/assets/js/booking.js" defer></script>
+<script src="/assets/js/homy-chat.js" defer></script>
+<script src="/assets/js/subscribe.js" defer></script>
 </body>
 </html>

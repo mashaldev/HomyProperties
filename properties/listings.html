@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Listings | Homy Properties</title>
 <meta name="description" content="Browse residential and commercial properties for sale and rent in Islamabad, Rawalpindi and Lahore with Homy Properties.">
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/images/brand/favicon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/images/brand/apple-touch-icon.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/images/brand/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/images/brand/hero-house.webp" media="(min-width:641px)">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" as="image" href="/assets/images/brand/hero-house.webp" media="(min-width:641px)">
+<link rel="stylesheet" href="/assets/css/site.css">
 <style>body{margin:0;background:#fff}*{box-sizing:border-box}</style>
 </head>
 <body>
@@ -57,11 +57,11 @@
 <div class="cmp-toast" id="cmpToast" role="status" aria-live="polite"></div>
 
 <div id="siteFooter"></div>
-<script src="assets/js/nav.js"></script>
-<script src="assets/js/site.js"></script>
-<script src="assets/js/listings-data.js"></script>
-<script src="assets/js/media.js"></script>
-<script src="assets/js/fair-price.js"></script>
+<script src="/assets/js/nav.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/listings-data.js"></script>
+<script src="/assets/js/media.js"></script>
+<script src="/assets/js/fair-price.js"></script>
 <script>
 (function(){
   var KEY="homy:favourites",favs=new Set();
@@ -108,13 +108,13 @@
   }
   function card(l,i){
     var rent=l.category==="rentals",fav=favs.has(l.id),label=rent?"For Rent":(l.type==="residential"?"Residential":"Commercial");
-    var src=(window.HomyMedia&&HomyMedia.cover(l))||l.image||placeholder(l,i),enq="contact.html?property="+encodeURIComponent(l.title+" ("+l.location+")");
-    return '<article class="ls-card"><div class="ls-media"><a class="mlink" href="property.html?id='+encodeURIComponent(l.id)+'" aria-label="View details: '+esc(l.title)+'"><img src="'+esc(src)+'" alt="'+esc(l.title)+'" loading="lazy" data-ph="'+esc(placeholder(l,i))+'" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph"></a>'+
+    var src=(window.HomyMedia&&HomyMedia.cover(l))||l.image||placeholder(l,i),enq="/website-pages/contact.html?property="+encodeURIComponent(l.title+" ("+l.location+")");
+    return '<article class="ls-card"><div class="ls-media"><a class="mlink" href="/properties/property.html?id='+encodeURIComponent(l.id)+'" aria-label="View details: '+esc(l.title)+'"><img src="'+esc(src)+'" alt="'+esc(l.title)+'" loading="lazy" data-ph="'+esc(placeholder(l,i))+'" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph"></a>'+
       '<span class="ls-badge '+l.type+'">'+label+'</span>'+
       cmpBtn(l,cmp.indexOf(l.id)>-1)+
       '<button class="ls-heart" type="button" data-id="'+l.id+'" aria-pressed="'+fav+'" aria-label="'+(fav?"Remove from":"Save to")+' favourites: '+esc(l.title)+'">'+ic(P.heart)+'</button></div>'+
-      '<div class="ls-body"><h3><a class="tlink" href="property.html?id='+encodeURIComponent(l.id)+'">'+esc(l.title)+'</a></h3><p class="ls-loc">'+ic(P.pin)+esc(l.location)+'</p><ul class="ls-specs">'+specs(l)+'</ul>'+(l.description?'<p class="ls-desc">'+esc(l.description)+'</p>':'')+      '<div class="ls-price"><b>'+money(l.price)+(l.period?'<small>/ '+esc(l.period)+'</small>':'')+'</b>'+(rent?'<span class="ls-tag">Available now</span>':'')+'</div>'+
-      '<div class="ls-acts"><a class="fill" href="property.html?id='+encodeURIComponent(l.id)+'">View Details</a><a class="line" href="'+enq+'&intent=viewing" data-book="'+esc(l.title+" ("+l.location+")")+'">Book Visit</a></div></div></article>';
+      '<div class="ls-body"><h3><a class="tlink" href="/properties/property.html?id='+encodeURIComponent(l.id)+'">'+esc(l.title)+'</a></h3><p class="ls-loc">'+ic(P.pin)+esc(l.location)+'</p><ul class="ls-specs">'+specs(l)+'</ul>'+(l.description?'<p class="ls-desc">'+esc(l.description)+'</p>':'')+      '<div class="ls-price"><b>'+money(l.price)+(l.period?'<small>/ '+esc(l.period)+'</small>':'')+'</b>'+(rent?'<span class="ls-tag">Available now</span>':'')+'</div>'+
+      '<div class="ls-acts"><a class="fill" href="/properties/property.html?id='+encodeURIComponent(l.id)+'">View Details</a><a class="line" href="'+enq+'&intent=viewing" data-book="'+esc(l.title+" ("+l.location+")")+'">Book Visit</a></div></div></article>';
   }
   function render(){
     var term=q.value.trim().toLowerCase(),list=HOMY_LISTINGS.filter(function(l){
@@ -132,7 +132,7 @@
     count.innerHTML="Showing <b>"+list.length+"</b> "+(list.length===1?"property":"properties");
     $("savedN").textContent=favs.size?"("+favs.size+")":"";
     grid.innerHTML=list.length?list.map(card).join(""):
-      '<div class="ls-empty"><h3>'+(purpose==="saved"?"No saved properties yet":"No properties match your filters")+'</h3><p>'+(purpose==="saved"?"Tap the heart on any listing to keep it here.":"Try changing the filters, or tell us what you need and we will find it for you.")+'</p><a class="pg-btn" href="contact.html">Tell us what you need</a></div>';
+      '<div class="ls-empty"><h3>'+(purpose==="saved"?"No saved properties yet":"No properties match your filters")+'</h3><p>'+(purpose==="saved"?"Tap the heart on any listing to keep it here.":"Try changing the filters, or tell us what you need and we will find it for you.")+'</p><a class="pg-btn" href="/website-pages/contact.html">Tell us what you need</a></div>';
   }
   pills.forEach(function(b){b.addEventListener("click",function(){purpose=b.dataset.p;pills.forEach(function(x){x.setAttribute("aria-pressed",x===b)});render()})});
   [q,fType,fCity,fSort].forEach(function(el){el.addEventListener("input",render)});
@@ -235,8 +235,8 @@
       }).join("")+'</tr>';
     }).join("");
     var foot='<tr><th scope="row">'+lbl("Actions")+'</th>'+items.map(function(l){
-      var enq="contact.html?property="+encodeURIComponent(l.title+" ("+l.location+")");
-      return '<td class="cmp-acts"><div class="cmp-acts-in"><a class="fill" href="property.html?id='+encodeURIComponent(l.id)+'">View Details</a><a class="line" href="'+enq+'&intent=viewing" data-book="'+esc(l.title+" ("+l.location+")")+'">Book Visit</a></div></td>';
+      var enq="/website-pages/contact.html?property="+encodeURIComponent(l.title+" ("+l.location+")");
+      return '<td class="cmp-acts"><div class="cmp-acts-in"><a class="fill" href="/properties/property.html?id='+encodeURIComponent(l.id)+'">View Details</a><a class="line" href="'+enq+'&intent=viewing" data-book="'+esc(l.title+" ("+l.location+")")+'">Book Visit</a></div></td>';
     }).join("")+'</tr>';
     scroller.innerHTML='<table class="cmp-table'+(collapsed?' cmp-collapsed':'')+'" style="--cols:'+items.length+'"><caption class="cmp-sr">Side-by-side comparison of '+items.length+' properties</caption><thead>'+head+'</thead><tbody>'+body+foot+'</tbody></table>';
     note.textContent=(samePurpose?"":"Sale and rent properties are mixed, so price highlights are switched off. ")+"Area in Marla and Kanal is converted at 1 Marla = 272.25 sq ft. \u201cBest\u201d marks the lowest price or price per sq ft, and the largest area, bedrooms or bathrooms.";
@@ -301,9 +301,9 @@
   });
 })();
 </script>
-<script src="assets/js/homy-send.js"></script>
-<script src="assets/js/booking.js" defer></script>
-<script src="assets/js/homy-chat.js" defer></script>
-<script src="assets/js/subscribe.js" defer></script>
+<script src="/assets/js/homy-send.js"></script>
+<script src="/assets/js/booking.js" defer></script>
+<script src="/assets/js/homy-chat.js" defer></script>
+<script src="/assets/js/subscribe.js" defer></script>
 </body>
 </html>
