@@ -1187,6 +1187,7 @@ requestAnimationFrame(loop);
   /* ---------- init ---------- */
   document.querySelectorAll('.sx .reveal:not(.cell)').forEach(watch);
   paintTabs();render();paintCount(false);
+  addEventListener('homy:listings',e=>{if(e.detail.changed){render();paintCount(false)}});   /* properties added in the POS */
 })();
 </script>
 <script>
