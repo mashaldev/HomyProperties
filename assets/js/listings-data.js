@@ -22,3 +22,43 @@ var HOMY_LISTINGS = [
   { id:"rent2", status:"Available", type:"residential", category:"rentals", title:"Modern 3-Bed Upper Portion",  location:"DHA Phase 2, Islamabad",          price:150000, period:"month", beds:3, baths:3, area:"10 Marla",    image:"", media:["https://images.pexels.com/photos/9976121/pexels-photo-9976121.jpeg?auto=compress&cs=tinysrgb&w=1200",{type:"video",src:"assets/videos/property/7578546.mp4",poster:"https://images.pexels.com/photos/9976121/pexels-photo-9976121.jpeg?auto=compress&cs=tinysrgb&w=1200"}],  description:"A modern 3-bed upper portion of 10 marla in DHA Phase 2, with its own separate entrance and a car porch. Gas and electricity are connected, and a servant room is included for added convenience.", description2:"A practical location for families: a mosque is 2 minutes away, a park and the main road 3, and a school 5. The market is about 6 minutes away and the nearest hospital roughly 12 minutes by road.", features:["Separate entrance","Car porch","Gas and electricity","Servant room"], nearby:{school:5,park:3,hospital:12,market:6,mosque:2,mainroad:3} },
   { id:"rent3", status:"Available", type:"commercial",  category:"rentals", title:"Ready-to-Use Office Space",   location:"Blue Area, Islamabad",            price:320000, period:"month", area:"1,800 sq ft", floor:"5th Floor", parking:"6 Spaces", image:"", media:["https://images.pexels.com/photos/18033178/pexels-photo-18033178.jpeg?auto=compress&cs=tinysrgb&w=1200","https://images.pexels.com/photos/28715052/pexels-photo-28715052.jpeg?auto=compress&cs=tinysrgb&w=1200",{type:"video",src:"assets/videos/property/5483080.mp4",poster:"https://images.pexels.com/photos/18033178/pexels-photo-18033178.jpeg?auto=compress&cs=tinysrgb&w=1200"}],  description:"A ready-to-use 1,800 sq ft office on the 5th floor in Blue Area, with central AC, a reception area and backup power. Six parking spaces are included, so your team can start work straight away.", description2:"Well placed in Islamabad's business district: the main road is 1 minute away, with the market and a mosque 3 minutes away. The nearest hospital is about 10 minutes away, which is handy for your whole team.", features:["Ready to use","Central AC","Reception area","Backup power"], nearby:{hospital:10,market:3,mosque:3,mainroad:1} }
 ];
+
+/* =====================================================================
+   LIVE LISTINGS FROM THE HOMY POS
+   Properties that are added in the POS with "Show this property on the website" ticked appear here
+   automatically (read-only view public_listings). The hand-written list above stays as it is.
+   The last answer is remembered, so the page paints at once and refreshes a moment later.
+   ===================================================================== */
+(function () {
+  var URL_ = 'https://xssepqcdozkotbopqzxn.supabase.co/rest/v1/public_listings?select=*&order=updated_at.desc',
+      KEY = 'sb_publishable_Wcl0vGc5xuzFX5lGRzhXDg_gctPF2jS', CK = 'homy:live-listings', live = [];
+  var isVid = function (u) { return /\.(mp4|webm|mov|m4v)([?#]|$)/i.test(u) || /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/)/i.test(u); };
+  function map(r) {
+    var rentOnly = r.purpose === 'Rent', commercial = String(r.category || '').toLowerCase() === 'commercial';
+    var photos = (r.photos || []).filter(Boolean), vids = (r.videos || []).map(function (v) { return v && v.url; }).filter(function (u) { return u && isVid(u); });
+    var amen = (r.amenities || []).filter(Boolean), area = r.area ? (r.area + ' ' + (r.area_unit || '')).trim() : '';
+    var l = {
+      id: 'db-' + r.id, live: true, status: r.status || 'Available', type: commercial ? 'commercial' : 'residential',
+      title: r.title || 'Property', location: r.location || r.address || '', price: Number(rentOnly ? (r.rent || r.price) : (r.price || r.rent)) || 0,
+      area: area || '-', image: '', media: photos.concat(vids), description: r.description || '', features: amen
+    };
+    if (rentOnly) { l.category = 'rentals'; l.period = 'month'; }
+    if (commercial) { l.floor = r.type || 'Commercial'; l.parking = amen.some(function (a) { return /park/i.test(a); }) ? 'Parking available' : 'On request'; }
+    else { l.beds = r.bedrooms || '-'; l.baths = r.bathrooms || '-'; }
+    return l;
+  }
+  function apply(rows) {
+    var before = live.map(function (l) { return l.id; }).join('|') + JSON.stringify(live);
+    var fresh = rows.map(map);
+    for (var i = HOMY_LISTINGS.length - 1; i >= 0; i--) if (HOMY_LISTINGS[i].live) HOMY_LISTINGS.splice(i, 1);
+    HOMY_LISTINGS.unshift.apply(HOMY_LISTINGS, fresh); live = fresh;
+    return before !== (live.map(function (l) { return l.id; }).join('|') + JSON.stringify(live));
+  }
+  try { var c = JSON.parse(localStorage.getItem(CK) || '[]'); if (c.length) apply(c); } catch (e) {}
+  window.HOMY_LIVE_PENDING = true;
+  fetch(URL_, { headers: { apikey: KEY }, cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (rows) {
+    try { localStorage.setItem(CK, JSON.stringify(rows)); } catch (e) {}
+    var changed = apply(rows); window.HOMY_LIVE_PENDING = false;
+    dispatchEvent(new CustomEvent('homy:listings', { detail: { changed: changed, count: rows.length } }));
+  }).catch(function () { window.HOMY_LIVE_PENDING = false; dispatchEvent(new CustomEvent('homy:listings', { detail: { changed: false, count: 0 } })); });
+})();
