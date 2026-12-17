@@ -1602,3 +1602,4 @@
   window.HomyChat = { open: function () { if (el.box) openChat(); }, _t: { answerAbout: answerAbout, normalizeUrdu: normalizeUrdu, parseBudget: parseBudget, normPhone: normPhone, parseDay: parseDay, parseSlot: parseSlot, matchListings: matchListings, money: money, searchListings: searchListings, buildLead: buildLead, state: state, CONFIG: CONFIG } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
+(function(){var s=document.createElement("script");s.src="/assets/js/homy-chat-format.js";s.defer=true;document.head.appendChild(s);})();
