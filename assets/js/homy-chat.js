@@ -437,33 +437,51 @@
     if (!on) stopSpeaking();
   }
   function stopListening() { if (voice.rec) { try { voice.rec.stop(); } catch (e) {} } }
-  function startListening() {
+  /* Voice input: keeps listening through short pauses, fills the message box, and stops after VOICE_SILENCE_MS of quiet
+     or when the mic is tapped again. VOICE_AUTOSEND=false: the visitor checks the words and taps Send. */
+  var VOICE_AUTOSEND = false, VOICE_SILENCE_MS = 2800, VOICE_MAX_MS = 60000;
+  function startListening(langOverride) {
     if (!SR) return;
     stopSpeaking();
-    var r = new SR(), finalText = "";
-    voice.rec = r; r.lang = voice.lang; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
-    r.onstart = function () { voice.listening = true; el.mic.classList.add("on"); el.mic.setAttribute("aria-pressed", "true"); el.input.placeholder = state.lang === "ur" ? "\u0628\u0648\u0644\u06cc\u06ba\u060c \u0622\u067e \u06a9\u06cc \u0622\u0648\u0627\u0632 \u0633\u0646\u06cc \u062c\u0627 \u0631\u06c1\u06cc \u06c1\u06d2\u2026" : "Listening\u2026 speak now"; };
+    var r = new SR(), parts = [], silence = null, hard = null, failed = false;
+    var lang = langOverride || (voice.lang === "en-US" ? "en-PK" : voice.lang);   /* en-PK suits Pakistani accents; falls back to en-US */
+    voice.rec = r; r.lang = lang; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
+    function text() { return parts.join(" ").replace(/\s+/g, " ").trim(); }
+    function arm() { clearTimeout(silence); silence = setTimeout(function () { try { r.stop(); } catch (e) {} }, VOICE_SILENCE_MS); }
+    r.onstart = function () {
+      voice.listening = true; el.mic.classList.add("on"); el.mic.setAttribute("aria-pressed", "true");
+      el.input.placeholder = state.lang === "ur" ? "\u0628\u0648\u0644\u06cc\u06ba\u060c \u0631\u06a9\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0645\u0627\u0626\u06cc\u06a9 \u062f\u0628\u0627\u0626\u06cc\u06ba\u2026" : "Listening\u2026 tap the mic when you are done";
+      hard = setTimeout(function () { try { r.stop(); } catch (e) {} }, VOICE_MAX_MS); arm();
+    };
     r.onresult = function (ev) {
-      var t = "";
-      for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript;
-      el.input.value = t; syncSend();
-      if (ev.results[ev.results.length - 1].isFinal) finalText = t;
+      parts = [];
+      for (var i = 0; i < ev.results.length; i++) {
+        var t = ev.results[i][0].transcript.trim();
+        if (!t) continue;
+        /* some phones return each result as a growing copy of the last: keep only the longest */
+        if (parts.length && t.indexOf(parts[parts.length - 1]) === 0) parts[parts.length - 1] = t; else parts.push(t);
+      }
+      el.input.value = text(); syncSend(); arm();
     };
     r.onerror = function (ev) {
+      if (ev.error === "language-not-supported" && lang !== "en-US" && !langOverride && state.lang !== "ur") { failed = true; setTimeout(function () { startListening("en-US"); }, 50); return; }
       if (ev.error === "not-allowed" || ev.error === "service-not-allowed") note("The microphone is blocked. Allow microphone access in your browser, then tap the mic again.");
       else if (ev.error === "no-speech") note("I did not hear anything. Tap the mic and try again.");
       else if (ev.error !== "aborted") note("Voice input did not work this time. You can type instead.");
     };
     r.onend = function () {
+      clearTimeout(silence); clearTimeout(hard);
+      if (failed) return;
       voice.listening = false; voice.rec = null;
       el.mic.classList.remove("on"); el.mic.setAttribute("aria-pressed", "false"); el.input.placeholder = ph();
-      if (finalText.trim()) {
-        if (state.step === "name" || state.step === "phone") { el.input.value = finalText.trim(); el.input.focus(); return; }
-        setSpeaker(true); onSubmit({ preventDefault: function () {} });
-      }
+      var said = text();
+      if (!said) return;
+      el.input.value = said; syncSend(); el.input.focus();
+      if (VOICE_AUTOSEND && state.step !== "name" && state.step !== "phone") { setSpeaker(true); onSubmit({ preventDefault: function () {} }); }
     };
     try { r.start(); } catch (e) { voice.rec = null; }
   }
+
   function stopVoice() { stopListening(); stopSpeaking(); }
 
 
