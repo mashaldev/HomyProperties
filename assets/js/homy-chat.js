@@ -401,9 +401,9 @@
 
   /* ---------- voice: speech-to-text (mic) and text-to-speech (speaker), built into the browser ---------- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, TTS = window.speechSynthesis || null;
-  var voice = { rec: null, listening: false, speak: false, fromMic: false, lang: "en-US" };
+  var voice = { rec: null, listening: false, speak: false, fromMic: false, uttering: false, utterId: 0, utterMax: 0, lang: "en-US" };
   function hasUrdu(t) { return /[\u0600-\u06FF]/.test(t); }
-  function stopSpeaking() { try { if (TTS) TTS.cancel(); } catch (e) {} if (reading) doneReading(reading); }
+  function stopSpeaking() { voice.uttering = false; try { if (TTS) TTS.cancel(); } catch (e) {} if (reading) doneReading(reading); }
   var FEMALE = /female|woman|uzma|gul\b|zira|aria|jenny|samantha|karen|moira|tessa|victoria|fiona|veena|heera|neerja|hazel|susan|sonia|libby|natasha|clara|michelle|ava\b|allison|serena|kate\b|google us english/i;
   var MALE = /\bmale\b|david|mark\b|guy\b|ryan|george|daniel|alex\b|fred\b|asad|salman|ravi|prabhat|thomas|james|rishi|aaron|arthur/i;
   /* best female voice for the language, else any voice that is not known to be male */
@@ -418,7 +418,9 @@
     if (!s) return done();
     try {
       var u = new SpeechSynthesisUtterance(s.slice(0, asked ? 900 : 400)), ur = hasUrdu(s);
-      u.lang = ur ? "ur-PK" : "en-US"; u.rate = 1; u.onend = u.onerror = done;
+      u.lang = ur ? "ur-PK" : "en-US"; u.rate = 1;
+      var myId = ++voice.utterId;   /* only the newest utterance may clear the "speaking" flag */
+      u.onend = u.onerror = function () { if (voice.utterId === myId) voice.uttering = false; done(); };
       var vs = TTS.getVoices ? TTS.getVoices() : [];
       if (ur && vs.length) {
         var hasUrVoice = false;
@@ -428,8 +430,9 @@
       var v = pickVoice(vs, u.lang.slice(0, 2));
       if (v) u.voice = v;
       u.pitch = v && FEMALE.test(v.name) ? 1.05 : 1.3;   /* unnamed or male voice: raise the pitch */
+      voice.uttering = true; voice.utterMax = Date.now() + Math.max(4000, s.length * 120);   /* safety: some phones never fire onend */
       TTS.speak(u);
-    } catch (e) { done(); }
+    } catch (e) { voice.uttering = false; done(); }
   }
   function setSpeaker(on) {
     voice.speak = on;
@@ -870,14 +873,13 @@
   }
   function siteById(id) { return SITE.filter(function (x) { return x.id === id; })[0]; }
   function menuOnly() { chips([{ label: L("Main menu", "\u0645\u06cc\u0646 \u0645\u06cc\u0646\u0648"), go: menu }]); }
-  /* run fn once Haya has shown her message and finished saying it (never longer than 15 s) */
+  /* run fn once Haya has shown her message AND finished saying it out loud (waits for the speech engine's "end" event; never longer than 20 s) */
   function afterSpeech(fn) {
-    var t0 = Date.now(), quiet = 0;
+    var t0 = Date.now();
     (function poll() {
-      var busy = running || Q.length || (TTS && (TTS.speaking || TTS.pending));
-      quiet = busy ? 0 : quiet + 1;
-      if (quiet >= 3 || Date.now() - t0 > 15000) return setTimeout(fn, voice.speak ? 350 : 250);
-      setTimeout(poll, 150);
+      var talking = voice.uttering && Date.now() < voice.utterMax;
+      if (!(running || Q.length || talking) || Date.now() - t0 > 20000) return setTimeout(fn, 400);
+      setTimeout(poll, 120);
     })();
   }
   /* open a page; pages with a hash (the seller form) land on that section */
