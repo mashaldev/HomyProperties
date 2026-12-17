@@ -820,7 +820,7 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
 #testimonials .t-track{display:flex;gap:22px;width:max-content;animation:tScroll 48s linear infinite;will-change:transform}
 #testimonials .t-grid:hover .t-track,#testimonials .t-grid:focus-within .t-track{animation-play-state:paused}
 @keyframes tScroll{to{transform:translateX(calc(-50% - 11px))}}
-#testimonials .t-card{flex:none;width:340px;aspect-ratio:1/1;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:0;padding:24px 24px 20px;box-shadow:0 6px 24px rgba(30,95,168,.06);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+#testimonials .t-card{flex:none;width:340px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:0;padding:24px 24px 20px;box-shadow:0 6px 24px rgba(30,95,168,.06);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
 #testimonials .t-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(30,95,168,.14);border-color:rgba(46,196,182,.55)}
 #testimonials .t-top{display:flex;align-items:center;gap:13px}
 #testimonials .t-av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:19px}
@@ -829,7 +829,7 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
 #testimonials .t-when{margin-top:3px;font-size:13px;color:#8593a5}
 #testimonials .t-g{flex:none;width:24px;height:24px}
 #testimonials .t-stars{margin:16px 0 12px;color:var(--star);font-size:18px;letter-spacing:3px;line-height:1}
-#testimonials .t-quote{margin:0;flex:1;min-height:0;overflow:hidden;font-size:15px;line-height:1.55;color:var(--grey)}
+#testimonials .t-quote{margin:0;flex:1;min-height:0;font-size:15px;line-height:1.55;color:var(--grey)}
 #testimonials .t-role{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--b)}
 #testimonials .t-role svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--t-dark);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #testimonials .t-sum{display:flex;align-items:center;justify-content:center;gap:22px;margin:52px auto 0;width:max-content;max-width:100%;padding:18px 30px;border-radius:999px;background:var(--grey-bg);border:1px solid var(--line)}
@@ -878,10 +878,10 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
 <script>
 (function(){
   var data=[
-    {n:"Ayesha K.",w:"2 months ago",c:"linear-gradient(135deg,#1E5FA8,#174f8f)",q:"Homy found us our dream home in three weeks. Every viewing and every document was handled professionally.",r:"Home buyer, Lahore"},
-    {n:"Hamza R.",w:"2 months ago",c:"linear-gradient(135deg,#2EC4B6,#138f84)",q:"They sold my plot above my expectation and managed all the paperwork. Highly recommended.",r:"Property seller, Islamabad"},
-    {n:"Sara M.",w:"3 months ago",c:"linear-gradient(135deg,#0b1b3a,#1E5FA8)",q:"Smooth renting experience from the first viewing to the signed lease. Honest and responsive team.",r:"Tenant, Gulberg"},
-    {n:"Usman T.",w:"3 months ago",c:"linear-gradient(135deg,#174f8f,#2EC4B6)",q:"Professional, patient and always available. The Homy team guided us through our first home purchase without any pressure.",r:"First-time buyer, Lahore"}
+    {n:"Dr. Muhammad Farooque Awan",c:"linear-gradient(135deg,#1E5FA8,#174f8f)",q:"Arshad Awan Sahb and his team are highly professional, educated and dedicated people with an unmatched talent and experience in their field. Arshad Awan has served internationally and has vast experience in real estate sector and he\u2019s a mentor to many in the industry. Highly recommended!!!"},
+    {n:"Rana Tanzeelur Rehman Tipu",c:"linear-gradient(135deg,#2EC4B6,#138f84)",q:"Home of well reputed property deales. You can buy/ sale and rent. Or even consult your desire property matters. They will surely guide you in better maners and give you best options professionally."},
+    {n:"archentire",c:"linear-gradient(135deg,#0b1b3a,#1E5FA8)",q:"Very Experienced and Professional Team"},
+    {n:"Munir Khan",c:"linear-gradient(135deg,#174f8f,#2EC4B6)",q:"Good, hardworking staff. My best wishes for them."}
   ];
   var pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
@@ -889,11 +889,11 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
   var card=function(d,dup){
     return '<article class="t-card"'+(dup?' aria-hidden="true"':'')+'>'+
       '<div class="t-top"><div class="t-av" style="background:'+d.c+'" aria-hidden="true">'+esc(d.n[0])+'</div>'+
-      '<div class="t-who"><div class="t-name">'+esc(d.n)+'</div><div class="t-when">'+esc(d.w)+'</div></div>'+
+      '<div class="t-who"><div class="t-name">'+esc(d.n)+'</div></div>'+
       '<svg class="t-g" viewBox="0 0 48 48" aria-label="Google review"><use href="#t-gicon"/></svg></div>'+
       '<div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>'+
       '<blockquote class="t-quote">\u201C'+esc(d.q)+'\u201D</blockquote>'+
-      '<div class="t-role">'+pin+'<span>'+esc(d.r)+'</span></div></article>';
+      '</article>';
   };
   var set=data.map(function(d){return card(d,false)}).join("");
   var set2=data.map(function(d){return card(d,true)}).join("");
