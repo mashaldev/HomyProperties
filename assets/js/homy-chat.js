@@ -21,6 +21,8 @@
     /* AI layer (Gemini via n8n). Paste the Production URL of the "Haya AI" workflow, or set window.HOMY_CHAT_AI_WEBHOOK.
        Empty = AI off, Haya behaves exactly as before. */
     AI_WEBHOOK: window.HOMY_CHAT_AI_WEBHOOK || "https://poision.app.n8n.cloud/webhook/haya-ai",
+    /* Urdu voice (Gemini speech via n8n). Sends { text } and gets { ok, pcm, rate }. Empty = browser voice only. */
+    VOICE_WEBHOOK: window.HOMY_CHAT_VOICE_WEBHOOK || "https://poision.app.n8n.cloud/webhook/haya-voice",
     AI_MAX_PER_SESSION: 30,                    /* AI replies per visitor per page session: protects your free quota */
     WHATSAPP: "https://wa.me/923181118989",
     PHONE: "+92 318 111 8989",
@@ -317,7 +319,7 @@
     ".hc-send{display:inline-flex;align-items:center;gap:7px;padding:0 18px}.hc-sic{display:grid;place-items:center}" +
     ".hc.ur .hc-sic svg{transform:scaleX(-1)}" +
     ".hc.ur .hc-m,.hc.ur .hc-chip{overflow-wrap:break-word}.hc.ur .hc-m.bot,.hc.ur .hc-m.me{padding:14px 20px}" +
-    ".hc.ur .hc-ts{direction:ltr;unicode-bidi:isolate}" +
+    ".hc.ur .hc-ts{direction:rtl;unicode-bidi:isolate}" +
     "@media (max-width:520px){.hc-row.me .hc-col,.hc-col{max-width:calc(100% - 44px)}.hc-uav{width:32px;height:32px}.hc-send .hc-sic{display:none}}";
   /* composer: text on top, voice + send buttons underneath */
   css += ".hc-form{display:block;padding:10px 14px 14px;border-top:0;background:#fff}" +
@@ -342,6 +344,7 @@
   function stamp() {
     var d = new Date(), h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? "pm" : "am";
     h = h % 12 || 12;
+    if (state.lang === "ur") return "\u0622\u062c\u060c " + h + ":" + (m < 10 ? "0" : "") + m + " " + (ap === "am" ? "\u0635\u0628\u062d" : (d.getHours() < 16 ? "\u062f\u0648\u067e\u06c1\u0631" : "\u0634\u0627\u0645"));
     return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m + " " + ap + ", Today";
   }
   function wrapMsg(m, who) {
@@ -383,9 +386,10 @@
       copyText(msgText(m), function () { cp.innerHTML = DONE_SVG; setTimeout(function () { cp.innerHTML = COPY_SVG; }, 1500); });
     });
     row.appendChild(cp);
-    if (TTS && typeof SpeechSynthesisUtterance !== "undefined") {
+    if ((TTS && typeof SpeechSynthesisUtterance !== "undefined") || (serverVoice() && hasUrdu(m.textContent))) {
       var rd = actBtn(READ_SVG, "Read aloud", "\u0628\u0648\u0644 \u06a9\u0631 \u0633\u0646\u06cc\u06ba");
       rd.addEventListener("click", function () {
+        unlockAudio();
         var stop = reading === rd;
         stopSpeaking(); voice.speak = false;
         if (stop) return;
@@ -403,7 +407,107 @@
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, TTS = window.speechSynthesis || null;
   var voice = { rec: null, listening: false, speak: false, fromMic: false, uttering: false, utterId: 0, utterMax: 0, lang: "en-US" };
   function hasUrdu(t) { return /[\u0600-\u06FF]/.test(t); }
-  function stopSpeaking() { voice.uttering = false; try { if (TTS) TTS.cancel(); } catch (e) {} if (reading) doneReading(reading); }
+  function stopSpeaking() { stopClips(); voice.uttering = false; try { if (TTS) TTS.cancel(); } catch (e) {} if (reading) doneReading(reading); }
+
+  /* ---- Urdu voice from the server. All bubbles of one answer are joined into as few clips as possible;
+     if the server cannot make a clip, the browser voice reads it instead. ---- */
+  var AC = window.AudioContext || window.webkitAudioContext, actx = null;
+  var clips = { pending: [], timer: null, chain: Promise.resolve(), gen: 0, src: null, ctl: null, cache: {} };
+  var CLIP_CHARS = 600, CLIP_MAX = 3;
+  function serverVoice() { return !!(CONFIG.VOICE_WEBHOOK && AC); }
+  /* phones only allow sound after a tap, so the audio output is opened during one */
+  function unlockAudio() {
+    if (!serverVoice()) return;
+    try {
+      if (!actx) actx = new AC();
+      if (actx.state === "suspended") actx.resume();
+      var s = actx.createBufferSource(); s.buffer = actx.createBuffer(1, 1, 22050); s.connect(actx.destination); s.start(0);
+    } catch (e) {}
+  }
+  function stopClips() {
+    clips.gen++; clips.pending = []; clearTimeout(clips.timer); clips.timer = null; clips.chain = Promise.resolve();
+    try { if (clips.ctl) clips.ctl.abort(); } catch (e) {}
+    try { if (clips.src) clips.src.stop(); } catch (e) {}
+    clips.ctl = null; clips.src = null;
+  }
+  /* phone numbers and the visitor's name are never sent to the voice service */
+  function voiceText(t) {
+    var s = String(t).replace(/https?:\/\/\S+/g, "").replace(/\+?\d[\d\s\-()]{7,}\d/g, " ");
+    [state.lead && state.lead.name, state.known.name].forEach(function (n) { if (n) s = s.split(n).join(" "); });
+    return s.replace(/[*_#`\u2022]/g, "").replace(/[ \t]+/g, " ").trim();
+  }
+  function splitClips(t) {
+    var parts = t.match(/[^.!?\u06d4\u061f\n]+[.!?\u06d4\u061f\n]*/g) || [t], out = [], cur = "";
+    parts.forEach(function (p) {
+      if (cur && (cur + p).length > CLIP_CHARS) { out.push(cur); cur = ""; }
+      cur += p;
+    });
+    if (cur) out.push(cur);
+    return out.map(function (x) { return x.replace(/\s+/g, " ").trim().slice(0, CLIP_CHARS); }).filter(hasUrdu).slice(0, CLIP_MAX);
+  }
+  function fetchClip(text) {
+    if (clips.cache[text]) return Promise.resolve(clips.cache[text]);
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 35000);
+    clips.ctl = ctl;
+    return fetch(CONFIG.VOICE_WEBHOOK, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: text }), signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (res) {
+        clearTimeout(to);
+        if (!res || !res.ok || !res.pcm) throw new Error("no audio");
+        return (clips.cache[text] = { pcm: res.pcm, rate: res.rate || 24000 });
+      });
+  }
+  /* the audio is raw 16-bit mono PCM in base64 */
+  function playClip(c) {
+    return new Promise(function (resolve, reject) {
+      try {
+        if (!actx) actx = new AC();
+        if (actx.state === "suspended") actx.resume();
+        var bin = atob(c.pcm), n = Math.floor(bin.length / 2), buf = actx.createBuffer(1, n, c.rate), d = buf.getChannelData(0), i, v;
+        for (i = 0; i < n; i++) { v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); d[i] = (v > 32767 ? v - 65536 : v) / 32768; }
+        if (actx.state !== "running") return reject(new Error("audio blocked"));
+        var src = actx.createBufferSource(); src.buffer = buf; src.connect(actx.destination);
+        src.onended = function () { resolve(); };
+        clips.src = src; voice.utterMax = Date.now() + Math.ceil(buf.duration * 1000) + 1000; src.start(0);
+      } catch (e) { reject(e); }
+    });
+  }
+  function queueClips(text, done) {
+    var gen = clips.gen, list = splitClips(text), myId = ++voice.utterId;
+    if (!list.length) return done();
+    voice.uttering = true; voice.utterMax = Date.now() + 20000;
+    list.forEach(function (part) {
+      clips.chain = clips.chain.then(function () {
+        if (gen !== clips.gen) return;
+        return fetchClip(part).then(function (c) { if (gen === clips.gen) return playClip(c); })
+          .catch(function () {
+            if (gen !== clips.gen) return;
+            return new Promise(function (resolve) { browserSpeak(part, true, resolve); });
+          });
+      });
+    });
+    clips.chain = clips.chain.then(function () {
+      if (gen !== clips.gen) return;
+      if (voice.utterId === myId) voice.uttering = false;
+      done();
+    });
+  }
+  /* automatic replies: wait until Haya has shown every bubble of the answer, then make one request */
+  function collectClip(s) {
+    clips.pending.push(s);
+    voice.uttering = true; voice.utterMax = Date.now() + 20000;
+    clearTimeout(clips.timer);
+    (function flush() {
+      clips.timer = setTimeout(function () {
+        if (running || Q.length) return flush();
+        var all = clips.pending.join("\n"); clips.pending = [];
+        if (all) queueClips(all, function () {});
+      }, 250);
+    })();
+  }
   var FEMALE = /female|woman|uzma|gul\b|zira|aria|jenny|samantha|karen|moira|tessa|victoria|fiona|veena|heera|neerja|hazel|susan|sonia|libby|natasha|clara|michelle|ava\b|allison|serena|kate\b|google us english/i;
   var MALE = /\bmale\b|david|mark\b|guy\b|ryan|george|daniel|alex\b|fred\b|asad|salman|ravi|prabhat|thomas|james|rishi|aaron|arthur/i;
   /* best female voice for the language, else any voice that is not known to be male */
@@ -413,7 +517,16 @@
   }
   function speakText(t, asked, done) {
     done = done || function () {};
-    if (!TTS || !(asked || voice.speak) || typeof SpeechSynthesisUtterance === "undefined") return;
+    if (!(asked || voice.speak)) return;
+    if (serverVoice() && hasUrdu(String(t))) {
+      var clean = voiceText(t);
+      if (asked) return queueClips(clean, done);
+      return collectClip(clean);
+    }
+    browserSpeak(t, asked, done);
+  }
+  function browserSpeak(t, asked, done) {
+    if (!TTS || typeof SpeechSynthesisUtterance === "undefined") return done();
     var s = String(t).replace(/https?:\/\/\S+/g, "").replace(/[*_#`]/g, "").replace(/\s+/g, " ").trim();
     if (!s) return done();
     try {
@@ -492,7 +605,22 @@
   var URDU = {"Hi, I am Haya, Your Homy AI Assistant. How can I help you?": "\u06c1\u06cc\u0644\u0648! \u0645\u06cc\u06ba \u062d\u06cc\u0627 \u06c1\u0648\u06ba\u060c \u0622\u067e \u06a9\u06cc \u06c1\u0648\u0645\u06cc \u0627\u06d2 \u0622\u0626\u06cc \u0627\u0633\u0633\u0679\u0646\u0679\u06d4 \u0645\u06cc\u06ba \u0622\u067e \u06a9\u06cc \u06a9\u0633 \u0637\u0631\u062d \u0645\u062f\u062f \u06a9\u0631\u0648\u06ba\u061f", "I agree to receive property updates from Homy Properties by WhatsApp, SMS or email. Reply STOP anytime to unsubscribe.": "\u0645\u06cc\u0631\u06cc \u0631\u0636\u0627\u0645\u0646\u062f\u06cc \u06c1\u06d2 \u06a9\u06c1 \u06c1\u0648\u0645\u06cc \u067e\u0631\u0627\u067e\u0631\u0679\u06cc\u0632 \u0645\u062c\u06be\u06d2 \u0648\u0627\u0679\u0633 \u0627\u06cc\u067e\u060c \u0627\u06cc\u0633 \u0627\u06cc\u0645 \u0627\u06cc\u0633 \u06cc\u0627 \u0627\u06cc \u0645\u06cc\u0644 \u06a9\u06d2 \u0630\u0631\u06cc\u0639\u06d2 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u0627\u067e \u0688\u06cc\u0679\u0633 \u0628\u06be\u06cc\u062c\u06d2\u06d4 \u06a9\u0633\u06cc \u0628\u06be\u06cc \u0648\u0642\u062a STOP \u0644\u06a9\u06be \u06a9\u0631 \u0627\u0633\u06d2 \u0628\u0646\u062f \u06a9\u06cc\u0627 \u062c\u0627 \u0633\u06a9\u062a\u0627 \u06c1\u06d2\u06d4", "Yes, I agree": "\u062c\u06cc \u06c1\u0627\u06ba\u060c \u0645\u062c\u06be\u06d2 \u0645\u0646\u0638\u0648\u0631 \u06c1\u06d2", "No, thanks": "\u0646\u06c1\u06cc\u06ba\u060c \u0634\u06a9\u0631\u06cc\u06c1", "Thank you. You will receive property updates, and you can reply STOP anytime.": "\u0634\u06a9\u0631\u06cc\u06c1\u06d4 \u0622\u067e \u06a9\u0648 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u0627\u067e \u0688\u06cc\u0679\u0633 \u0645\u0648\u0635\u0648\u0644 \u06c1\u0648\u06ba \u06af\u06cc\u060c \u0627\u0648\u0631 \u0622\u067e \u06a9\u0633\u06cc \u0628\u06be\u06cc \u0648\u0642\u062a STOP \u0644\u06a9\u06be \u06a9\u0631 \u0627\u0646\u06c1\u06cc\u06ba \u0628\u0646\u062f \u06a9\u0631 \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4", "No problem. We will only use your details for this request.": "\u06a9\u0648\u0626\u06cc \u0628\u0627\u062a \u0646\u06c1\u06cc\u06ba\u06d4 \u06c1\u0645 \u0622\u067e \u06a9\u06cc \u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0635\u0631\u0641 \u0627\u0633 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u06a9\u06d2 \u0644\u06cc\u06d2 \u0627\u0633\u062a\u0639\u0645\u0627\u0644 \u06a9\u0631\u06cc\u06ba \u06af\u06d2\u06d4", "Our team is available Sat\u2013Thu, 9 AM to 6 PM.": "\u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u06c1\u0641\u062a\u06c1 \u0633\u06d2 \u062c\u0645\u0639\u0631\u0627\u062a\u060c \u0635\u0628\u062d 9 \u0628\u062c\u06d2 \u0633\u06d2 \u0634\u0627\u0645 6 \u0628\u062c\u06d2 \u062a\u06a9 \u062f\u0633\u062a\u06cc\u0627\u0628 \u06c1\u06d2\u06d4", "I can pass your details to an agent, or you can call or WhatsApp us.": "\u0622\u067e \u06a9\u06cc \u062a\u0641\u0635\u06cc\u0644\u0627\u062a \u0627\u06cc\u062c\u0646\u0679 \u06a9\u0648 \u0628\u06be\u062c\u0648\u0627\u0626\u06cc \u062c\u0627 \u0633\u06a9\u062a\u06cc \u06c1\u06cc\u06ba\u060c \u06cc\u0627 \u0622\u067e \u06c1\u0645\u06cc\u06ba \u06a9\u0627\u0644 \u06cc\u0627 \u0648\u0627\u0679\u0633 \u0627\u06cc\u067e \u06a9\u0631 \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4", "I can save your search and have our team contact you when a match comes up. I will ask for your name, phone and your consent to receive updates.": "\u0622\u067e \u06a9\u06cc \u062a\u0644\u0627\u0634 \u0645\u062d\u0641\u0648\u0638 \u06a9\u06cc \u062c\u0627 \u0633\u06a9\u062a\u06cc \u06c1\u06d2\u060c \u0627\u0648\u0631 \u062c\u0628 \u06a9\u0648\u0626\u06cc \u0645\u0646\u0627\u0633\u0628 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u0622\u0626\u06d2 \u06af\u06cc \u062a\u0648 \u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u0622\u067e \u0633\u06d2 \u0631\u0627\u0628\u0637\u06c1 \u06a9\u0631\u06d2 \u06af\u06cc\u06d4 \u0627\u0633 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0622\u067e \u06a9\u0627 \u0646\u0627\u0645\u060c \u0641\u0648\u0646 \u0646\u0645\u0628\u0631 \u0627\u0648\u0631 \u0627\u067e \u0688\u06cc\u0679\u0633 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0631\u0636\u0627\u0645\u0646\u062f\u06cc \u062f\u0631\u06a9\u0627\u0631 \u06c1\u0648\u06af\u06cc\u06d4", "I could not find a close match. Try another area or budget, or talk to our team.": "\u06a9\u0648\u0626\u06cc \u0642\u0631\u06cc\u0628\u06cc \u0645\u0645\u0627\u062b\u0644 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u0646\u06c1\u06cc\u06ba \u0645\u0644\u06cc\u06d4 \u06a9\u0648\u0626\u06cc \u0627\u0648\u0631 \u0639\u0644\u0627\u0642\u06c1 \u06cc\u0627 \u0628\u062c\u0679 \u0622\u0632\u0645\u0627\u0626\u06cc\u06ba\u060c \u06cc\u0627 \u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u0633\u06d2 \u0628\u0627\u062a \u06a9\u0631\u06cc\u06ba\u06d4", "Our team can confirm it when they call. Would you like a visit?": "\u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u06a9\u0627\u0644 \u067e\u0631 \u0627\u0633 \u06a9\u06cc \u062a\u0635\u062f\u06cc\u0642 \u06a9\u0631 \u062f\u06d2 \u06af\u06cc\u06d4 \u06a9\u06cc\u0627 \u0622\u067e \u0648\u0632\u0679 \u06a9\u0631\u0646\u0627 \u0686\u0627\u06c1\u06cc\u06ba \u06af\u06d2\u061f", "I could not send this to our team just now, so it has not been recorded.": "\u06cc\u06c1 \u0627\u0628\u06be\u06cc \u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u06a9\u0648 \u0646\u06c1\u06cc\u06ba \u0628\u06be\u06cc\u062c\u0627 \u062c\u0627 \u0633\u06a9\u0627\u060c \u0627\u0633 \u0644\u06cc\u06d2 \u0627\u0633\u06d2 \u0631\u06cc\u06a9\u0627\u0631\u0688 \u0646\u06c1\u06cc\u06ba \u06a9\u06cc\u0627 \u06af\u06cc\u0627\u06d4", "Done. You are unsubscribed and will not receive property updates or campaign messages from us. We will still answer enquiries you send us.": "\u06c1\u0648 \u06af\u06cc\u0627\u06d4 \u0622\u067e \u06a9\u06cc \u0633\u0628\u0633\u06a9\u0631\u067e\u0634\u0646 \u062e\u062a\u0645 \u06a9\u0631 \u062f\u06cc \u06af\u0626\u06cc \u06c1\u06d2 \u0627\u0648\u0631 \u0622\u067e \u06a9\u0648 \u06c1\u0645\u0627\u0631\u06cc \u0637\u0631\u0641 \u0633\u06d2 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u0627\u067e \u0688\u06cc\u0679\u0633 \u06cc\u0627 \u0645\u06c1\u0645 \u06a9\u06d2 \u067e\u06cc\u063a\u0627\u0645\u0627\u062a \u0645\u0648\u0635\u0648\u0644 \u0646\u06c1\u06cc\u06ba \u06c1\u0648\u06ba \u06af\u06d2\u06d4 \u0622\u067e \u06a9\u06cc \u0628\u06be\u06cc\u062c\u06cc \u06c1\u0648\u0626\u06cc \u067e\u0648\u0686\u06be \u06af\u0686\u06be \u06a9\u0627 \u062c\u0648\u0627\u0628 \u06c1\u0645 \u067e\u06be\u0631 \u0628\u06be\u06cc \u062f\u06cc\u06ba \u06af\u06d2\u06d4", "I'm not sure about that. Would you like to talk to our team?": "\u0645\u062c\u06be\u06d2 \u0627\u0633 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba \u06cc\u0642\u06cc\u0646 \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u06d4 \u06a9\u06cc\u0627 \u0622\u067e \u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u0633\u06d2 \u0628\u0627\u062a \u06a9\u0631\u0646\u0627 \u0686\u0627\u06c1\u06cc\u06ba \u06af\u06d2\u061f", "I can book a visit, find a property, answer questions about a listing, or connect you with our team. What would you like?": "\u0622\u067e \u0648\u0632\u0679 \u0628\u06a9 \u06a9\u0631\u0648\u0627 \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u060c \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u062a\u0644\u0627\u0634 \u06a9\u0631 \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u060c \u06a9\u0633\u06cc \u0644\u0633\u0679\u0646\u06af \u06a9\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba \u0633\u0648\u0627\u0644 \u067e\u0648\u0686\u06be \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u060c \u06cc\u0627 \u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u0633\u06d2 \u0631\u0627\u0628\u0637\u06c1 \u06a9\u0631 \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4 \u0622\u067e \u06a9\u06cc\u0627 \u0686\u0627\u06c1\u06cc\u06ba \u06af\u06d2\u061f", "Book a visit": "\u0648\u0632\u0679 \u0628\u06a9 \u06a9\u0631\u06cc\u06ba", "Find a property": "\u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u062a\u0644\u0627\u0634 \u06a9\u0631\u06cc\u06ba", "Ask about a property": "\u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u06a9\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba \u067e\u0648\u0686\u06be\u06cc\u06ba", "Talk to an agent": "\u0627\u06cc\u062c\u0646\u0679 \u0633\u06d2 \u0628\u0627\u062a \u06a9\u0631\u06cc\u06ba", "Let's find your property. Are you looking to buy or rent?": "\u0622\u0626\u06cc\u06d2 \u0622\u067e \u06a9\u06cc \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u062a\u0644\u0627\u0634 \u06a9\u0631\u06cc\u06ba\u06d4 \u0622\u067e \u062e\u0631\u06cc\u062f\u0646\u0627 \u0686\u0627\u06c1\u062a\u06d2 \u06c1\u06cc\u06ba \u06cc\u0627 \u06a9\u0631\u0627\u0626\u06d2 \u067e\u0631 \u0644\u06cc\u0646\u0627\u061f", "Buy": "\u062e\u0631\u06cc\u062f\u06cc\u06ba", "Rent": "\u06a9\u0631\u0627\u0626\u06d2 \u067e\u0631 \u0644\u06cc\u06ba", "What type of property?": "\u06a9\u0633 \u0642\u0633\u0645 \u06a9\u06cc \u067e\u0631\u0627\u067e\u0631\u0679\u06cc\u061f", "Residential": "\u0631\u06c1\u0627\u0626\u0634\u06cc", "Commercial": "\u06a9\u0645\u0631\u0634\u0644", "Any type": "\u06a9\u0648\u0626\u06cc \u0628\u06be\u06cc \u0642\u0633\u0645", "What is your budget? Pick a range or type an amount, for example \"2 crore\".": "\u0622\u067e \u06a9\u0627 \u0628\u062c\u0679 \u06a9\u06cc\u0627 \u06c1\u06d2\u061f \u06a9\u0648\u0626\u06cc \u0631\u06cc\u0646\u062c \u0645\u0646\u062a\u062e\u0628 \u06a9\u0631\u06cc\u06ba \u06cc\u0627 \u0631\u0642\u0645 \u0644\u06a9\u06be\u06cc\u06ba\u060c \u0645\u062b\u0644\u0627\u064b \"2 \u06a9\u0631\u0648\u0691\"\u06d4", "What is your budget? Pick a range or type an amount, for example \"2 crore\" or \"80000\".": "\u0622\u067e \u06a9\u0627 \u0628\u062c\u0679 \u06a9\u06cc\u0627 \u06c1\u06d2\u061f \u06a9\u0648\u0626\u06cc \u0631\u06cc\u0646\u062c \u0645\u0646\u062a\u062e\u0628 \u06a9\u0631\u06cc\u06ba \u06cc\u0627 \u0631\u0642\u0645 \u0644\u06a9\u06be\u06cc\u06ba\u060c \u0645\u062b\u0644\u0627\u064b \"2 \u06a9\u0631\u0648\u0691\" \u06cc\u0627 \"80000\"\u06d4", "No limit": "\u06a9\u0648\u0626\u06cc \u062d\u062f \u0646\u06c1\u06cc\u06ba", "Any preferred area? This is optional.": "\u06a9\u0648\u0626\u06cc \u067e\u0633\u0646\u062f\u06cc\u062f\u06c1 \u0639\u0644\u0627\u0642\u06c1\u061f \u06cc\u06c1 \u0627\u062e\u062a\u06cc\u0627\u0631\u06cc \u06c1\u06d2\u06d4", "Any area": "\u06a9\u0648\u0626\u06cc \u0628\u06be\u06cc \u0639\u0644\u0627\u0642\u06c1", "Islamabad": "\u0627\u0633\u0644\u0627\u0645 \u0622\u0628\u0627\u062f", "Rawalpindi": "\u0631\u0627\u0648\u0644\u067e\u0646\u0688\u06cc", "Lahore": "\u0644\u0627\u06c1\u0648\u0631", "The closest available options are:": "\u0642\u0631\u06cc\u0628 \u062a\u0631\u06cc\u0646 \u062f\u0633\u062a\u06cc\u0627\u0628 \u0622\u067e\u0634\u0646\u0632 \u06cc\u06c1 \u06c1\u06cc\u06ba:", "Save my search": "\u0645\u06cc\u0631\u06cc \u062a\u0644\u0627\u0634 \u0645\u062d\u0641\u0648\u0638 \u06a9\u0631\u06cc\u06ba", "Save this search": "\u06cc\u06c1 \u062a\u0644\u0627\u0634 \u0645\u062d\u0641\u0648\u0638 \u06a9\u0631\u06cc\u06ba", "Browse all listings": "\u062a\u0645\u0627\u0645 \u0644\u0633\u0679\u0646\u06af\u0632 \u062f\u06cc\u06a9\u06be\u06cc\u06ba", "See all listings": "\u062a\u0645\u0627\u0645 \u0644\u0633\u0679\u0646\u06af\u0632 \u062f\u06cc\u06a9\u06be\u06cc\u06ba", "Here is what I found:": "\u06cc\u06c1 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc\u0632 \u062f\u0633\u062a\u06cc\u0627\u0628 \u06c1\u06cc\u06ba:", "Which one would you like to see?": "\u0622\u067e \u06a9\u0648\u0646 \u0633\u06cc \u062f\u06cc\u06a9\u06be\u0646\u0627 \u0686\u0627\u06c1\u06cc\u06ba \u06af\u06d2\u061f", "Which property would you like to ask about? Pick one or type its name or area.": "\u0622\u067e \u06a9\u0633 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u06a9\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba \u067e\u0648\u0686\u06be\u0646\u0627 \u0686\u0627\u06c1\u06cc\u06ba \u06af\u06d2\u061f \u0627\u06cc\u06a9 \u0645\u0646\u062a\u062e\u0628 \u06a9\u0631\u06cc\u06ba \u06cc\u0627 \u0627\u0633 \u06a9\u0627 \u0646\u0627\u0645 \u06cc\u0627 \u0639\u0644\u0627\u0642\u06c1 \u0644\u06a9\u06be\u06cc\u06ba\u06d4", "Ask me anything about it, for example \"Is it near a school?\" or \"What features does it have?\"": "\u0627\u0633 \u06a9\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba \u06a9\u0686\u06be \u0628\u06be\u06cc \u067e\u0648\u0686\u06be\u06cc\u06ba\u060c \u0645\u062b\u0644\u0627\u064b \"\u06a9\u06cc\u0627 \u06cc\u06c1 \u0627\u0633\u06a9\u0648\u0644 \u06a9\u06d2 \u0642\u0631\u06cc\u0628 \u06c1\u06d2\u061f\" \u06cc\u0627 \"\u0627\u0633 \u0645\u06cc\u06ba \u06a9\u06cc\u0627 \u062e\u0635\u0648\u0635\u06cc\u0627\u062a \u06c1\u06cc\u06ba\u061f\"", "What features does it have?": "\u0627\u0633 \u0645\u06cc\u06ba \u06a9\u06cc\u0627 \u062e\u0635\u0648\u0635\u06cc\u0627\u062a \u06c1\u06cc\u06ba\u061f", "What's nearby?": "\u0622\u0633 \u067e\u0627\u0633 \u06a9\u06cc\u0627 \u06c1\u06d2\u061f", "Is the price fair?": "\u06a9\u06cc\u0627 \u0642\u06cc\u0645\u062a \u0645\u0646\u0627\u0633\u0628 \u06c1\u06d2\u061f", "Other properties": "\u062f\u0648\u0633\u0631\u06cc \u067e\u0631\u0627\u067e\u0631\u0679\u06cc\u0632", "Would you like to see other properties or talk to our team?": "\u06a9\u06cc\u0627 \u0622\u067e \u062f\u0648\u0633\u0631\u06cc \u067e\u0631\u0627\u067e\u0631\u0679\u06cc\u0632 \u062f\u06cc\u06a9\u06be\u0646\u0627 \u0686\u0627\u06c1\u06cc\u06ba \u06af\u06d2 \u06cc\u0627 \u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u0633\u06d2 \u0628\u0627\u062a \u06a9\u0631\u0646\u0627 \u0686\u0627\u06c1\u06cc\u06ba \u06af\u06d2\u061f", "These similar properties are available:": "\u0627\u0633\u06cc \u0637\u0631\u062d \u06a9\u06cc \u06cc\u06c1 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc\u0632 \u062f\u0633\u062a\u06cc\u0627\u0628 \u06c1\u06cc\u06ba:", "Which property would you like to see? Pick one or type its name or area.": "\u0622\u067e \u06a9\u0648\u0646 \u0633\u06cc \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u062f\u06cc\u06a9\u06be\u0646\u0627 \u0686\u0627\u06c1\u06cc\u06ba \u06af\u06d2\u061f \u0627\u06cc\u06a9 \u0645\u0646\u062a\u062e\u0628 \u06a9\u0631\u06cc\u06ba \u06cc\u0627 \u0627\u0633 \u06a9\u0627 \u0646\u0627\u0645 \u06cc\u0627 \u0639\u0644\u0627\u0642\u06c1 \u0644\u06a9\u06be\u06cc\u06ba\u06d4", "Which day suits you? We show properties Saturday to Thursday.": "\u0622\u067e \u06a9\u06d2 \u0644\u06cc\u06d2 \u06a9\u0648\u0646 \u0633\u0627 \u062f\u0646 \u0645\u0646\u0627\u0633\u0628 \u06c1\u06d2\u061f \u06c1\u0645 \u06c1\u0641\u062a\u06c1 \u0633\u06d2 \u062c\u0645\u0639\u0631\u0627\u062a \u062a\u06a9 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc\u0632 \u062f\u06a9\u06be\u0627\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4", "Great. May I have your name?": "\u0628\u06c1\u062a \u0627\u0686\u06be\u0627\u06d4 \u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u0627\u067e\u0646\u0627 \u0646\u0627\u0645 \u0628\u062a\u0627\u0626\u06cc\u06ba\u06d4", "May I have your name so our team can reach you?": "\u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u0627\u067e\u0646\u0627 \u0646\u0627\u0645 \u0628\u062a\u0627\u0626\u06cc\u06ba \u062a\u0627\u06a9\u06c1 \u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u0622\u067e \u0633\u06d2 \u0631\u0627\u0628\u0637\u06c1 \u06a9\u0631 \u0633\u06a9\u06d2\u06d4", "(e.g. 0300 1234567)": "(\u0645\u062b\u0644\u0627\u064b 0300 1234567)", "Please confirm your visit:": "\u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u0627\u067e\u0646\u06d2 \u0648\u0632\u0679 \u06a9\u06cc \u062a\u0635\u062f\u06cc\u0642 \u06a9\u0631\u06cc\u06ba:", "Confirm booking": "\u0628\u06a9\u0646\u06af \u06a9\u06cc \u062a\u0635\u062f\u06cc\u0642 \u06a9\u0631\u06cc\u06ba", "Change time": "\u0648\u0642\u062a \u062a\u0628\u062f\u06cc\u0644 \u06a9\u0631\u06cc\u06ba", "Cancel": "\u0645\u0646\u0633\u0648\u062e \u06a9\u0631\u06cc\u06ba", "No problem, nothing was booked.": "\u06a9\u0648\u0626\u06cc \u0628\u0627\u062a \u0646\u06c1\u06cc\u06ba\u060c \u06a9\u0686\u06be \u0628\u06a9 \u0646\u06c1\u06cc\u06ba \u06c1\u0648\u0627\u06d4", "Your visit is booked. Your reference is:": "\u0622\u067e \u06a9\u0627 \u0648\u0632\u0679 \u0628\u06a9 \u06c1\u0648 \u06af\u06cc\u0627 \u06c1\u06d2\u06d4 \u0622\u067e \u06a9\u0627 \u0631\u06cc\u0641\u0631\u0646\u0633 \u0646\u0645\u0628\u0631 \u06cc\u06c1 \u06c1\u06d2:", "Request received. We will confirm your visit shortly.": "\u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0645\u0648\u0635\u0648\u0644 \u06c1\u0648 \u06af\u0626\u06cc \u06c1\u06d2\u06d4 \u06c1\u0645 \u062c\u0644\u062f \u0622\u067e \u06a9\u06d2 \u0648\u0632\u0679 \u06a9\u06cc \u062a\u0635\u062f\u06cc\u0642 \u06a9\u0631\u06cc\u06ba \u06af\u06d2\u06d4", "Find another property": "\u062f\u0648\u0633\u0631\u06cc \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u062a\u0644\u0627\u0634 \u06a9\u0631\u06cc\u06ba", "I'm done": "\u0628\u0633\u060c \u0634\u06a9\u0631\u06cc\u06c1", "Thank you! See you soon.": "\u0634\u06a9\u0631\u06cc\u06c1! \u062c\u0644\u062f \u0645\u0644\u0627\u0642\u0627\u062a \u06c1\u0648\u06af\u06cc\u06d4", "Have an agent contact me": "\u0627\u06cc\u062c\u0646\u0679 \u0645\u062c\u06be \u0633\u06d2 \u0631\u0627\u0628\u0637\u06c1 \u06a9\u0631\u06d2", "Call or WhatsApp": "\u06a9\u0627\u0644 \u06cc\u0627 \u0648\u0627\u0679\u0633 \u0627\u06cc\u067e", "I'm sorry to see you go. Please type the phone number you gave us so I can stop all messages to it.": "\u0622\u067e \u06a9\u06d2 \u062c\u0627\u0646\u06d2 \u06a9\u0627 \u0627\u0641\u0633\u0648\u0633 \u06c1\u06d2\u06d4 \u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u0648\u06c1 \u0641\u0648\u0646 \u0646\u0645\u0628\u0631 \u0644\u06a9\u06be\u06cc\u06ba \u062c\u0648 \u0622\u067e \u0646\u06d2 \u06c1\u0645\u06cc\u06ba \u062f\u06cc\u0627 \u062a\u06be\u0627 \u062a\u0627\u06a9\u06c1 \u0627\u0633 \u067e\u0631 \u062a\u0645\u0627\u0645 \u067e\u06cc\u063a\u0627\u0645\u0627\u062a \u0628\u0646\u062f \u06a9\u06cc\u06d2 \u062c\u0627 \u0633\u06a9\u06cc\u06ba\u06d4", "Assalam o Alaikum! How can I help you today?": "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u06cc\u06a9\u0645! \u0645\u06cc\u06ba \u0622\u062c \u0622\u067e \u06a9\u06cc \u06a9\u0633 \u0637\u0631\u062d \u0645\u062f\u062f \u06a9\u0631\u0648\u06ba\u061f", "Which one do you mean?": "\u0622\u067e \u06a9\u0648\u0646 \u0633\u06cc \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u0645\u0631\u0627\u062f \u0644\u06d2 \u0631\u06c1\u06d2 \u06c1\u06cc\u06ba\u061f", "I could not match that. Please pick from the options or tell me the area (e.g. Bahria Town, DHA, Blue Area).": "\u06cc\u06c1 \u0645\u062c\u06be\u06d2 \u0633\u0645\u062c\u06be \u0646\u06c1\u06cc\u06ba \u0622\u06cc\u0627\u06d4 \u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u0622\u067e\u0634\u0646\u0632 \u0645\u06cc\u06ba \u0633\u06d2 \u0645\u0646\u062a\u062e\u0628 \u06a9\u0631\u06cc\u06ba \u06cc\u0627 \u0639\u0644\u0627\u0642\u06c1 \u0628\u062a\u0627\u0626\u06cc\u06ba (\u0645\u062b\u0644\u0627\u064b \u0628\u062d\u0631\u06cc\u06c1 \u0679\u0627\u0624\u0646\u060c \u0688\u06cc \u0627\u06cc\u0686 \u0627\u06d2\u060c \u0628\u0644\u06cc\u0648 \u0627\u06cc\u0631\u06cc\u0627)\u06d4", "Please choose Buy or Rent.": "\u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u062e\u0631\u06cc\u062f\u06cc\u06ba \u06cc\u0627 \u06a9\u0631\u0627\u0626\u06d2 \u067e\u0631 \u0644\u06cc\u06ba \u0645\u06cc\u06ba \u0633\u06d2 \u0627\u0646\u062a\u062e\u0627\u0628 \u06a9\u0631\u06cc\u06ba\u06d4", "Please choose Residential, Commercial or Any type.": "\u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u0631\u06c1\u0627\u0626\u0634\u06cc\u060c \u06a9\u0645\u0631\u0634\u0644 \u06cc\u0627 \u06a9\u0648\u0626\u06cc \u0628\u06be\u06cc \u0642\u0633\u0645 \u0645\u0646\u062a\u062e\u0628 \u06a9\u0631\u06cc\u06ba\u06d4", "Please pick a range, or type an amount like \"2 crore\" or \"50 lakh\".": "\u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u06a9\u0648\u0626\u06cc \u0631\u06cc\u0646\u062c \u0645\u0646\u062a\u062e\u0628 \u06a9\u0631\u06cc\u06ba\u060c \u06cc\u0627 \u0631\u0642\u0645 \u0644\u06a9\u06be\u06cc\u06ba \u062c\u06cc\u0633\u06d2 \"2 \u06a9\u0631\u0648\u0691\" \u06cc\u0627 \"50 \u0644\u0627\u06a9\u06be\"\u06d4", "We are closed on Friday. Please choose another day, Saturday to Thursday.": "\u062c\u0645\u0639\u06c1 \u06a9\u0648 \u06c1\u0645 \u0628\u0646\u062f \u06c1\u0648\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4 \u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u06c1\u0641\u062a\u06c1 \u0633\u06d2 \u062c\u0645\u0639\u0631\u0627\u062a \u06a9\u06d2 \u062f\u0631\u0645\u06cc\u0627\u0646 \u06a9\u0648\u0626\u06cc \u0627\u0648\u0631 \u062f\u0646 \u0645\u0646\u062a\u062e\u0628 \u06a9\u0631\u06cc\u06ba\u06d4", "Please choose a day from the options, or type a day like \"Saturday\".": "\u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u0622\u067e\u0634\u0646\u0632 \u0645\u06cc\u06ba \u0633\u06d2 \u062f\u0646 \u0645\u0646\u062a\u062e\u0628 \u06a9\u0631\u06cc\u06ba\u060c \u06cc\u0627 \u062f\u0646 \u0644\u06a9\u06be\u06cc\u06ba \u062c\u06cc\u0633\u06d2 \"\u06c1\u0641\u062a\u06c1\"\u06d4", "Please type your name.": "\u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u0627\u067e\u0646\u0627 \u0646\u0627\u0645 \u0644\u06a9\u06be\u06cc\u06ba\u06d4", "That doesn't look like a Pakistani mobile number. Please enter it like 0300 1234567 or +92 300 1234567.": "\u06cc\u06c1 \u067e\u0627\u06a9\u0633\u062a\u0627\u0646\u06cc \u0645\u0648\u0628\u0627\u0626\u0644 \u0646\u0645\u0628\u0631 \u0646\u06c1\u06cc\u06ba \u0644\u06af\u062a\u0627\u06d4 \u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u0627\u0633\u06d2 \u0627\u0633 \u0637\u0631\u062d \u0644\u06a9\u06be\u06cc\u06ba: 0300 1234567 \u06cc\u0627 +92 300 1234567\u06d4", "That doesn't look like a Pakistani mobile number. Please enter it like 0300 1234567.": "\u06cc\u06c1 \u067e\u0627\u06a9\u0633\u062a\u0627\u0646\u06cc \u0645\u0648\u0628\u0627\u0626\u0644 \u0646\u0645\u0628\u0631 \u0646\u06c1\u06cc\u06ba \u0644\u06af\u062a\u0627\u06d4 \u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \u0627\u0633\u06d2 \u0627\u0633 \u0637\u0631\u062d \u0644\u06a9\u06be\u06cc\u06ba: 0300 1234567\u06d4", "Tap \"Confirm booking\" or type yes to confirm.": "\u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \"\u0628\u06a9\u0646\u06af \u06a9\u06cc \u062a\u0635\u062f\u06cc\u0642 \u06a9\u0631\u06cc\u06ba\" \u062f\u0628\u0627\u0626\u06cc\u06ba \u06cc\u0627 \u062a\u0635\u062f\u06cc\u0642 \u06a9\u06d2 \u0644\u06cc\u06d2 \u06c1\u0627\u06ba \u0644\u06a9\u06be\u06cc\u06ba\u06d4", "Sorry, I could not reach our system just now.": "\u0645\u0639\u0630\u0631\u062a\u060c \u0627\u0628\u06be\u06cc \u06c1\u0645\u0627\u0631\u06d2 \u0633\u0633\u0679\u0645 \u0633\u06d2 \u0631\u0627\u0628\u0637\u06c1 \u0646\u06c1\u06cc\u06ba \u06c1\u0648 \u0633\u06a9\u0627\u06d4", "View property": "\u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u062f\u06cc\u06a9\u06be\u06cc\u06ba", "I don't have nearby details for this property yet. Our team can tell you.": "\u0627\u0633 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u06a9\u06d2 \u0622\u0633 \u067e\u0627\u0633 \u06a9\u06cc \u062a\u0641\u0635\u06cc\u0644\u0627\u062a \u0627\u0628\u06be\u06cc \u0645\u06cc\u0631\u06d2 \u067e\u0627\u0633 \u0646\u06c1\u06cc\u06ba \u06c1\u06cc\u06ba\u06d4 \u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u0628\u062a\u0627 \u0633\u06a9\u062a\u06cc \u06c1\u06d2\u06d4", "I don't have a features list for this property yet.": "\u0627\u0633 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u06a9\u06cc \u062e\u0635\u0648\u0635\u06cc\u0627\u062a \u06a9\u06cc \u0641\u06c1\u0631\u0633\u062a \u0627\u0628\u06be\u06cc \u0645\u06cc\u0631\u06d2 \u067e\u0627\u0633 \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u06d4", "I don't have a typical rate for this area yet, so I can't say how the price compares. Our team can tell you.": "\u0627\u0633 \u0639\u0644\u0627\u0642\u06d2 \u06a9\u0627 \u0639\u0627\u0645 \u0631\u06cc\u0679 \u0627\u0628\u06be\u06cc \u0645\u06cc\u0631\u06d2 \u067e\u0627\u0633 \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u060c \u0627\u0633 \u0644\u06cc\u06d2 \u0642\u06cc\u0645\u062a \u06a9\u0627 \u0645\u0648\u0627\u0632\u0646\u06c1 \u0645\u0645\u06a9\u0646 \u0646\u06c1\u06cc\u06ba\u06d4 \u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u0628\u062a\u0627 \u0633\u06a9\u062a\u06cc \u06c1\u06d2\u06d4", "On selected properties you can pay in installments. Business Square units are booked with a small amount, then paid over 18 monthly installments with the balance on possession. Pasban Business Centre offices start from PKR 80 lac on a 2-year plan. Our team will confirm the plan for this property in writing. Would you like an agent to contact you?": "\u0645\u0646\u062a\u062e\u0628 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc\u0632 \u067e\u0631 \u0622\u067e \u0627\u0642\u0633\u0627\u0637 \u0645\u06cc\u06ba \u0627\u062f\u0627\u0626\u06cc\u06af\u06cc \u06a9\u0631 \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4 \u0628\u0632\u0646\u0633 \u0627\u0633\u06a9\u0648\u0627\u0626\u0631 \u06a9\u06d2 \u06cc\u0648\u0646\u0679 \u062a\u06be\u0648\u0691\u06cc \u0631\u0642\u0645 \u0633\u06d2 \u0628\u06a9 \u06c1\u0648\u062a\u06d2 \u06c1\u06cc\u06ba\u060c \u067e\u06be\u0631 18 \u0645\u0627\u06c1\u0627\u0646\u06c1 \u0627\u0642\u0633\u0627\u0637 \u0645\u06cc\u06ba \u0627\u062f\u0627\u0626\u06cc\u06af\u06cc \u06c1\u0648\u062a\u06cc \u06c1\u06d2 \u0627\u0648\u0631 \u0628\u0627\u0642\u06cc \u0631\u0642\u0645 \u0642\u0628\u0636\u06d2 \u067e\u0631 \u062f\u06cc \u062c\u0627\u062a\u06cc \u06c1\u06d2\u06d4 \u067e\u0627\u0633\u0628\u0627\u0646 \u0628\u0632\u0646\u0633 \u0633\u06cc\u0646\u0679\u0631 \u06a9\u06d2 \u062f\u0641\u0627\u062a\u0631 80 \u0644\u0627\u06a9\u06be \u0631\u0648\u067e\u06d2 \u0633\u06d2 \u0634\u0631\u0648\u0639 \u06c1\u0648\u062a\u06d2 \u06c1\u06cc\u06ba \u0627\u0648\u0631 2 \u0633\u0627\u0644 \u06a9\u06d2 \u067e\u0644\u0627\u0646 \u067e\u0631 \u062f\u0633\u062a\u06cc\u0627\u0628 \u06c1\u06cc\u06ba\u06d4 \u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u0627\u0633 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u06a9\u0627 \u067e\u0644\u0627\u0646 \u062a\u062d\u0631\u06cc\u0631\u06cc \u0637\u0648\u0631 \u067e\u0631 \u062a\u0635\u062f\u06cc\u0642 \u06a9\u0631\u06d2 \u06af\u06cc\u06d4 \u06a9\u06cc\u0627 \u0622\u067e \u0686\u0627\u06c1\u06cc\u06ba \u06af\u06d2 \u06a9\u06c1 \u0627\u06cc\u062c\u0646\u0679 \u0622\u067e \u0633\u06d2 \u0631\u0627\u0628\u0637\u06c1 \u06a9\u0631\u06d2\u061f", "Okay, I will reply in Urdu now.": "\u0679\u06be\u06cc\u06a9 \u06c1\u06d2\u060c \u0627\u0628 \u062c\u0648\u0627\u0628\u0627\u062a \u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u062f\u06cc\u06d2 \u062c\u0627\u0626\u06cc\u06ba \u06af\u06d2\u06d4 \u0622\u067e \u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u0644\u06a9\u06be \u0628\u06be\u06cc \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba \u0627\u0648\u0631 \u0645\u0627\u0626\u06cc\u06a9 \u062f\u0628\u0627 \u06a9\u0631 \u0628\u0648\u0644 \u0628\u06be\u06cc \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4", "The microphone is blocked. Allow microphone access in your browser, then tap the mic again.": "\u0645\u0627\u0626\u06cc\u06a9 \u0628\u0646\u062f \u06c1\u06d2\u06d4 \u0627\u067e\u0646\u06d2 \u0628\u0631\u0627\u0624\u0632\u0631 \u0645\u06cc\u06ba \u0645\u0627\u0626\u06cc\u06a9 \u06a9\u06cc \u0627\u062c\u0627\u0632\u062a \u062f\u06cc\u06ba\u060c \u067e\u06be\u0631 \u062f\u0648\u0628\u0627\u0631\u06c1 \u0645\u0627\u0626\u06cc\u06a9 \u062f\u0628\u0627\u0626\u06cc\u06ba\u06d4", "I did not hear anything. Tap the mic and try again.": "\u06a9\u0686\u06be \u0633\u0646\u0627\u0626\u06cc \u0646\u06c1\u06cc\u06ba \u062f\u06cc\u0627\u06d4 \u0645\u0627\u0626\u06cc\u06a9 \u062f\u0628\u0627 \u06a9\u0631 \u062f\u0648\u0628\u0627\u0631\u06c1 \u06a9\u0648\u0634\u0634 \u06a9\u0631\u06cc\u06ba\u06d4", "Voice input did not work this time. You can type instead.": "\u0627\u0633 \u0628\u0627\u0631 \u0622\u0648\u0627\u0632 \u0633\u06d2 \u0627\u0646 \u067e\u0679 \u06a9\u0627\u0645 \u0646\u06c1\u06cc\u06ba \u06a9\u0631 \u0633\u06a9\u0627\u06d4 \u0622\u067e \u0644\u06a9\u06be \u06a9\u0631 \u0628\u06be\u06cc \u0628\u06be\u06cc\u062c \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4", "Your device has no Urdu voice, so I cannot read Urdu aloud. Replies stay in text.": "\u0622\u067e \u06a9\u06d2 \u0688\u06cc\u0648\u0627\u0626\u0633 \u0645\u06cc\u06ba \u0627\u0631\u062f\u0648 \u0622\u0648\u0627\u0632 \u0645\u0648\u062c\u0648\u062f \u0646\u06c1\u06cc\u06ba\u060c \u0627\u0633 \u0644\u06cc\u06d2 \u062c\u0648\u0627\u0628\u0627\u062a \u0628\u0648\u0644 \u06a9\u0631 \u0646\u06c1\u06cc\u06ba \u0633\u0646\u0627\u0626\u06d2 \u062c\u0627 \u0633\u06a9\u062a\u06d2\u06d4 \u062c\u0648\u0627\u0628\u0627\u062a \u062a\u062d\u0631\u06cc\u0631\u06cc \u0631\u06c1\u06cc\u06ba \u06af\u06d2\u06d4", "Today": "\u0622\u062c", "Tomorrow": "\u06a9\u0644", "Sunday": "\u0627\u062a\u0648\u0627\u0631", "Monday": "\u067e\u06cc\u0631", "Tuesday": "\u0645\u0646\u06af\u0644", "Wednesday": "\u0628\u062f\u06be", "Thursday": "\u062c\u0645\u0639\u0631\u0627\u062a", "Friday": "\u062c\u0645\u0639\u06c1", "Saturday": "\u06c1\u0641\u062a\u06c1", "Available": "\u062f\u0633\u062a\u06cc\u0627\u0628", "Sold": "\u0641\u0631\u0648\u062e\u062a \u06c1\u0648 \u0686\u06a9\u06cc", "Rented": "\u06a9\u0631\u0627\u0626\u06d2 \u067e\u0631 \u062f\u06cc \u062c\u0627 \u0686\u06a9\u06cc", "Reserved": "\u0645\u062d\u0641\u0648\u0638 \u0634\u062f\u06c1", "Booked": "\u0628\u06a9 \u06c1\u0648 \u0686\u06a9\u06cc", "Under Offer": "\u0622\u0641\u0631 \u067e\u0631"};
   var DAY_UR = {"Today": "\u0622\u062c", "Tomorrow": "\u06a9\u0644", "Sunday": "\u0627\u062a\u0648\u0627\u0631", "Monday": "\u067e\u06cc\u0631", "Tuesday": "\u0645\u0646\u06af\u0644", "Wednesday": "\u0628\u062f\u06be", "Thursday": "\u062c\u0645\u0639\u0631\u0627\u062a", "Friday": "\u062c\u0645\u0639\u06c1", "Saturday": "\u06c1\u0641\u062a\u06c1"}, STATUS_UR = {"Available": "\u062f\u0633\u062a\u06cc\u0627\u0628", "Sold": "\u0641\u0631\u0648\u062e\u062a \u06c1\u0648 \u0686\u06a9\u06cc", "Rented": "\u06a9\u0631\u0627\u0626\u06d2 \u067e\u0631 \u062f\u06cc \u062c\u0627 \u0686\u06a9\u06cc", "Reserved": "\u0645\u062d\u0641\u0648\u0638 \u0634\u062f\u06c1", "Booked": "\u0628\u06a9 \u06c1\u0648 \u0686\u06a9\u06cc", "Under Offer": "\u0622\u0641\u0631 \u067e\u0631"}, NEAR_UR = {"a school": "\u0627\u0633\u06a9\u0648\u0644", "a park": "\u067e\u0627\u0631\u06a9", "a hospital": "\u06c1\u0633\u067e\u062a\u0627\u0644", "a market": "\u0645\u0627\u0631\u06a9\u06cc\u0679", "a mosque": "\u0645\u0633\u062c\u062f", "the main road": "\u0645\u06cc\u0646 \u0631\u0648\u0688", "school": "\u0627\u0633\u06a9\u0648\u0644", "park": "\u067e\u0627\u0631\u06a9", "hospital": "\u06c1\u0633\u067e\u062a\u0627\u0644", "market": "\u0645\u0627\u0631\u06a9\u06cc\u0679", "mosque": "\u0645\u0633\u062c\u062f", "main road": "\u0645\u06cc\u0646 \u0631\u0648\u0688"}, FEAT_UR = {"a swimming pool": "\u0633\u0648\u0626\u0645\u0646\u06af \u067e\u0648\u0644", "a garden": "\u0628\u0627\u063a", "solar panels": "\u0633\u0648\u0644\u0631 \u067e\u06cc\u0646\u0644", "furnishing": "\u0641\u0631\u0646\u06cc\u0686\u0631", "a lift": "\u0644\u0641\u0679", "backup power": "\u0628\u06cc\u06a9 \u0627\u067e \u067e\u0627\u0648\u0631", "security": "\u0633\u06cc\u06a9\u06cc\u0648\u0631\u0679\u06cc", "a gym": "\u062c\u0645", "a balcony or terrace": "\u0628\u0627\u0644\u06a9\u0646\u06cc \u06cc\u0627 \u0679\u06cc\u0631\u0633", "a basement": "\u0628\u06cc\u0633\u0645\u0646\u0679", "servant quarters": "\u0633\u0631\u0648\u0646\u0679 \u06a9\u0648\u0627\u0631\u0679\u0631", "a home theatre": "\u06c1\u0648\u0645 \u062a\u06be\u06cc\u0679\u0631", "parking": "\u067e\u0627\u0631\u06a9\u0646\u06af", "air conditioning": "\u0627\u06cc\u0626\u0631 \u06a9\u0646\u0688\u06cc\u0634\u0646\u0646\u06af"}, TIER_UR = {"Good price": "\u0627\u0686\u06be\u06cc \u0642\u06cc\u0645\u062a", "Fair price": "\u0645\u0646\u0627\u0633\u0628 \u0642\u06cc\u0645\u062a", "Above average": "\u0627\u0648\u0633\u0637 \u0633\u06d2 \u0632\u06cc\u0627\u062f\u06c1", "Premium price": "\u067e\u0631\u06cc\u0645\u06cc\u0645 \u0642\u06cc\u0645\u062a"};
   URDU[SCRIPT.welcome2] = "\u0622\u067e \u0645\u062c\u06be \u0633\u06d2 \u0648\u0632\u0679 \u0628\u06a9 \u06a9\u0631\u0648\u0627 \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u060c \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u062a\u0644\u0627\u0634 \u06a9\u0631 \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u060c \u06cc\u0627 \u06a9\u0633\u06cc \u0644\u0633\u0679\u0646\u06af \u06a9\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba \u0633\u0648\u0627\u0644 \u067e\u0648\u0686\u06be \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4 \u0622\u067e \u0644\u06a9\u06be \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba \u06cc\u0627 \u0622\u0648\u0627\u0632 \u06a9\u0627 \u0628\u0679\u0646 \u062f\u0628\u0627 \u06a9\u0631 \u0628\u0648\u0644 \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4";
+  var MORE_UR = {"Explore the website": "\u0648\u06cc\u0628 \u0633\u0627\u0626\u0679 \u062f\u06cc\u06a9\u06be\u06cc\u06ba", "Sorry, I could not process that just now.": "\u0645\u0639\u0630\u0631\u062a\u060c \u0645\u06cc\u06ba \u0627\u0628\u06be\u06cc \u0627\u0633 \u067e\u0631 \u06a9\u0627\u0631\u0631\u0648\u0627\u0626\u06cc \u0646\u06c1\u06cc\u06ba \u06a9\u0631 \u0633\u06a9\u06cc\u06d4", "Privacy Policy": "\u067e\u0631\u0627\u0626\u06cc\u0648\u06cc\u0633\u06cc \u067e\u0627\u0644\u06cc\u0633\u06cc"};
+  for (var mk in MORE_UR) URDU[mk] = MORE_UR[mk];
+  /* the general "We will call X." rule must not catch this longer sentence, so it goes first */
+  var CALL_CONFIRM_UR = [/^We will call (.+) to confirm\.$/, function (m) { return "\u06c1\u0645 \u062a\u0635\u062f\u06cc\u0642 \u06a9\u06d2 \u0644\u06cc\u06d2 " + m[1] + " \u067e\u0631 \u06a9\u0627\u0644 \u06a9\u0631\u06cc\u06ba \u06af\u06d2\u06d4"; }];
+  /* units and parking wording; listing names and addresses stay in English */
+  function unitsUr(x) {
+    return String(x).replace(/\bmarla\b/gi, "\u0645\u0631\u0644\u06c1").replace(/\bkanal\b/gi, "\u06a9\u0646\u0627\u0644").replace(/\bsq\.? ?ft\.?/gi, "\u0645\u0631\u0628\u0639 \u0641\u0679")
+      .replace(/(\d+) cars?\b/gi, "$1 \u06af\u0627\u0691\u06cc\u0627\u06ba").replace(/^Parking:/i, "\u067e\u0627\u0631\u06a9\u0646\u06af:");
+  }
+  function featUr(f) {
+    var t = f.trim(), i;
+    for (i = 0; i < FEAT.length; i++) if (/^[a-z ]+$/i.test(t) && t.split(" ").length <= 2 && FEAT[i][1].test(t) && FEAT_UR[FEAT[i][2]]) return FEAT_UR[FEAT[i][2]];
+    return unitsUr(t);
+  }
   function dUr(x) { return DAY_UR[x] || x; }
+  function onDay(x) { return dUr(x) + (x === "Today" || x === "Tomorrow" ? "" : " \u06a9\u0648"); }
   function sUr(x) { return STATUS_UR[x] || x; }
   var URDU_RULES = [
     [/^Call (.+) or WhatsApp us: (.+)$/, function (m) { return "\u06a9\u0627\u0644 \u06a9\u0631\u06cc\u06ba: " + m[1] + " \u06cc\u0627 \u0648\u0627\u0679\u0633 \u0627\u06cc\u067e \u06a9\u0631\u06cc\u06ba: " + m[2]; }],
@@ -503,7 +631,7 @@
     [/^Thanks, (.+)\. What is your phone number\? Our agent will use it to contact you\.$/, function (m) { return "\u0634\u06a9\u0631\u06cc\u06c1\u060c " + m[1] + "\u06d4 \u0622\u067e \u06a9\u0627 \u0641\u0648\u0646 \u0646\u0645\u0628\u0631 \u06a9\u06cc\u0627 \u06c1\u06d2\u061f \u06c1\u0645\u0627\u0631\u0627 \u0627\u06cc\u062c\u0646\u0679 \u0627\u0633\u06cc \u067e\u0631 \u0631\u0627\u0628\u0637\u06c1 \u06a9\u0631\u06d2 \u06af\u0627\u06d4"; }],
     [/^Ask or book: (.+)$/, function (m) { return "\u067e\u0648\u0686\u06be\u06cc\u06ba \u06cc\u0627 \u0628\u06a9 \u06a9\u0631\u06cc\u06ba: " + m[1]; }],
     [/^Book: (.+)$/, function (m) { return "\u0628\u06a9 \u06a9\u0631\u06cc\u06ba: " + m[1]; }],
-    [/^What time on (.+)\?$/, function (m) { return dUr(m[1]) + " \u06a9\u0648 \u06a9\u0633 \u0648\u0642\u062a\u061f"; }],
+    [/^What time on (.+)\?$/, function (m) { return onDay(m[1]) + " \u06a9\u0633 \u0648\u0642\u062a\u061f"; }],
     [/^This property is currently (.+)\. You can still ask about it, but I can't book a visit for it\.$/, function (m) { return "\u06cc\u06c1 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u0627\u0633 \u0648\u0642\u062a " + sUr(m[1]) + " \u06c1\u06d2\u06d4 \u0622\u067e \u0627\u0633 \u06a9\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba \u067e\u06be\u0631 \u0628\u06be\u06cc \u067e\u0648\u0686\u06be \u0633\u06a9\u062a\u06d2 \u06c1\u06cc\u06ba\u060c \u0644\u06cc\u06a9\u0646 \u0627\u0633 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0648\u0632\u0679 \u0628\u06a9 \u0646\u06c1\u06cc\u06ba \u06c1\u0648 \u0633\u06a9\u062a\u0627\u06d4"; }],
     [/^(.+) is currently (.+), so I can't book a visit for it\.$/, function (m) { return m[1] + " \u0627\u0633 \u0648\u0642\u062a " + sUr(m[2]) + " \u06c1\u06d2\u060c \u0627\u0633 \u0644\u06cc\u06d2 \u0627\u0633 \u06a9\u0627 \u0648\u0632\u0679 \u0628\u06a9 \u0646\u06c1\u06cc\u06ba \u06c1\u0648 \u0633\u06a9\u062a\u0627\u06d4"; }],
     [/^I don't have that detail for this property\. (.+)$/, function (m) { return "\u0627\u0633 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u06a9\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba \u06cc\u06c1 \u062a\u0641\u0635\u06cc\u0644 \u0645\u06cc\u0631\u06d2 \u067e\u0627\u0633 \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u06d4 " + trLine(m[1]); }],
@@ -512,7 +640,7 @@
     [/^Here are available (?:(residential|commercial) )?(property|rental) options within (.+?)(?: in ([^:]+))?:$/, function (m) { return (m[3] === "any budget" ? "" : m[3] + " \u06a9\u06d2 \u0627\u0646\u062f\u0631 ") + "\u062f\u0633\u062a\u06cc\u0627\u0628 " + (m[1] ? (m[1] === "residential" ? "\u0631\u06c1\u0627\u0626\u0634\u06cc " : "\u06a9\u0645\u0631\u0634\u0644 ") : "") + (m[2] === "rental" ? "\u06a9\u0631\u0627\u0626\u06d2 \u06a9\u06cc \u067e\u0631\u0627\u067e\u0631\u0679\u06cc\u0632" : "\u067e\u0631\u0627\u067e\u0631\u0679\u06cc\u0632") + (m[4] ? " (" + (URDU[m[4]] || m[4]) + "):" : ":"); }],
     [/^Our visit slots are (.+)\. Which works\?$/, function (m) { return "\u06c1\u0645\u0627\u0631\u06d2 \u0648\u0632\u0679 \u06a9\u06d2 \u0627\u0648\u0642\u0627\u062a \u06cc\u06c1 \u06c1\u06cc\u06ba: " + m[1].replace(/, /g, "\u060c ") + "\u06d4 \u0622\u067e \u06a9\u06d2 \u0644\u06cc\u06d2 \u06a9\u0648\u0646 \u0633\u0627 \u0645\u0646\u0627\u0633\u0628 \u06c1\u06d2\u061f"; }],
     [/^\u2022 (.+) \((.+)\) at (.+)$/, function (m) { return "\u2022 " + dUr(m[1]) + " (" + m[2] + ") \u06a9\u0648 " + m[3]; }],
-    [/^(Today|Tomorrow|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday) at (.+)$/, function (m) { return dUr(m[1]) + " \u06a9\u0648 " + m[2]; }],
+    [/^(Today|Tomorrow|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday) at (.+)$/, function (m) { return onDay(m[1]) + " " + m[2]; }],
     [/^We will call (.+)\.$/, function (m) { return "\u06c1\u0645 \u0622\u067e \u06a9\u0648 " + m[1] + " \u067e\u0631 \u06a9\u0627\u0644 \u06a9\u0631\u06cc\u06ba \u06af\u06d2\u06d4"; }],
     [/^I could not record that just now\. Please WhatsApp us the word STOP at (.+) and we will stop all messages\.$/, function (m) { return "\u06cc\u06c1 \u0627\u0628\u06be\u06cc \u0631\u06cc\u06a9\u0627\u0631\u0688 \u0646\u06c1\u06cc\u06ba \u06c1\u0648 \u0633\u06a9\u0627\u06d4 \u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 " + m[1] + " \u067e\u0631 \u06c1\u0645\u06cc\u06ba \u0648\u0627\u0679\u0633 \u0627\u06cc\u067e \u067e\u0631 STOP \u0644\u06a9\u06be \u0628\u06be\u06cc\u062c\u06cc\u06ba\u060c \u06c1\u0645 \u062a\u0645\u0627\u0645 \u067e\u06cc\u063a\u0627\u0645\u0627\u062a \u0628\u0646\u062f \u06a9\u0631 \u062f\u06cc\u06ba \u06af\u06d2\u06d4"; }],
     [/^Please tap "(.+)" or "(.+)" \(or type yes or no\)\. Choosing No still lets us handle your request\.$/, function (m) { return "\u0628\u0631\u0627\u06c1\u0650 \u06a9\u0631\u0645 \"" + trLine(m[1]) + "\" \u06cc\u0627 \"" + trLine(m[2]) + "\" \u062f\u0628\u0627\u0626\u06cc\u06ba (\u06cc\u0627 \u06c1\u0627\u06ba \u06cc\u0627 \u0646\u06c1\u06cc\u06ba \u0644\u06a9\u06be\u06cc\u06ba)\u06d4 \u0646\u06c1\u06cc\u06ba \u0645\u0646\u062a\u062e\u0628 \u06a9\u0631\u0646\u06d2 \u067e\u0631 \u0628\u06be\u06cc \u06c1\u0645 \u0622\u067e \u06a9\u06cc \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u067e\u0631 \u06a9\u0627\u0645 \u06a9\u0631\u06cc\u06ba \u06af\u06d2\u06d4"; }],
@@ -520,9 +648,9 @@
     [/^Yes, (a school|a park|a hospital|a market|a mosque|the main road) is about (\S+) minutes away\.$/, function (m) { return "\u062c\u06cc \u06c1\u0627\u06ba\u060c " + NEAR_UR[m[1]] + " \u062a\u0642\u0631\u06cc\u0628\u0627\u064b " + m[2] + " \u0645\u0646\u0679 \u06a9\u06d2 \u0641\u0627\u0635\u0644\u06d2 \u067e\u0631 \u06c1\u06d2\u06d4"; }],
     [/^I don't have the distance to (.+) for this property\. Our team can confirm it for you\.$/, function (m) { return "\u0627\u0633 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u0633\u06d2 " + (NEAR_UR[m[1]] || m[1]) + " \u06a9\u0627 \u0641\u0627\u0635\u0644\u06c1 \u0645\u06cc\u0631\u06d2 \u067e\u0627\u0633 \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u06d4 \u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u0627\u0633 \u06a9\u06cc \u062a\u0635\u062f\u06cc\u0642 \u06a9\u0631 \u0633\u06a9\u062a\u06cc \u06c1\u06d2\u06d4"; }],
     [/^Nearby \(by travel time\): (.+)\.$/, function (m) { return "\u0622\u0633 \u067e\u0627\u0633 (\u0633\u0641\u0631 \u06a9\u06d2 \u0648\u0642\u062a \u06a9\u06d2 \u0644\u062d\u0627\u0638 \u0633\u06d2): " + m[1].split(", ").map(function (x) { var k = x.match(/^(.+) (\d+) min$/); return k ? (NEAR_UR[k[1]] || k[1]) + " " + k[2] + " \u0645\u0646\u0679" : x; }).join("\u060c ") + "\u06d4"; }],
-    [/^Yes, it has (.+?) \((.+)\)\.$/, function (m) { return "\u062c\u06cc \u06c1\u0627\u06ba\u060c \u0627\u0633 \u0645\u06cc\u06ba " + (FEAT_UR[m[1]] || m[1]) + " \u0645\u0648\u062c\u0648\u062f \u06c1\u06d2 (" + m[2] + ")\u06d4"; }],
+    [/^Yes, it has (.+?) \((.+)\)\.$/, function (m) { return "\u062c\u06cc \u06c1\u0627\u06ba\u060c \u0627\u0633 \u0645\u06cc\u06ba " + (FEAT_UR[m[1]] || m[1]) + " \u0645\u0648\u062c\u0648\u062f \u06c1\u06d2 (" + m[2].split(", ").map(featUr).join("\u060c ") + ")\u06d4"; }],
     [/^I don't see (.+?) listed for this property\. Our team can double-check\.$/, function (m) { return "\u0627\u0633 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u06a9\u06d2 \u0644\u06cc\u06d2 " + (FEAT_UR[m[1]] || m[1]) + " \u062f\u0631\u062c \u0646\u06c1\u06cc\u06ba \u06c1\u06d2\u06d4 \u06c1\u0645\u0627\u0631\u06cc \u0679\u06cc\u0645 \u062f\u0648\u0628\u0627\u0631\u06c1 \u0686\u06cc\u06a9 \u06a9\u0631 \u0633\u06a9\u062a\u06cc \u06c1\u06d2\u06d4"; }],
-    [/^Features: (.+)\.$/, function (m) { return "\u062e\u0635\u0648\u0635\u06cc\u0627\u062a: " + m[1] + "\u06d4"; }],
+    [/^Features: (.+)\.$/, function (m) { return "\u062e\u0635\u0648\u0635\u06cc\u0627\u062a: " + m[1].split(", ").map(featUr).join("\u060c ") + "\u06d4"; }],
     [/^At about Rs ([\d,]+) (per sq ft(?: per month)?), this is (within the typical range|(\d+)% (below|above) the typical rate) for (.+?) \(typically Rs ([\d,]+) to ([\d,]+)\), so I would rate it \u201c(.+?)\u201d\. It is a guide, not a valuation\.( These are demo rates for now\.)?$/, function (m) {
       var unit = "\u0641\u06cc \u0645\u0631\u0628\u0639 \u0641\u0679" + (/month/.test(m[2]) ? " \u0645\u0627\u06c1\u0627\u0646\u06c1" : "");
       var where = m[3] === "within the typical range" ? "\u0639\u0627\u0645 \u0631\u06cc\u0646\u062c \u06a9\u06d2 \u0627\u0646\u062f\u0631 \u06c1\u06d2" : "\u0639\u0627\u0645 \u0631\u06cc\u0679 \u0633\u06d2 " + m[4] + "% " + (m[5] === "below" ? "\u06a9\u0645" : "\u0632\u06cc\u0627\u062f\u06c1") + " \u06c1\u06d2";
@@ -530,7 +658,7 @@
     [/^(.+) has (\d+) bedrooms and (\d+) bathrooms\.$/, function (m) { return m[1] + " \u0645\u06cc\u06ba " + m[2] + " \u0628\u06cc\u0688 \u0631\u0648\u0645 \u0627\u0648\u0631 " + m[3] + " \u0628\u0627\u062a\u06be \u0631\u0648\u0645 \u06c1\u06cc\u06ba\u06d4"; }],
     [/^(.+) has (\d+) bedrooms\.$/, function (m) { return m[1] + " \u0645\u06cc\u06ba " + m[2] + " \u0628\u06cc\u0688 \u0631\u0648\u0645 \u06c1\u06cc\u06ba\u06d4"; }],
     [/^It has (\d+) bathrooms\.$/, function (m) { return "\u0627\u0633 \u0645\u06cc\u06ba " + m[1] + " \u0628\u0627\u062a\u06be \u0631\u0648\u0645 \u06c1\u06cc\u06ba\u06d4"; }],
-    [/^The area is (.+)\.$/, function (m) { return "\u0631\u0642\u0628\u06c1 " + m[1] + " \u06c1\u06d2\u06d4"; }],
+    [/^The area is (.+)\.$/, function (m) { return "\u0631\u0642\u0628\u06c1 " + unitsUr(m[1]) + " \u06c1\u06d2\u06d4"; }],
     [/^It is in (.+)\.$/, function (m) { return "\u06cc\u06c1 " + m[1] + " \u0645\u06cc\u06ba \u06c1\u06d2\u06d4"; }],
     [/^(.+) is (PKR .+)\.$/, function (m) { return m[1] + " \u06a9\u06cc \u0642\u06cc\u0645\u062a " + m[2] + " \u06c1\u06d2\u06d4"; }]
   ];
@@ -550,6 +678,7 @@
     return s;
   }
   function validName(n) { return n.length >= 2 && n.length <= 60 && !/\d{3,}/.test(n) && /[A-Za-z\u0600-\u06ff]/.test(n); }
+  URDU_RULES.unshift(CALL_CONFIRM_UR);
   function trLine(l) {
     if (URDU[l] != null) return URDU[l];
     for (var i = 0; i < URDU_RULES.length; i++) { var m = l.match(URDU_RULES[i][0]); if (m) return URDU_RULES[i][1](m); }
@@ -587,6 +716,9 @@
     if (!el.box) return;
     if (ur) { el.box.classList.add("ur"); loadUrduFont(); } else el.box.classList.remove("ur");
     el.input.placeholder = ph();
+    el.input.setAttribute("aria-label", ur ? "\u067e\u06cc\u063a\u0627\u0645" : "Message");
+    el.x.setAttribute("aria-label", ur ? "\u0686\u06cc\u0679 \u0628\u0646\u062f \u06a9\u0631\u06cc\u06ba" : "Close chat");
+    el.box.setAttribute("aria-label", ur ? "\u062d\u06cc\u0627 \u0686\u06cc\u0679" : "Haya chat");
     el.send.title = ur ? "\u0628\u06be\u06cc\u062c\u06cc\u06ba" : "Send"; el.send.setAttribute("aria-label", el.send.title);
     el.sub.textContent = ur ? "\u0622\u067e \u06a9\u06cc \u06c1\u0648\u0645\u06cc \u0627\u06d2 \u0622\u0626\u06cc \u0627\u0633\u0633\u0679\u0646\u0679" : "Your Homy AI Assistant";
     el.btn.setAttribute("aria-label", ur ? "\u062d\u06cc\u0627 \u0633\u06d2 \u0686\u06cc\u0679 \u06a9\u0631\u06cc\u06ba" : "Chat with Haya");
@@ -634,9 +766,9 @@
     setTimeout(function () { d.remove(); it.fn(); scroll(); pump(); }, it.ms);
   }
   /* say(text, cls, instant, after): instant skips the dots (used after a wait() that already showed them) */
-  function say(text, cls, instant, after) {
+  function say(text, cls, instant, after, asIs) {
     q(function () {
-      var shown = tr(text), m = make("div", "hc-m bot" + (cls ? " " + cls : ""), shown);
+      var shown = asIs ? text : tr(text), m = make("div", "hc-m bot" + (cls ? " " + cls : ""), shown);
       m.setAttribute("dir", "auto");
       el.log.appendChild(wrapMsg(m, "bot"));
       speakText(shown);
@@ -676,11 +808,11 @@
   function renderCard(l) {
     var c = make("div", "hc-card");
     c.appendChild(make("b", null, l.title));
-    c.appendChild(document.createTextNode(l.location + " \u00b7 " + l.area + (l.beds ? " \u00b7 " + l.beds + (state.lang === "ur" ? " \u0628\u06cc\u0688" : " beds") : "")));
+    c.appendChild(document.createTextNode(l.location + " \u00b7 " + (state.lang === "ur" ? unitsUr(l.area) : l.area) + (l.beds ? " \u00b7 " + l.beds + (state.lang === "ur" ? " \u0628\u06cc\u0688" : " beds") : "")));
     c.appendChild(document.createElement("br"));
     c.appendChild(make("em", null, tr(priceText(l)) + (isAvail(l) ? "" : " \u00b7 " + tr(status(l)))));
     c.appendChild(document.createElement("br"));
-    var a = make("a", null, tr("View property")); a.href = pageUrl(l); c.setAttribute("dir", "auto");
+    var a = make("a", null, tr("View property")); a.href = pageUrl(l); c.setAttribute("dir", state.lang === "ur" ? "rtl" : "auto");
     c.appendChild(a);
     el.log.appendChild(c);
   }
@@ -859,6 +991,7 @@
     { id: "terms", url: "terms-of-service.html", k: /\bterms\b/, en: "Terms of Service", ur: "سروس کی شرائط", d: "The terms for using this website." },
     { id: "home", url: "index.html", k: /\bhome ?page\b|main page|go (back )?home|back (to )?home|start page/, en: "Home", ur: "ہوم", d: "Back to the start." }
   ];
+  var SITE_UR = {"pasbanlg": "\u06a9\u0633\u06cc \u0628\u06be\u06cc \u0645\u0648\u0628\u0627\u0626\u0644 \u0634\u0627\u067e \u067e\u0631 \u0679\u06cc\u067e \u06a9\u0631 \u06a9\u06d2 \u0627\u0633 \u06a9\u0627 \u0633\u0627\u0626\u0632\u060c \u0642\u06cc\u0645\u062a \u0627\u0648\u0631 \u0627\u062f\u0627\u0626\u06cc\u06af\u06cc \u06a9\u0627 \u067e\u0644\u0627\u0646 \u062f\u06cc\u06a9\u06be\u06cc\u06ba\u06d4", "floor": "\u06a9\u0633\u06cc \u0628\u06be\u06cc \u06cc\u0648\u0646\u0679 \u067e\u0631 \u0679\u06cc\u067e \u06a9\u0631 \u06a9\u06d2 \u0627\u0633 \u06a9\u0627 \u0633\u0627\u0626\u0632\u060c \u0642\u06cc\u0645\u062a \u0627\u0648\u0631 \u0627\u062f\u0627\u0626\u06cc\u06af\u06cc \u06a9\u0627 \u067e\u0644\u0627\u0646 \u062f\u06cc\u06a9\u06be\u06cc\u06ba\u06d4", "pasban": "6th Road\u060c \u0631\u0627\u0648\u0644\u067e\u0646\u0688\u06cc \u0645\u06cc\u06ba \u06c1\u0645\u0627\u0631\u0627 \u06a9\u0645\u0631\u0634\u0644 \u0679\u0627\u0648\u0631\u06d4", "bsq": "234 \u0645\u0631\u0628\u0639 \u0641\u0679 \u0633\u06d2 \u0634\u0631\u0648\u0639 \u06c1\u0648\u0646\u06d2 \u0648\u0627\u0644\u06d2 \u06cc\u0648\u0646\u0679\u060c 18 \u0645\u0627\u06c1 \u06a9\u06d2 \u0642\u0633\u0637\u0648\u06ba \u06a9\u06d2 \u067e\u0644\u0627\u0646 \u06a9\u06d2 \u0633\u0627\u062a\u06be\u06d4", "listings": "\u062a\u0645\u0627\u0645 \u062f\u0633\u062a\u06cc\u0627\u0628 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc\u0632 \u062f\u06cc\u06a9\u06be\u06cc\u06ba \u0627\u0648\u0631 \u0641\u0644\u0679\u0631 \u06a9\u0631\u06cc\u06ba\u06d4", "properties": "\u06c1\u0645\u0627\u0631\u06d2 \u067e\u0631\u0627\u062c\u06cc\u06a9\u0679\u0633 \u0627\u0648\u0631 \u067e\u0631\u0627\u067e\u0631\u0679\u06cc\u0632 \u0627\u06cc\u06a9 \u06c1\u06cc \u062c\u06af\u06c1\u06d4", "sell": "\u0645\u0646\u0627\u0633\u0628 \u0642\u06cc\u0645\u062a \u06a9\u0627 \u0627\u0646\u062f\u0627\u0632\u06c1 \u0644\u06cc\u06ba \u0627\u0648\u0631 \u0627\u067e\u0646\u06cc \u067e\u0631\u0627\u067e\u0631\u0679\u06cc \u06c1\u0645\u0627\u0631\u06d2 \u0633\u0627\u062a\u06be \u0644\u0633\u0679 \u06a9\u0631\u06cc\u06ba\u06d4", "how": "\u067e\u06c1\u0644\u06cc \u06a9\u0627\u0644 \u0633\u06d2 \u0686\u0627\u0628\u06cc \u0645\u0644\u0646\u06d2 \u062a\u06a9 \u06a9\u06d2 \u0645\u0631\u0627\u062d\u0644\u06d4", "faq": "\u0633\u0628 \u0633\u06d2 \u0632\u06cc\u0627\u062f\u06c1 \u067e\u0648\u0686\u06be\u06d2 \u062c\u0627\u0646\u06d2 \u0648\u0627\u0644\u06d2 \u0633\u0648\u0627\u0644\u0627\u062a \u06a9\u06d2 \u062c\u0648\u0627\u0628\u06d4", "about": "\u06c1\u0645 \u06a9\u0648\u0646 \u06c1\u06cc\u06ba \u0627\u0648\u0631 \u06c1\u0648\u0645\u06cc \u06a9\u06d2 \u067e\u06cc\u0686\u06be\u06d2 \u06a9\u0648\u0646 \u06c1\u06d2\u06d4", "contact": "\u06a9\u0627\u0644\u060c \u0648\u0627\u0679\u0633 \u0627\u06cc\u067e \u06cc\u0627 \u0627\u06cc \u0645\u06cc\u0644 \u06a9\u0631\u06cc\u06ba\u060c \u06cc\u0627 \u06c1\u0645\u0627\u0631\u06d2 \u0627\u0633\u0644\u0627\u0645 \u0622\u0628\u0627\u062f \u0622\u0641\u0633 \u0622\u0626\u06cc\u06ba\u06d4", "privacy": "\u06c1\u0645 \u0622\u067e \u06a9\u06cc \u0645\u0639\u0644\u0648\u0645\u0627\u062a \u06a9\u06cc\u0633\u06d2 \u0627\u0633\u062a\u0639\u0645\u0627\u0644 \u06a9\u0631\u062a\u06d2 \u06c1\u06cc\u06ba\u06d4", "terms": "\u0627\u0633 \u0648\u06cc\u0628 \u0633\u0627\u0626\u0679 \u06a9\u06d2 \u0627\u0633\u062a\u0639\u0645\u0627\u0644 \u06a9\u06cc \u0634\u0631\u0627\u0626\u0637\u06d4", "home": "\u0634\u0631\u0648\u0639 \u06a9\u06d2 \u0635\u0641\u062d\u06d2 \u067e\u0631 \u0648\u0627\u067e\u0633\u06d4"};
   var NAV_VERB = /\b(go to|goto|open|take me|bring me|navigate|where('s| is| can i find| do i find)|how do i (get|find)|find (the|your)|link (to|for)|visit (the|your)|show me (the|your)|page|section|website|site)\b/;
   var NAV_GO = /^\s*(?:(?:hey|hi|hello)\s+\w+[\s,]+)?(?:please\s+)?open\b|\b(?:can|could|will|would) you (?:please )?open\b|\bplease open\b|\bopen\b.*\bpage\b|\bpage\b.*\b(?:open|kholo|khol do)\b|\b(?:take me|go to|goto|bring me|navigate)\b/;
   var NAV_BARE = /^(the |your |a )?(faqs?|about( us)?|privacy( policy)?|terms( of service)?|how it works|sell( your property)?|floor ?plan|3 ?d floor ?plan|pasban( business centre)?|business square|listings?|home)\??$/;
@@ -901,7 +1034,7 @@
   function navOffer(p) {
     state.step = "idle";
     if (curPage() === p.url && !(p.hash && document.querySelector(p.hash))) {
-      say(L("You are already on the " + p.en + " page. " + p.d, "\u0622\u067e \u067e\u06c1\u0644\u06d2 \u06c1\u06cc " + p.ur + " \u06a9\u06d2 \u0635\u0641\u062d\u06d2 \u067e\u0631 \u06c1\u06cc\u06ba\u06d4"));
+      say(L("You are already on the " + p.en + " page. " + p.d, "\u0622\u067e \u067e\u06c1\u0644\u06d2 \u06c1\u06cc " + p.ur + " \u06a9\u06d2 \u0635\u0641\u062d\u06d2 \u067e\u0631 \u06c1\u06cc\u06ba\u06d4 " + (SITE_UR[p.id] || "")));
       return menuOnly();
     }
     goPage(p);
@@ -1159,7 +1292,7 @@
     state.step = "consent";
     say(SCRIPT.consent, "", false, function (m) {
       m.appendChild(document.createElement("br"));
-      var a = make("a", null, "Privacy Policy"); a.href = CONFIG.PRIVACY_URL; a.target = "_blank"; a.rel = "noopener";
+      var a = make("a", null, tr("Privacy Policy")); a.href = CONFIG.PRIVACY_URL; a.target = "_blank"; a.rel = "noopener";
       m.appendChild(a);
     });
     chips([{ label: SCRIPT.consentYes, go: function () { setConsent(true); } }, { label: SCRIPT.consentNo, go: function () { setConsent(false); } }]);
@@ -1206,7 +1339,7 @@
         /* a token is shown only when the POS issued one */
         say("Your visit is booked. Your reference is:", "ok", true, function (m) {
           m.appendChild(make("span", "tok", r.token));
-          m.appendChild(document.createTextNode(L.property.title + "\n" + L.day + " at " + L.slot + "\nWe will call " + L.phone + " to confirm."));
+          m.appendChild(document.createTextNode(L.property.title + "\n" + tr(L.day + " at " + L.slot + "\nWe will call " + L.phone + " to confirm.")));
         });
       } else {
         say("Request received. We will confirm your visit shortly.\n" + L.property.title + "\n" + L.day + " at " + L.slot + "\nWe will call " + L.phone + ".", "ok", true);
@@ -1306,7 +1439,7 @@
     var l = aiListing(s.property_id);
     /* navigate: navOffer() already says its own line, so skip the AI sentence to avoid a double reply */
     var navTarget = act === "navigate" ? SITE.filter(function (x) { return x.id === s.page; })[0] : null;
-    if (reply && !navTarget) say(reply, "", true);
+    if (reply && !navTarget) say(reply, "", true, null, true);
     /* projects have no listing to search, open or book here: visits are arranged by the team */
     if (project && !l && (act === "search" || act === "book" || act === "ask_property")) act = "agent";
     switch (act) {
@@ -1562,15 +1695,16 @@
     nudge.addEventListener("click", function () { openChat(); });
     document.body.appendChild(btn); document.body.appendChild(nudge); document.body.appendChild(box);
 
-    el = { btn: btn, box: box, log: log, input: input, nudge: nudge, form: form, mic: mic, lang: lang, send: send, sub: sub, lgEn: lgEn, lgUr: lgUr };
-    mic.addEventListener("click", function () { if (voice.listening) stopListening(); else startListening(); });
+    el = { x: x, btn: btn, box: box, log: log, input: input, nudge: nudge, form: form, mic: mic, lang: lang, send: send, sub: sub, lgEn: lgEn, lgUr: lgUr };
+    mic.addEventListener("click", function () { unlockAudio(); if (voice.listening) stopListening(); else startListening(); });
     lang.addEventListener("click", function () { setLang(state.lang === "en" ? "ur" : "en", true); });
     if (TTS && TTS.getVoices) TTS.getVoices();
     setTimeout(showNudge, NUDGE_DELAY);
     resumeAfterNav();
     btn.addEventListener("click", openChat);
+    box.addEventListener("click", unlockAudio);
     x.addEventListener("click", closeChat);
-    form.addEventListener("submit", function (e) { stopSpeaking(); voice.speak = voice.fromMic; voice.fromMic = false; onSubmit(e); });   /* spoken question -> spoken answer */
+    form.addEventListener("submit", function (e) { unlockAudio(); stopSpeaking(); voice.speak = voice.fromMic; voice.fromMic = false; onSubmit(e); });   /* spoken question -> spoken answer */
     box.addEventListener("keydown", function (e) { if (e.key === "Escape") closeChat(); });
     /* data-homy-book="<listing id>" opens the chat straight into booking; data-homy-ask="<id>" opens it in "ask about this property" mode */
     document.addEventListener("click", function (e) {
@@ -1580,8 +1714,8 @@
       var ask = b.hasAttribute("data-homy-ask"), id = b.getAttribute(ask ? "data-homy-ask" : "data-homy-book");
       var l = listings().filter(function (x) { return x.id === id; })[0];
       openChat(); clearChips();
-      if (l && ask) { me("Tell me about " + l.title); focusOn(l); }
-      else if (l) { me("I want to see " + l.title); startBooking(l); }
+      if (l && ask) { me(L("Tell me about " + l.title, "\u0645\u062c\u06be\u06d2 \u0627\u0633 \u06a9\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba \u0628\u062a\u0627\u0626\u06cc\u06ba: " + l.title)); focusOn(l); }
+      else if (l) { me(L("I want to see " + l.title, "\u0645\u062c\u06be\u06d2 \u06cc\u06c1 \u062f\u06cc\u06a9\u06be\u0646\u0627 \u06c1\u06d2: " + l.title)); startBooking(l); }
     });
   }
 
