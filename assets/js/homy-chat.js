@@ -665,6 +665,7 @@
   }
   /* ---------- Urdu script -> Roman keywords, so the same matching works for both ---------- */
   var UR = [
+    ["\u067e\u0627\u0633\u0628\u0627\u0646", "pasban"], ["\u0644\u0648\u0626\u0631 \u06af\u0631\u0627\u0624\u0646\u0688", "lower ground"],
     ["\u0641\u0644\u0648\u0631 \u067e\u0644\u0627\u0646", "floor plan"], ["\u0633\u0648\u0627\u0644\u0627\u062a", "faq"], ["\u06c1\u0645\u0627\u0631\u06d2 \u0628\u0627\u0631\u06d2 \u0645\u06cc\u06ba", "about us"], ["\u067e\u0631\u0627\u0626\u06cc\u0648\u06cc\u0633\u06cc", "privacy"], ["\u0635\u0641\u062d\u06c1", "page"], ["\u0644\u06d2 \u062c\u0627\u0626\u06cc\u06ba", "take me"], ["\u06a9\u06be\u0648\u0644\u06cc\u06ba", "open"], ["\u0631\u0627\u0628\u0637\u06c1 \u06a9\u0627 \u0635\u0641\u062d\u06c1", "contact page"],
     ["\u0645\u06c1\u0646\u06af\u0627", "expensive"],
     ["\u0645\u06c1\u0646\u06af\u06cc", "expensive"],
@@ -822,6 +823,7 @@
 
   /* ---------- website navigation: Haya knows every page and can take the visitor there ---------- */
   var SITE = [
+    { id: "pasbanlg", url: "pasban-lower-ground-floor-plan.html", k: /pasban.*(floor ?plan|\b3 ?d\b|plan|walk ?through)|(floor ?plan|\b3 ?d\b|plan).*pasban|lower ?ground|\blg\b.*plan/, en: "Pasban lower ground floor 3D plan", ur: "\u067e\u0627\u0633\u0628\u0627\u0646 \u0644\u0648\u0626\u0631 \u06af\u0631\u0627\u0624\u0646\u0688 \u0641\u0644\u0648\u0631 \u067e\u0644\u0627\u0646", d: "Tap any mobile shop to see its size, price and payment plan." },
     { id: "floor", url: "business-square-floor-plan.html", k: /floor ?plan|\b3 ?d\b|walk ?through|unit map/, en: "Business Square 3D floor plan", ur: "بزنس اسکوئر کا 3D فلور پلان", d: "Tap any unit to see its size, price and payment plan." },
     { id: "pasban", url: "pasban-business-centre.html", k: /pasban/, en: "Pasban Business Centre", ur: "پاسبان بزنس سینٹر", d: "Our commercial tower on 6th Road, Rawalpindi." },
     { id: "bsq", url: "business-square.html", k: /business square|\bbsq\b/, en: "Business Square", ur: "بزنس اسکوئر", d: "Units from 234 sq ft with an 18-month instalment plan." },
@@ -888,7 +890,7 @@
   function explore() {
     state.step = "idle";
     say(L("Here are the main parts of the website. Tap one and I will take you there, or just tell me what you are looking for.", "ویب سائٹ کے اہم حصے یہاں ہیں۔ کسی پر ٹیپ کریں، میں آپ کو وہاں لے جاؤں گی۔"));
-    var ids = ["listings", "floor", "pasban", "bsq", "sell", "how", "faq", "about", "contact"];
+    var ids = ["listings", "floor", "pasbanlg", "pasban", "bsq", "sell", "how", "faq", "about", "contact"];
     chips(SITE.filter(function (p) { return ids.indexOf(p.id) > -1 && p.url !== curPage(); }).map(function (p) {
       return { label: L(p.en, p.ur), go: function () { goPage(p); } };
     }).concat([{ label: L("Back to menu", "مینو پر واپس"), go: menu }]));
