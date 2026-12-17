@@ -401,7 +401,7 @@
 
   /* ---------- voice: speech-to-text (mic) and text-to-speech (speaker), built into the browser ---------- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, TTS = window.speechSynthesis || null;
-  var voice = { rec: null, listening: false, speak: false, lang: "en-US" };
+  var voice = { rec: null, listening: false, speak: false, fromMic: false, lang: "en-US" };
   function hasUrdu(t) { return /[\u0600-\u06FF]/.test(t); }
   function stopSpeaking() { try { if (TTS) TTS.cancel(); } catch (e) {} if (reading) doneReading(reading); }
   var FEMALE = /female|woman|uzma|gul\b|zira|aria|jenny|samantha|karen|moira|tessa|victoria|fiona|veena|heera|neerja|hazel|susan|sonia|libby|natasha|clara|michelle|ava\b|allison|serena|kate\b|google us english/i;
@@ -476,7 +476,7 @@
       el.mic.classList.remove("on"); el.mic.setAttribute("aria-pressed", "false"); el.input.placeholder = ph();
       var said = text();
       if (!said) return;
-      el.input.value = said; syncSend(); el.input.focus();
+      el.input.value = said; syncSend(); el.input.focus(); voice.fromMic = true;   /* Haya answers this one out loud too */
       if (VOICE_AUTOSEND && state.step !== "name" && state.step !== "phone") { setSpeaker(true); onSubmit({ preventDefault: function () {} }); }
     };
     try { r.start(); } catch (e) { voice.rec = null; }
@@ -870,6 +870,16 @@
   }
   function siteById(id) { return SITE.filter(function (x) { return x.id === id; })[0]; }
   function menuOnly() { chips([{ label: L("Main menu", "\u0645\u06cc\u0646 \u0645\u06cc\u0646\u0648"), go: menu }]); }
+  /* run fn once Haya has shown her message and finished saying it (never longer than 15 s) */
+  function afterSpeech(fn) {
+    var t0 = Date.now(), quiet = 0;
+    (function poll() {
+      var busy = running || Q.length || (TTS && (TTS.speaking || TTS.pending));
+      quiet = busy ? 0 : quiet + 1;
+      if (quiet >= 3 || Date.now() - t0 > 15000) return setTimeout(fn, voice.speak ? 350 : 250);
+      setTimeout(poll, 150);
+    })();
+  }
   /* open a page; pages with a hash (the seller form) land on that section */
   function goPage(p) {
     var hash = p.hash || "";
@@ -877,13 +887,13 @@
       var tgt = hash && document.querySelector(hash);
       if (tgt) {
         say(L("Taking you to the " + p.en + " form\u2026", "\u0622\u067e \u06a9\u0648 " + p.ur + " \u06a9\u06d2 \u0641\u0627\u0631\u0645 \u067e\u0631 \u0644\u06d2 \u062c\u0627 \u0631\u06c1\u06cc \u06c1\u0648\u06ba\u2026"));
-        setTimeout(function () { closeChat(); tgt.scrollIntoView({ behavior: "smooth", block: "start" }); }, 500);
+        afterSpeech(function () { closeChat(); tgt.scrollIntoView({ behavior: "smooth", block: "start" }); });
         return;
       }
     }
     say(L("Taking you to " + p.en + "\u2026", "\u0622\u067e \u06a9\u0648 " + p.ur + " \u067e\u0631 \u0644\u06d2 \u062c\u0627 \u0631\u06c1\u06cc \u06c1\u0648\u06ba\u2026"));
     try { sessionStorage.setItem("hc_nav", JSON.stringify({ id: p.id, lang: state.lang })); } catch (e) {}
-    setTimeout(function () { location.href = (window.HOMY_NAV && HOMY_NAV.url ? HOMY_NAV.url(p.url) : p.url) + hash; }, voice.speak ? 2500 : 600);   /* let her finish the sentence */
+    afterSpeech(function () { location.href = (window.HOMY_NAV && HOMY_NAV.url ? HOMY_NAV.url(p.url) : p.url) + hash; });   /* she finishes her sentence first */
   }
   /* navigates straight away: no offer buttons */
   function navOffer(p) {
@@ -1468,7 +1478,7 @@
     menu();
   }
 
-  function syncSend() { el.send.disabled = !el.input.value.trim(); }
+  function syncSend() { el.send.disabled = !el.input.value.trim(); if (!el.input.value.trim()) voice.fromMic = false; }
 
   function onSubmit(e) {
     e.preventDefault();
@@ -1558,7 +1568,7 @@
     resumeAfterNav();
     btn.addEventListener("click", openChat);
     x.addEventListener("click", closeChat);
-    form.addEventListener("submit", function (e) { voice.speak = false; stopSpeaking(); onSubmit(e); });
+    form.addEventListener("submit", function (e) { stopSpeaking(); voice.speak = voice.fromMic; voice.fromMic = false; onSubmit(e); });   /* spoken question -> spoken answer */
     box.addEventListener("keydown", function (e) { if (e.key === "Escape") closeChat(); });
     /* data-homy-book="<listing id>" opens the chat straight into booking; data-homy-ask="<id>" opens it in "ask about this property" mode */
     document.addEventListener("click", function (e) {
