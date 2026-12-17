@@ -11,6 +11,8 @@
   var MAX_LINE = 110;   /* lines shorter than this stay as one paragraph */
   var MAX_PARA = 125;   /* when a long line is split, each paragraph stays about this long */
 
+  var URDU_MAX_LINE = 95, URDU_MAX_PARA = 108;   /* Urdu says the same thing in fewer characters */
+
   var CSS =
     ".hc-m.fmt{white-space:normal}" +
     ".hc-m.fmt.ok{white-space:pre-wrap}" +
@@ -37,11 +39,11 @@
     }).filter(Boolean);
   }
   /* group sentences into short paragraphs; a question always gets its own paragraph */
-  function pack(sents) {
+  function pack(sents, max) {
     var out = [], cur = "";
     sents.forEach(function (s) {
       if (/[?\u061f]$/.test(s)) { if (cur) out.push(cur); out.push(s); cur = ""; return; }
-      if (cur && (cur + " " + s).length > MAX_PARA) { out.push(cur); cur = s; }
+      if (cur && (cur + " " + s).length > max) { out.push(cur); cur = s; }
       else cur = cur ? cur + " " + s : s;
     });
     if (cur) out.push(cur);
@@ -49,7 +51,7 @@
   }
 
   /* ---- inline: **bold**, prices in bold, safe clickable links ---- */
-  var INLINE = /(\*\*[^*\n]+\*\*|https?:\/\/[^\s)]+|PKR [\d.,]+(?: Crore| Lakh| lac)?|[\d.,]+ (?:\u06a9\u0631\u0648\u0691|\u0644\u0627\u06a9\u06be) \u0631\u0648\u067e\u06d2|[\d,]{4,} \u0631\u0648\u067e\u06d2)/g;
+  var INLINE = /(\*\*[^*\n]+\*\*|\+\d{7,15}|https?:\/\/[^\s)]+|PKR [\d.,]+(?: Crore| Lakh| lac)?|[\d.,]+ (?:\u06a9\u0631\u0648\u0691|\u0644\u0627\u06a9\u06be) \u0631\u0648\u067e\u06d2|[\d,]{4,} \u0631\u0648\u067e\u06d2)/g;
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -68,6 +70,8 @@
         a.href = u; a.target = "_blank"; a.rel = "noopener";
         node.appendChild(a);
         if (u.length < tok.length) node.appendChild(document.createTextNode(tok.slice(u.length)));
+      } else if (tok.charAt(0) === "+") {                 /* keeps the + in front of numbers in Urdu */
+        var b = el("bdi", null, tok); b.setAttribute("dir", "ltr"); node.appendChild(b);
       } else node.appendChild(el("strong", null, tok));
       last = m.index + tok.length;
     }
@@ -77,10 +81,13 @@
   /* ---- build the structured layout from the plain text ---- */
   function build(parent, text, addNl) {
     var list = null, kind = "";
-    function para(t) { var p = el("p"); p.setAttribute("dir", "auto"); inline(p, t); parent.appendChild(p); list = null; }
+    /* a message with Urdu in it is right-to-left throughout, even on lines that start with an English name */
+    var ur = /[\u0600-\u06ff]/.test(text), dir = ur ? "rtl" : "auto";
+    var maxLine = ur ? URDU_MAX_LINE : MAX_LINE, maxPara = ur ? URDU_MAX_PARA : MAX_PARA;
+    function para(t) { var p = el("p"); p.setAttribute("dir", dir); inline(p, t); parent.appendChild(p); list = null; }
     function item(k, t) {
-      if (!list || kind !== k) { list = el(k); kind = k; parent.appendChild(list); }
-      var li = el("li"); li.setAttribute("dir", "auto"); inline(li, t);
+      if (!list || kind !== k) { list = el(k); list.setAttribute("dir", dir); kind = k; parent.appendChild(list); }
+      var li = el("li"); li.setAttribute("dir", dir); inline(li, t);
       if (addNl) li.appendChild(document.createTextNode("\n"));   /* keeps copy / read-aloud lines apart */
       list.appendChild(li);
     }
@@ -91,7 +98,7 @@
       if (b) return item("ul", b[1]);
       if (n) return item("ol", n[1]);
       /* "Features: a, b, c." or "Nearby: a 5 min, b 8 min, ..." becomes a heading line plus bullets */
-      var lab = ln.match(/^([^:\n]{3,45}):\s+(.+?)\.?$/);
+      var lab = ln.match(/^([^:\n]{3,45}):\s+(.+?)[.\u06d4]?$/);
       if (lab) {
         var items = lab[2].split(/\s*[,\u060c]\s+/);
         if (items.length >= 3 && items.every(function (x) { return x.length <= 45; })) {
@@ -101,7 +108,7 @@
         }
       }
       ln = ln.trim();
-      (ln.length > MAX_LINE ? pack(sentences(ln)) : [ln]).forEach(para);
+      (ln.length > maxLine ? pack(sentences(ln), maxPara) : [ln]).forEach(para);
     });
   }
 
@@ -112,6 +119,7 @@
     if (!first || first.nodeType !== 3 || !first.nodeValue.trim()) return;
     var frag = document.createDocumentFragment();
     build(frag, first.nodeValue, !m.classList.contains("ok"));
+    if (/[\u0600-\u06ff]/.test(m.textContent)) m.setAttribute("dir", "rtl");
     m.replaceChild(frag, first);
     m.classList.add("fmt");
     /* tidy what homy-chat.js appended after the text (line breaks, the Privacy Policy link) */
