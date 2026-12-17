@@ -7,10 +7,10 @@ function homyAbs(u){if(!u||/^(https?:|\/\/|mailto:|tel:|#|\/)/.test(u))return u;
   var LINKS=[
     ["index.html","Home"],
     ["how-it-works.html","How It Works"],
+    ["about.html","About Us"],
     ["properties.html","Properties",PROPS],
     ["sell.html","Sell Your Property"],
     ["faq.html","FAQs"],
-    ["about.html","About Us"],
     ["contact.html","Contact Us"]
   ];
   /* pages that belong under "Properties" (the parent stays highlighted on all of them) */
