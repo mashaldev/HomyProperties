@@ -846,7 +846,7 @@
   function navMatch(t) {
     t = t.replace(/[?!.,]+/g, " ").replace(/\s+/g, " ").trim();
     if (!NAV_VERB.test(t) && !NAV_BARE.test(t)) return null;
-    for (var i = 0; i < SITE.length; i++) if (SITE[i].k.test(t)) return SITE[i];
+    for (var i = 0; i < SITE.length; i++) if (SITE[i].k.test(t)) return SITE[i].id === "floor" && !PROJECT.test(t) ? "ambiguous-plan" : SITE[i];
     if (/\b(centre|center|business)\b/.test(t) && !PROJECT.test(t)) return "ambiguous";
     return null;
   }
@@ -875,6 +875,16 @@
       return menuOnly();
     }
     goPage(p);
+  }
+  /* "open the floor plan" with no project named: Pasban and Business Square both have one, so ask */
+  function navAskPlan() {
+    state.step = "idle";
+    say(L("Sure. Which floor plan would you like to see?", "\u062c\u06cc \u0636\u0631\u0648\u0631\u06d4 \u0622\u067e \u06a9\u0648\u0646 \u0633\u0627 \u0641\u0644\u0648\u0631 \u067e\u0644\u0627\u0646 \u062f\u06cc\u06a9\u06be\u0646\u0627 \u0686\u0627\u06c1\u062a\u06d2 \u06c1\u06cc\u06ba\u061f"));
+    chips([
+      { label: L("Pasban lower ground floor", "\u067e\u0627\u0633\u0628\u0627\u0646 \u0644\u0648\u0626\u0631 \u06af\u0631\u0627\u0624\u0646\u0688 \u0641\u0644\u0648\u0631"), go: function () { goPage(siteById("pasbanlg")); } },
+      { label: L("Business Square", "\u0628\u0632\u0646\u0633 \u0627\u0633\u06a9\u0648\u0627\u0626\u0631"), go: function () { goPage(siteById("floor")); } },
+      { label: L("Main menu", "\u0645\u06cc\u0646 \u0645\u06cc\u0646\u0648"), go: menu }
+    ]);
   }
   /* "open the centre page": two projects could mean that, so ask */
   function navAsk() {
@@ -1315,7 +1325,7 @@
     var t = text.toLowerCase();
     if (/install?ment|kist|kisht|payment plan/.test(t)) state.installment = true;
     if (/^((hi|hello|hey)\b|salam|assalam|aoa|slam)/.test(t) && t.length < 25 && state.step === "idle") { say("Assalam o Alaikum! How can I help you today?"); return menu(); }
-    if (state.step === "idle") { var go = NAV_GO.test(t) && !/^\s*(how|where)\b/.test(t), ask = (state.focus && !go && !/\b(page|website|site)\b/.test(t)) || (aiOn() && PROJECT.test(t) && /\b(where|located|location|map)\b/.test(t) && !WANTS_PAGE.test(t)); var nv = ask ? null : navMatch(t); if (nv === "ambiguous") return navAsk(); if (nv) return navOffer(nv); if (/\b(sitemap|site map|explore|menu|all pages|what can i see|what do you have)\b/.test(t) && /\b(website|site|pages|explore|sitemap|site map)\b/.test(t)) return explore(); }
+    if (state.step === "idle") { var go = NAV_GO.test(t) && !/^\s*(how|where)\b/.test(t), ask = (state.focus && !go && !/\b(page|website|site)\b/.test(t)) || (aiOn() && PROJECT.test(t) && /\b(where|located|location|map)\b/.test(t) && !WANTS_PAGE.test(t)); var nv = ask ? null : navMatch(t); if (nv === "ambiguous") return navAsk(); if (nv === "ambiguous-plan") return navAskPlan(); if (nv) return navOffer(nv); if (/\b(sitemap|site map|explore|menu|all pages|what can i see|what do you have)\b/.test(t) && /\b(website|site|pages|explore|sitemap|site map)\b/.test(t)) return explore(); }
     if (/\b(agent|human|call me|talk to|whatsapp|contact (me|us|you|an? agent|the team))\b/.test(t) && state.step !== "name" && state.step !== "phone") return agent();
 
     /* capture steps (name, phone, consent, confirm) and day/time are never interrupted */
