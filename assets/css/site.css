@@ -26,6 +26,10 @@ html{scroll-behavior:smooth}
 .hy-bottom-in{max-width:1200px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#8a99b0}
 .hy-bottom nav{display:flex;gap:22px}
 .hy-bottom a:hover{color:#fff}
+/* keep copyright + legal links clear of the floating "Back to top" button (left) and the Haya chat button (right) */
+.hy-bottom-in>span{padding-left:210px}
+.hy-bottom nav{padding-right:170px}
+@media (max-width:560px){.hy-bottom-in{padding-bottom:104px}.hy-bottom-in>span{padding-left:0}.hy-bottom nav{padding-right:0}}
 @media (max-width:980px){.hy-main{grid-template-columns:1fr 1fr;gap:40px 32px}.hy-brand{grid-column:1/-1}}
 @media (max-width:560px){
   .hy-main{grid-template-columns:1fr 1fr;padding:48px 24px 36px;gap:36px 20px}.hy-contact-col{grid-column:1/-1}
