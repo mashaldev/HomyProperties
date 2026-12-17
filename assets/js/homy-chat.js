@@ -294,11 +294,11 @@
     if (webkit) return "<img class='hc-vid' src='/assets/images/haya/homy-haya-loop.webp' alt='' width='150' height='225'>";
     return "<video class='hc-vid' src='/assets/videos/haya/homy-haya-loop.webm' poster='/assets/images/haya/homy-haya-poster.png' width='150' height='225' autoplay loop muted playsinline preload='auto' disablepictureinpicture tabindex='-1' aria-hidden='true'></video>";
   })();
-  css += ".hc-launch{width:150px;height:225px;right:12px;bottom:6px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;filter:drop-shadow(0 10px 12px rgba(11,27,58,.28));transition:transform .18s}" +
+  css += ".hc-launch{width:150px;height:225px;right:-20px;bottom:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;filter:drop-shadow(0 10px 12px rgba(11,27,58,.28));transition:transform .18s}" +
     ".hc-launch:hover{transform:translateY(-4px) scale(1.04);box-shadow:none}.hc-launch::after{display:none}" +
     ".hc-launch .hc-vid{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;background:none}" +
     "body:has(.cmp-bar:not([hidden])) .hc-launch{bottom:90px}" +
-    ".hc-nudge{right:36px;bottom:236px}body:has(.cmp-bar:not([hidden])) .hc-nudge{bottom:320px}" +
+    ".hc-nudge{right:16px;bottom:230px}body:has(.cmp-bar:not([hidden])) .hc-nudge{bottom:320px}" +
     ".hc-av,.hc-mav{background:#dbeafe;border-radius:50%;padding:0;overflow:hidden}.hc-av{width:44px;height:44px}.hc-av::after{display:none}" +
     ".hc-face{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}" +
     "@media (max-width:520px){.hc-launch{width:108px;height:162px;right:6px;bottom:4px}.hc-nudge{right:12px;bottom:172px;max-width:calc(100vw - 40px)}body:has(.cmp-bar:not([hidden])) .hc-launch{bottom:84px}body:has(.cmp-bar:not([hidden])) .hc-nudge{bottom:252px}}";
