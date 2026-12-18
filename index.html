@@ -629,6 +629,9 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
     {title:"Pasban lower ground floor in 3D",text:"Tap any shop in the mobile and laptop mall to see its size, price and payment plan.",
      img:"/assets/images/projects/pasban-lg-3d.webp",alt:"Interactive 3D floor plan of the Pasban Business Centre lower ground floor",w:1200,h:900,
      href:"/properties/pasban/pasban-lower-ground-floor-plan.html",btn:"Open floor plan",label:"Open the interactive 3D floor plan of the Pasban Business Centre lower ground floor"},
+    {title:"Pasban 3rd floor food court in 3D",text:"Tap any of the 22 restaurant units to see its size and dimensions.",
+     img:"/assets/images/projects/pasban-3rd-food-court-3d.webp",alt:"Interactive 3D floor plan of the Pasban Business Centre 3rd floor food court",w:1200,h:900,
+     href:"/properties/pasban/pasban-3rd-floor-food-court-plan.html",btn:"Open floor plan",label:"Open the interactive 3D floor plan of the Pasban Business Centre 3rd floor food court"},
     {title:"Walk through Business Square in 3D",text:"Tap any unit to see its size, price and payment plan.",
      img:"/assets/images/projects/business-square-3d.webp",alt:"Interactive 3D floor plan of Business Square",w:1177,h:597,
      href:"/properties/business-square/business-square-floor-plan.html",btn:"Open floor plan",label:"Open the interactive 3D floor plan of Business Square"},
@@ -647,7 +650,7 @@ section#testimonials{padding-top:var(--gap);padding-bottom:var(--gap)}
         body=el("div","wn-body"),h=el("h3"),p=el("p"),btn=el("a","wn-btn",{href:c.href,"aria-label":c.label||c.btn}),
         lb=el("span","lb"),ar=el("span","ar",{"aria-hidden":"true"}),dot=el("button","",{type:"button","aria-label":"Show card "+(i+1)});
     h.textContent=c.title;p.textContent=c.text;lb.textContent=c.btn;ar.textContent="→";
-    media.appendChild(img);btn.appendChild(lb);btn.appendChild(ar);
+    img.onerror=function(){img.style.display="none"};media.appendChild(img);btn.appendChild(lb);btn.appendChild(ar);
     body.appendChild(h);body.appendChild(p);body.appendChild(btn);card.appendChild(media);card.appendChild(body);
     tr.appendChild(card);dots.appendChild(dot);
   });
