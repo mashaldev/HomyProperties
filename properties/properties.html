@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/images/brand/hero-house.webp" media="(min-width:641px)">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/homy-live.css">
 <style>body{margin:0;background:#fff}*{box-sizing:border-box}</style>
 </head>
 <body>
@@ -71,6 +72,14 @@
   </div>
 </section>
 
+<!-- Projects added in the Homy POS appear here by themselves (no website update). Hidden until there is one. -->
+<section class="pg-sec alt lv" id="more-projects" aria-labelledby="mpT" hidden>
+  <div class="pg-wrap">
+    <div class="pg-head"><span class="pg-eyebrow">More projects</span><h2 id="mpT">New developments</h2><p>Explore our other projects, with live prices and availability.</p></div>
+    <div class="lv-cards" id="mpCards"></div>
+  </div>
+</section>
+
 </main>
 
 <div id="siteFooter"></div>
@@ -86,6 +95,27 @@
 })();
 </script>
 
+<script src="/assets/js/homy-live.js"></script>
+<script>
+(function(){
+  var L=window.HomyLive,sec=document.getElementById("more-projects"),box=document.getElementById("mpCards");
+  if(!L||!sec||!box)return;
+  /* Business Square and Pasban have their own pages above */
+  L.get("public_projects?select=code,name,kind,location,cover_image,status,sort_order,units_total,units_available&code=not.in.(BS,LG)&order=sort_order,name").then(function(rows){
+    if(!rows.length)return;
+    box.innerHTML=rows.map(function(p){
+      var im=L.url(p.cover_image),av=+p.units_available||0,tot=+p.units_total||0;
+      return '<a class="lv-card" href="/properties/project.html?p='+encodeURIComponent(p.code)+'">'+
+        '<div class="lv-cimg">'+(im?'<img src="'+L.esc(im)+'" alt="" loading="lazy">':'')+'</div>'+
+        '<div class="lv-cbody"><span><span class="lv-chip plain">'+L.esc(p.status||"Active")+'</span></span><h3>'+L.esc(p.name)+'</h3>'+
+        '<p>'+L.esc(p.location||p.kind||"")+'</p>'+
+        (tot?'<div class="lv-cavail"><b>'+av+'</b> of '+tot+' available</div>':'')+
+        '<span class="lv-cgo">View project &rarr;</span></div></a>';
+    }).join("");
+    sec.hidden=false;
+  }).catch(function(){});
+})();
+</script>
 <script src="/assets/js/homy-chat.js" defer></script>
 <script src="/assets/js/subscribe.js" defer></script>
 </body>
