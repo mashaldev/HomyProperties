@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project | Homy Properties</title>
+<meta name="description" content="Browse the floors, units, prices and availability of a Homy Properties project, and reserve your unit online.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/images/brand/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/homy-live.css">
+<style>body{margin:0;background:#fff}*{box-sizing:border-box}</style>
+</head>
+<body>
+<div id="siteHeader"></div>
+<div id="pageHero" data-eyebrow="PROJECT" data-heading="Loading project" data-description="One moment, getting the latest units and prices."></div>
+
+<main class="pg pp lv" id="lvMain">
+  <section class="pg-sec" id="lvAbout" aria-labelledby="lvAboutT" hidden></section>
+  <section class="pg-sec alt" id="lvFloorsSec" aria-labelledby="lvFloorsT" hidden></section>
+  <section class="pg-sec" id="units" aria-labelledby="lvUnitsT" hidden></section>
+  <div class="pg-wrap"><p class="lv-note" id="lvStatus" role="status">Loading...</p></div>
+</main>
+
+<div class="lv-modal" id="lvModal" hidden role="dialog" aria-modal="true" aria-labelledby="lvMT">
+  <div class="lv-back" data-close="1"></div>
+  <div class="lv-panel"><button type="button" class="lv-x" id="lvX" aria-label="Close">&times;</button><div id="lvBody"></div></div>
+</div>
+
+<div id="siteFooter"></div>
+<script src="/assets/js/nav.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/homy-live.js"></script>
+<script>
+/* One page for every project added in the Homy POS. Projects, floors, units, prices, pictures and availability
+   all come live from Supabase, so adding or changing them in the POS needs no website update. */
+(function(){
+  var L=window.HomyLive,esc=L.esc,$=function(i){return document.getElementById(i)};
+  var code=(new URLSearchParams(location.search).get('p')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  /* the two original projects keep their own pages */
+  if(code==='BS'){location.replace('/properties/business-square/business-square.html');return}
+  if(code==='LG'){location.replace('/properties/pasban/pasban-business-centre.html');return}
+
+  var S={p:null,floors:[],units:[],f:{q:'',floor:'',status:'',type:'',beds:'',min:'',max:''},sig:'',busy:false,open:null,opener:null};
+  var status=$('lvStatus');
+
+  function say(msg,retry){status.hidden=false;status.innerHTML=msg+(retry?' <a href="#" id="lvRetry">Try again</a>':'');
+    var r=$('lvRetry');if(r)r.addEventListener('click',function(e){e.preventDefault();status.textContent='Loading...';load(true)})}
+  function notFound(){
+    window.HomyHero&&HomyHero.mount($('pageHero'),{eyebrow:'PROJECT',heading:'Project not found',description:'This project is not available right now.'});
+    say('We could not find this project. <a href="/properties/properties.html">See all properties</a>');
+  }
+
+  function load(first){
+    if(!code){notFound();return}
+    var q='?select=*';
+    Promise.all([
+      L.get('public_projects'+q+'&code=eq.'+code),
+      L.get('public_floors'+q+'&project=eq.'+code+'&order=sort_order'),
+      L.get('public_units'+q+'&project=eq.'+code+'&limit=1000')
+    ]).then(function(r){
+      if(!r[0].length){notFound();return}
+      var sig=JSON.stringify(r);if(sig===S.sig&&!first)return;S.sig=sig;
+      S.p=r[0][0];S.floors=r[1];S.units=r[2].sort(function(a,b){return L.natural(a.floor||'',b.floor||'')||L.natural(a.unit_no||a.id,b.unit_no||b.id)});
+      var fo={};S.floors.forEach(function(f,i){fo[f.id]=i});S.units.sort(function(a,b){return((fo[a.floor_id]||0)-(fo[b.floor_id]||0))||L.natural(a.unit_no||a.id,b.unit_no||b.id)});
+      status.hidden=true;paint(first)
+    }).catch(function(){if(first||!S.p)say('We could not load this project. Please check your internet connection.',true)});
+  }
+
+  function unitName(u){return (S.p.unit_label||'Unit')+' '+(u.unit_no||u.id)}
+  function floorStats(fid){var us=S.units.filter(function(u){return u.floor_id===fid});return{total:us.length,av:us.filter(function(u){return u.status==='available'}).length}}
+  function fromPrice(){var p=S.units.filter(function(u){return u.status==='available'&&u.price!=null}).map(function(u){return+u.price});return p.length?Math.min.apply(null,p):null}
+
+  /* ---------- page ---------- */
+  function paint(first){
+    var p=S.p;
+    document.title=p.name+' | Homy Properties';
+    if(first){window.HomyHero&&HomyHero.mount($('pageHero'),{eyebrow:String(p.kind||'Project').toUpperCase(),heading:p.name,description:p.location||'Homy Properties'});
+      var d=document.querySelector('meta[name=description]');if(d)d.content=(p.description||p.name+' by Homy Properties').slice(0,155)}
+    var total=S.units.length,av=S.units.filter(function(u){return u.status==='available'}).length,from=fromPrice(),cover=L.url(p.cover_image),gal=L.imgs(p.images);
+    var about=$('lvAbout');about.hidden=false;
+    about.innerHTML='<div class="pg-wrap pj-split'+(cover?'':'" style="grid-template-columns:1fr')+'">'+
+      '<div class="pj-copy"><span class="lv-chip plain">'+esc(p.status||'Active')+'</span><h2 id="lvAboutT">'+esc(p.name)+'</h2>'+
+      (p.description?'<p style="white-space:pre-line">'+esc(p.description)+'</p>':'')+
+      '<ul class="pj-facts"><li><b>'+total+'</b><span>'+esc((p.unit_label||'Unit').toLowerCase())+(total===1?'':'s')+' in total</span></li>'+
+      '<li><b>'+av+'</b><span>available now</span></li>'+
+      '<li><b>'+(from!=null?esc(L.money(from)):'On request')+'</b><span>starting price</span></li>'+
+      '<li><b>'+S.floors.length+'</b><span>floor'+(S.floors.length===1?'':'s')+'</span></li></ul>'+
+      '<div class="pj-cta"><a class="pg-btn" href="#units">See available '+esc((p.unit_label||'unit').toLowerCase())+'s</a><a class="pg-btn line" href="tel:+923181118989">Call +92 318 111 8989</a></div>'+
+      (gal.length?'<div class="lv-gal" aria-label="Project pictures">'+gal.map(function(g){return'<a href="'+esc(g)+'" target="_blank" rel="noopener"><img src="'+esc(g)+'" alt="" loading="lazy"></a>'}).join('')+'</div>':'')+
+      '</div>'+(cover?'<figure class="pj-photo"><img src="'+esc(cover)+'" alt="'+esc(p.name)+'" loading="eager"></figure>':'')+'</div>';
+
+    var fs=$('lvFloorsSec');
+    if(S.floors.length>1||S.floors.some(function(f){return L.url(f.plan_image)})){
+      fs.hidden=false;
+      fs.innerHTML='<div class="pg-wrap"><div class="pg-head"><span class="pg-eyebrow">Floors</span><h2 id="lvFloorsT">Choose your floor</h2><p>See the floor plan and how many are still available.</p></div>'+
+        '<div class="lv-floors">'+S.floors.map(function(f){var st=floorStats(f.id),pl=L.url(f.plan_image),pdf=/\.pdf([?#]|$)/i.test(pl);
+          return'<article class="lv-floor">'+(pl?'<a class="lv-fplan" href="'+esc(pl)+'" target="_blank" rel="noopener" aria-label="Open the floor plan of '+esc(f.label)+'">'+(pdf?'Open floor plan (PDF)':'<img src="'+esc(pl)+'" alt="Floor plan, '+esc(f.label)+'" loading="lazy">')+'</a>':'<div class="lv-fplan">'+esc(f.label)+'</div>')+
+            '<div class="lv-fbody"><h3>'+esc(f.label)+'</h3><p>'+st.av+' of '+st.total+' available'+(f.notes?' &middot; '+esc(f.notes):'')+'</p><button type="button" class="lv-link" data-floor="'+esc(f.id)+'">View units on this floor</button></div></article>'}).join('')+'</div></div>';
+    }else fs.hidden=true;
+
+    var us=$('units');us.hidden=false;
+    if(first||!$('lvGrid')){
+      us.innerHTML='<div class="pg-wrap"><div class="pg-head"><span class="pg-eyebrow">Units</span><h2 id="lvUnitsT">Find your '+esc((p.unit_label||'unit').toLowerCase())+'</h2><p>Prices and availability update live. Tap a unit for details and to reserve it.</p></div>'+
+        '<div class="lv-fbar" id="lvFbar" role="search"></div><p class="lv-count" id="lvCount" aria-live="polite"></p><div class="lv-units" id="lvGrid"></div></div>';
+      bar();$('lvFbar').addEventListener('input',onF);$('lvFbar').addEventListener('change',onF);
+      $('lvFbar').addEventListener('click',function(e){if(e.target.id==='lvClear'){S.f={q:'',floor:'',status:'',type:'',beds:'',min:'',max:''};bar();grid()}});
+    }else bar();
+    grid();
+    if(first)fromHash();
+  }
+
+  /* ---------- filters ---------- */
+  function bar(){
+    var f=S.f,types=[],beds=[];
+    S.units.forEach(function(u){if(u.unit_type&&types.indexOf(u.unit_type)<0)types.push(u.unit_type);if(u.beds!=null&&beds.indexOf(u.beds)<0)beds.push(u.beds)});
+    types.sort(L.natural);beds.sort(function(a,b){return a-b});
+    var o=function(v,l,sel){return'<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+esc(l)+'</option>'};
+    var fl=function(c,lab,ctl){return'<label class="lv-f '+c+'"><span>'+lab+'</span>'+ctl+'</label>'};
+    var active=!!(f.q||f.floor||f.status||f.type||f.beds||f.min||f.max);
+    $('lvFbar').innerHTML=
+      fl('q','Search','<input id="fq" type="search" placeholder="Unit number or feature" value="'+esc(f.q)+'" autocomplete="off">')+
+      (S.floors.length>1?fl('','Floor','<select id="ffloor">'+o('','All floors',!f.floor)+S.floors.map(function(x){return o(x.id,x.label,f.floor===x.id)}).join('')+'</select>'):'')+
+      fl('','Availability','<select id="fstatus">'+o('','Any',!f.status)+['available','reserved','sold'].map(function(s){return o(s,L.label[s],f.status===s)}).join('')+'</select>')+
+      (types.length>1?fl('','Type','<select id="ftype">'+o('','Any',!f.type)+types.map(function(t){return o(t,t,f.type===t)}).join('')+'</select>'):'')+
+      (beds.length?fl('','Bedrooms','<select id="fbeds">'+o('','Any',!f.beds)+beds.map(function(b){return o(String(b),String(b),String(f.beds)===String(b))}).join('')+'</select>'):'')+
+      fl('','Min price (lac)','<input id="fmin" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="'+esc(f.min)+'">')+
+      fl('','Max price (lac)','<input id="fmax" type="number" min="0" step="any" inputmode="decimal" placeholder="Any" value="'+esc(f.max)+'">')+
+      '<button type="button" class="lv-clear" id="lvClear"'+(active?'':' hidden')+'>Clear filters</button>';
+  }
+  var FMAP={fq:'q',ffloor:'floor',fstatus:'status',ftype:'type',fbeds:'beds',fmin:'min',fmax:'max'};
+  function onF(e){var k=FMAP[e.target.id];if(!k)return;S.f[k]=e.target.value;grid();
+    var c=$('lvClear');if(c)c.hidden=!(S.f.q||S.f.floor||S.f.status||S.f.type||S.f.beds||S.f.min||S.f.max)}
+  function matches(u){
+    var f=S.f,min=parseFloat(f.min),max=parseFloat(f.max),q=f.q.trim().toLowerCase();
+    if(f.floor&&u.floor_id!==f.floor)return false;
+    if(f.status&&u.status!==f.status)return false;
+    if(f.type&&u.unit_type!==f.type)return false;
+    if(f.beds&&String(u.beds)!==String(f.beds))return false;
+    if(isFinite(min)&&!(u.price!=null&&u.price>=min*1e5))return false;
+    if(isFinite(max)&&!(u.price!=null&&u.price<=max*1e5))return false;
+    if(!q)return true;
+    return[u.unit_no,u.id,u.floor,u.unit_type,u.description].concat(u.features||[]).some(function(x){return String(x||'').toLowerCase().indexOf(q)>-1});
+  }
+  function grid(){
+    var list=S.units.filter(matches),g=$('lvGrid');if(!g)return;
+    $('lvCount').textContent=S.units.length?list.length+' of '+S.units.length+' '+(S.p.unit_label||'unit').toLowerCase()+(S.units.length===1?'':'s'):'';
+    if(!S.units.length){g.innerHTML='<p class="lv-note" style="grid-column:1/-1">Units for this project will be listed soon. Please call us on +92 318 111 8989.</p>';return}
+    if(!list.length){g.innerHTML='<p class="lv-note" style="grid-column:1/-1">No unit matches these filters. Try clearing some of them.</p>';return}
+    g.innerHTML=list.map(function(u){
+      var im=L.imgs(u.images)[0],pr=L.money(u.price),bits=[];
+      if(u.area!=null)bits.push(+u.area+' '+esc(u.area_unit||'sq ft'));if(u.beds)bits.push(u.beds+' bed');
+      return'<button type="button" class="lv-unit '+esc(u.status)+'" data-id="'+esc(u.id)+'"><span class="lv-uimg">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':esc(u.unit_type||'No picture yet'))+'<span class="lv-chip '+esc(u.status)+'">'+esc(L.label[u.status]||u.status)+'</span></span>'+
+        '<span class="lv-ubody"><b>'+esc(unitName(u))+'</b><small>'+esc(u.floor||'')+(u.unit_type?' &middot; '+esc(u.unit_type):'')+'</small><span class="lv-price">'+(pr?esc(pr):'Price on request')+'</span>'+(bits.length?'<small>'+bits.join(' &middot; ')+'</small>':'')+'</span></button>'}).join('');
+  }
+
+  /* ---------- unit window ---------- */
+  function unitById(id){return S.units.filter(function(u){return u.id===id})[0]}
+  function openUnit(id,opener){
+    var u=unitById(id);if(!u)return;S.open=id;S.opener=opener||null;
+    var ims=L.imgs(u.images),kv=function(k,v,c){return v?'<div class="'+(c||'')+'"><dt>'+k+'</dt><dd>'+v+'</dd></div>':''};
+    $('lvBody').innerHTML='<h2 id="lvMT">'+esc(unitName(u))+', '+esc(S.p.name)+'</h2><p class="lv-sub">'+esc(u.floor||'')+' &middot; <span class="lv-chip '+esc(u.status)+'">'+esc(L.label[u.status]||u.status)+'</span></p>'+
+      '<div class="lv-two"><div><div class="lv-main" id="lvMain1">'+(ims[0]?'<img src="'+esc(ims[0])+'" alt="'+esc(unitName(u))+'">':'No picture yet')+'</div>'+
+      (ims.length>1?'<div class="lv-thumbs">'+ims.map(function(x,i){return'<button type="button" data-img="'+i+'" aria-label="Picture '+(i+1)+'"'+(i===0?' aria-current="true"':'')+'><img src="'+esc(x)+'" alt="" loading="lazy"></button>'}).join('')+'</div>':'')+'</div>'+
+      '<div><dl class="lv-kv">'+kv('Price',esc(L.full(u.price)||'On request'),'big')+kv('Booking amount',esc(L.full(u.booking_amount)))+kv('Monthly instalment',esc(L.full(u.monthly_installment)))+
+      kv('Size',u.area!=null?+u.area+' '+esc(u.area_unit||'sq ft'):'')+kv('Type',esc(u.unit_type||''))+kv('Bedrooms',u.beds!=null?u.beds:'')+kv('Bathrooms',u.baths!=null?u.baths:'')+'</dl></div></div>'+
+      ((u.features||[]).length?'<div class="lv-feat">'+u.features.map(function(x){return'<span class="lv-chip plain">'+esc(x)+'</span>'}).join('')+'</div>':'')+
+      (u.description?'<p class="lv-desc">'+esc(u.description)+'</p>':'')+
+      '<div class="lv-rv" id="lvRv">'+reserveHtml(u)+'</div>';
+    $('lvModal').hidden=false;document.documentElement.style.overflow='hidden';
+    $('lvX').focus();try{history.replaceState(null,'','#unit='+encodeURIComponent(id))}catch(e){}
+  }
+  function reserveHtml(u){
+    if(u.status==='sold')return'<h3>This unit has been sold</h3><p>Please choose another unit, or call us on +92 318 111 8989 to hear about similar ones.</p>';
+    if(u.status==='reserved')return'<h3>This unit is reserved</h3><p>Someone is completing the token payment. If it is not confirmed, the unit becomes available again, so check back soon.</p>';
+    return'<h3>Reserve this unit for 24 hours</h3><p>Enter your details and we will hold it for you. You will get an email with the token payment details.</p>'+
+      '<form id="lvForm" novalidate><label for="rvN">Full name</label><input id="rvN" autocomplete="name" maxlength="80">'+
+      '<label for="rvP">Mobile number</label><input id="rvP" type="tel" autocomplete="tel" inputmode="tel" placeholder="0300 1234567">'+
+      '<label for="rvEm">Email address</label><input id="rvEm" type="email" autocomplete="email" maxlength="120">'+
+      '<p class="lv-err" id="rvE" role="alert"></p><button type="submit" class="lv-go" id="rvGo">Reserve now</button></form>';
+  }
+  function closeUnit(){
+    $('lvModal').hidden=true;document.documentElement.style.overflow='';S.open=null;
+    try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    if(S.opener&&document.contains(S.opener))S.opener.focus();S.opener=null;
+  }
+  var REASON={already_holding:'You already have a unit on hold. Please complete or wait for that reservation first.',unavailable:'Sorry, this unit was just taken.',invalid_email:'Please enter a valid email address.',invalid_details:'Please enter your name and a valid phone number.',busy:'We are receiving many requests. Please try again shortly.'};
+  function submitReserve(e){
+    e.preventDefault();var u=unitById(S.open);if(!u)return;
+    var n=$('rvN').value.trim(),ph=$('rvP').value.replace(/[\s\-()]/g,''),em=$('rvEm').value.trim().toLowerCase(),err=$('rvE'),btn=$('rvGo');
+    if(n.length<2){err.textContent='Please enter your name.';return}
+    if(!/^(\+?92|0)3\d{9}$/.test(ph)){err.textContent='Please enter a Pakistani mobile number like 0300 1234567.';return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent='That email address does not look right. Please check it.';return}
+    err.textContent='';btn.disabled=true;btn.textContent='Reserving...';
+    L.rpc('reserve_unit',{p_unit:u.id,p_name:n,p_phone:ph,p_email:em}).then(function(r){
+      var d=r.data;
+      if(r.ok&&d&&d.ok){$('lvRv').innerHTML='<div class="lv-ok" role="status">'+esc(unitName(u))+' is reserved for you for 24 hours. Check your email ('+esc(em)+') for the token payment details.</div>';load(false);return}
+      btn.disabled=false;btn.textContent='Reserve now';
+      err.textContent=(d&&REASON[d.error])||'Could not reserve this unit. Please try again.';
+      if(d&&d.error==='unavailable')load(false);
+    }).catch(function(){btn.disabled=false;btn.textContent='Reserve now';err.textContent='No connection. Please check your internet and try again.'});
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click',function(e){
+    var t=e.target;if(!t.closest)return;
+    var un=t.closest('.lv-unit');if(un){openUnit(un.dataset.id,un);return}
+    var fl=t.closest('[data-floor]');if(fl){S.f.floor=fl.dataset.floor;bar();grid();$('units').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+    var th=t.closest('[data-img]');if(th){var u=unitById(S.open),ims=u?L.imgs(u.images):[],i=+th.dataset.img;
+      if(ims[i]){$('lvMain1').innerHTML='<img src="'+esc(ims[i])+'" alt="">';[].forEach.call(document.querySelectorAll('.lv-thumbs button'),function(b){b.setAttribute('aria-current',b===th?'true':'false')})}return}
+    if(t.closest('[data-close]')||t.id==='lvX')closeUnit();
+  });
+  document.addEventListener('submit',function(e){if(e.target.id==='lvForm')submitReserve(e)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!$('lvModal').hidden){closeUnit();return}
+    if(e.key==='Tab'&&!$('lvModal').hidden){   /* keep Tab inside the window */
+      var f=[].filter.call($('lvModal').querySelectorAll('button,input,a[href],select'),function(x){return!x.disabled&&x.offsetParent!==null});
+      if(!f.length)return;var a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+    }
+  });
+  function fromHash(){var m=/^#unit=(.+)$/.exec(location.hash);if(m){try{openUnit(decodeURIComponent(m[1]))}catch(x){}}}
+
+  load(true);
+  /* keep prices and availability fresh without a reload */
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)load(false)});
+  setInterval(function(){if(!document.hidden&&!(S.open&&document.activeElement&&/INPUT/.test(document.activeElement.tagName)))load(false)},60000);
+})();
+</script>
+<script src="/assets/js/homy-chat.js" defer></script>
+<script src="/assets/js/subscribe.js" defer></script>
+</body>
+</html>
