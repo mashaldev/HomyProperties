@@ -386,7 +386,7 @@
       copyText(msgText(m), function () { cp.innerHTML = DONE_SVG; setTimeout(function () { cp.innerHTML = COPY_SVG; }, 1500); });
     });
     row.appendChild(cp);
-    if ((TTS && typeof SpeechSynthesisUtterance !== "undefined") || (serverVoice() && hasUrdu(m.textContent))) {
+    if ((TTS && typeof SpeechSynthesisUtterance !== "undefined") || (serverVoice() && hasUrdu(m.getAttribute("data-speech") || m.textContent))) {
       var rd = actBtn(READ_SVG, "Read aloud", "\u0628\u0648\u0644 \u06a9\u0631 \u0633\u0646\u06cc\u06ba");
       rd.addEventListener("click", function () {
         unlockAudio();
@@ -394,7 +394,7 @@
         stopSpeaking(); voice.speak = false;
         if (stop) return;
         reading = rd; rd.innerHTML = STOP_SVG;
-        speakText(msgText(m), true, function () { doneReading(rd); });
+        speakText(m.getAttribute("data-speech") || msgText(m), true, function () { doneReading(rd); });
       });
       row.appendChild(rd);
     }
@@ -766,12 +766,13 @@
     setTimeout(function () { d.remove(); it.fn(); scroll(); pump(); }, it.ms);
   }
   /* say(text, cls, instant, after): instant skips the dots (used after a wait() that already showed them) */
-  function say(text, cls, instant, after, asIs) {
+  function say(text, cls, instant, after, asIs, speech) {
     q(function () {
       var shown = asIs ? text : tr(text), m = make("div", "hc-m bot" + (cls ? " " + cls : ""), shown);
       m.setAttribute("dir", "auto");
+      if (speech) m.setAttribute("data-speech", speech);   /* Urdu-script version for the voice (Roman Urdu cannot be read by an Urdu voice) */
       el.log.appendChild(wrapMsg(m, "bot"));
-      speakText(shown);
+      speakText(speech || shown);
       if (after) after(m);
       scroll();
     }, instant ? 0 : Math.min(1400, 450 + text.length * 9));
@@ -1016,10 +1017,11 @@
     })();
   }
   /* open a page; pages with a hash (the seller form) land on that section */
+  function hashTarget(h) { return h && /^#[A-Za-z][\w-]*$/.test(h) ? document.querySelector(h) : null; }   /* only a plain #id is a page section */
   function goPage(p) {
     var hash = p.hash || "";
     if (curPage() === p.url) {
-      var tgt = hash && document.querySelector(hash);
+      var tgt = hashTarget(hash);
       if (tgt) {
         say(L("Taking you to the " + p.en + " form\u2026", "\u0622\u067e \u06a9\u0648 " + p.ur + " \u06a9\u06d2 \u0641\u0627\u0631\u0645 \u067e\u0631 \u0644\u06d2 \u062c\u0627 \u0631\u06c1\u06cc \u06c1\u0648\u06ba\u2026"));
         afterSpeech(function () { closeChat(); tgt.scrollIntoView({ behavior: "smooth", block: "start" }); });
@@ -1033,7 +1035,7 @@
   /* navigates straight away: no offer buttons */
   function navOffer(p) {
     state.step = "idle";
-    if (curPage() === p.url && !(p.hash && document.querySelector(p.hash))) {
+    if (curPage() === p.url && !hashTarget(p.hash)) {
       say(L("You are already on the " + p.en + " page. " + p.d, "\u0622\u067e \u067e\u06c1\u0644\u06d2 \u06c1\u06cc " + p.ur + " \u06a9\u06d2 \u0635\u0641\u062d\u06d2 \u067e\u0631 \u06c1\u06cc\u06ba\u06d4 " + (SITE_UR[p.id] || "")));
       return menuOnly();
     }
@@ -1401,7 +1403,7 @@
      The AI answers from the data we send and may only ASK the widget to do one of a few safe things (search, open a
      property, start booking, hand off, navigate). It never writes to the CRM: booking, consent and lead capture
      stay in the rule-based flows above. Phone numbers are stripped from anything sent. */
-  var AI_ACTIONS = ["none", "search", "book", "ask_property", "agent", "navigate"];
+  var AI_ACTIONS = ["none", "search", "book", "ask_property", "agent", "navigate", "open_plan", "open_unit"];
   function scrub(x) { return String(x == null ? "" : x).replace(/\+?\d[\d\s\-().]{7,}\d/g, "[number]").slice(0, 500); }
   function aiListings() {
     return listings().slice(0, 40).map(function (l) {
@@ -1409,6 +1411,29 @@
         beds: l.beds || null, baths: l.baths || null, area: l.area || null, floor: l.floor || null, parking: l.parking || null,
         features: (l.features || []).slice(0, 10), nearby: l.nearby || null };
     });
+  }
+  /* Shop knowledge. Haya reads the SAME data files as the 3D plans (assets/js/pasban-units.js and business-square-units.js),
+     loaded on the first AI question. The workflow turns them into her answers, so shop facts are never typed into n8n. */
+  var unitLoad = null;
+  function loadScript(src) {
+    return new Promise(function (resolve) {
+      var s = document.createElement("script"); s.src = src; s.async = true;
+      s.onload = s.onerror = function () { resolve(); };
+      document.head.appendChild(s);
+    });
+  }
+  function loadUnitData() {
+    if (!unitLoad) unitLoad = Promise.all([
+      window.PASBAN_UNITS ? 0 : loadScript("/assets/js/pasban-units.js"),
+      window.BS_FLOORS ? 0 : loadScript("/assets/js/business-square-units.js")
+    ]).then(function () { if (!window.PASBAN_UNITS || !window.BS_FLOORS) unitLoad = null; });   /* a failed load is tried again next time */
+    return unitLoad;
+  }
+  function aiShops() {
+    var P = window.PASBAN_UNITS, out = {};
+    if (P) out.pasban = { ratePerSqFt: P.ratePerSqFt, cornerMarkup: P.cornerMarkup, bookingShare: P.bookingShare, possessionShare: P.possessionShare, instalments: P.instalments, baseStatus: P.baseStatus, units: P.units };
+    if (window.BS_FLOORS) out.bsq = { floors: window.BS_FLOORS, reserved: window.BS_RESERVED || [] };
+    return out;
   }
   function postAI(payload) {
     var ctl = ("AbortController" in window) ? new AbortController() : null;
@@ -1421,14 +1446,43 @@
   function askAI(text, project) {
     state.aiCount++;
     var w = wait();
-    postAI({
-      text: scrub(text), lang: state.lang, page: location.pathname, step: state.step,
-      focus_id: state.focus ? state.focus.id : null,
-      history: state.history.slice(-4).map(scrub),
-      installment: !!state.installment,
-      listings: aiListings()
+    loadUnitData().then(function () {
+      return postAI({
+        text: scrub(text), lang: state.lang, page: location.pathname, step: state.step,
+        focus_id: state.focus ? state.focus.id : null,
+        focus_unit: state.focusUnit || null,
+        voice: !!voice.speak,   /* the visitor is using voice: the reply may include a spoken version */
+        history: state.history.slice(-4).map(scrub),
+        installment: !!state.installment,
+        listings: aiListings(),
+        shops: aiShops()
+      });
     }).then(function (res) { w.done(); applyAI(res, project); },
             function () { w.done(); say("Sorry, I could not process that just now."); agent(); });
+  }
+  var PLAN_PAGE = { "pasban-lg": "pasbanlg", "bsq": "floor" };
+  /* the chat is about one Pasban shop (for example LG-17): offer to open it in 3D (rotate, top view) or to see similar shops */
+  function validUnit(id) { var P = window.PASBAN_UNITS; return !!(/^LG-\d\d$/.test(String(id)) && P && P.units && P.units[id]); }
+  function offerUnit(id) {
+    var uid = validUnit(id) ? String(id) : null;
+    state.step = "idle";
+    if (!uid) return menuOnly();
+    state.focusUnit = uid;
+    chips([
+      { label: L("Open " + uid + " in 3D", uid + " 3D \u0645\u06cc\u06ba \u06a9\u06be\u0648\u0644\u06cc\u06ba"), go: function () { openUnit(uid); } },
+      { label: L("Similar available shops", "\u0645\u0644\u062a\u06cc \u062c\u0644\u062a\u06cc \u062f\u0633\u062a\u06cc\u0627\u0628 \u062f\u06a9\u0627\u0646\u06cc\u06ba"), go: function () { askAI("Show me available shops similar to " + uid, true); } },
+      { label: L("Main menu", "\u0645\u06cc\u0646 \u0645\u06cc\u0646\u0648"), go: menu }
+    ]);
+  }
+  /* the plan page opens straight on this shop in 3D: pasban-lower-ground-floor-plan.html#shop=LG-17&v=iso */
+  function openUnit(uid) {
+    var base = siteById("pasbanlg"), p = {}, k;
+    for (k in base) p[k] = base[k];
+    p.hash = "#shop=" + uid + "&v=iso";
+    p.en = "shop " + uid + " in 3D";
+    p.ur = uid + " \u062f\u06a9\u0627\u0646 \u06a9\u06d2 3D \u0645\u0646\u0638\u0631";
+    state.step = "idle";
+    goPage(p);
   }
   function aiListing(id) { return id ? listings().filter(function (x) { return x.id === String(id); })[0] || null : null; }
   function applyAI(res, project) {
@@ -1438,8 +1492,11 @@
     var s = res.slots && typeof res.slots === "object" ? res.slots : {};
     var l = aiListing(s.property_id);
     /* navigate: navOffer() already says its own line, so skip the AI sentence to avoid a double reply */
-    var navTarget = act === "navigate" ? SITE.filter(function (x) { return x.id === s.page; })[0] : null;
-    if (reply && !navTarget) say(reply, "", true, null, true);
+    var planTarget = act === "open_plan" ? siteById(PLAN_PAGE[s.plan]) : null;
+    var unitNow = act === "open_unit" && s.open_now === true && validUnit(s.unit_id);   /* "open LG-17": no offer, straight there */
+    var navTarget = (act === "navigate" ? SITE.filter(function (x) { return x.id === s.page; })[0] : null) || planTarget || (unitNow ? true : null);
+    var speech = typeof res.speech === "string" && hasUrdu(res.speech) ? res.speech.trim().slice(0, 500) : "";
+    if (reply && !navTarget) say(reply, "", true, null, true, speech);
     /* projects have no listing to search, open or book here: visits are arranged by the team */
     if (project && !l && (act === "search" || act === "book" || act === "ask_property")) act = "agent";
     switch (act) {
@@ -1459,6 +1516,8 @@
       case "navigate":
         var pg = SITE.filter(function (x) { return x.id === s.page; })[0];
         return pg ? navOffer(pg) : menu();
+      case "open_plan": return planTarget ? navOffer(planTarget) : menu();   /* "opening the floor plan": straight there */
+      case "open_unit": return unitNow ? openUnit(String(s.unit_id)) : offerUnit(s.unit_id);   /* a specific shop: she offers, the visitor taps (or goes straight there if asked to open it) */
     }
     if (!reply) say(SCRIPT.notSure);
     menuOnly();
@@ -1488,6 +1547,8 @@
     var t = text.toLowerCase();
     if (/install?ment|kist|kisht|payment plan/.test(t)) state.installment = true;
     if (/^((hi|hello|hey)\b|salam|assalam|aoa|slam)/.test(t) && t.length < 25 && state.step === "idle") { say("Assalam o Alaikum! How can I help you today?"); return menu(); }
+    /* a named Pasban shop (LG-17) is a question about that shop: the AI answers it, not the page-navigation keyword rules */
+    if (state.step === "idle" && aiOn() && /\blg[- ]?\d{1,2}\b/.test(t)) return sendToAI(text, true);
     if (state.step === "idle") { var go = NAV_GO.test(t) && !/^\s*(how|where)\b/.test(t), ask = (state.focus && !go && !/\b(page|website|site)\b/.test(t)) || (aiOn() && PROJECT.test(t) && /\b(where|located|location|map)\b/.test(t) && !WANTS_PAGE.test(t)); var nv = ask ? null : navMatch(t); if (nv === "ambiguous") return navAsk(); if (nv === "ambiguous-plan") return navAskPlan(); if (nv) return navOffer(nv); if (/\b(sitemap|site map|explore|menu|all pages|what can i see|what do you have)\b/.test(t) && /\b(website|site|pages|explore|sitemap|site map)\b/.test(t)) return explore(); }
     if (/\b(agent|human|call me|talk to|whatsapp|contact (me|us|you|an? agent|the team))\b/.test(t) && state.step !== "name" && state.step !== "phone") return agent();
 
