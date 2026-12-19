@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <script src="/assets/js/unit-status.js"></script>
+<script src="/assets/js/pasban-units.js"></script>
 <script>if(/[?&]embed/.test(location.search))document.documentElement.className+=" emb"</script>
 <title>Lower Ground Floor – Interactive 3D Floor Plan | Pasban Business Centre</title>
 <meta name="description" content="Explore the lower ground floor mobile shops at Pasban Business Centre in 3D, check sizes and payment plans, and reserve your shop online.">
@@ -194,34 +195,35 @@ button.pgback{background:none!important;box-shadow:none!important;color:inherit;
 </div>
 <script>
 /* ================= EDIT HERE ================= */
-var RATE=175000;                 /* PKR per sq ft */
+var PU=window.PASBAN_UNITS;      /* shop sizes, rate, corner shops and payment split: edit assets/js/pasban-units.js */
+var RATE=PU.ratePerSqFt;         /* PKR per sq ft */
 var WA='923181118989';           /* WhatsApp number for reservations */
 var WEBHOOK='https://miral.app.n8n.cloud/webhook/homy-leads-v2';                  /* optional: POST reservations here instead of WhatsApp */
-var STATUS={'LG-01':'reserved','LG-02':'reserved','LG-03':'reserved','LG-04':'reserved'};                   /* e.g. {'LG-05':'sold','LG-06':'reserved'}  (default: available) */
-var EXTRA={'LG-05':true,'LG-08':true,'LG-11':true,'LG-14':true,'LG-29':true,'LG-32':true,'LG-35':true,'LG-38':true,'LG-41':true,'LG-26':true,'LG-23':true};                    /* corner / main-road shops (+10%), e.g. {'LG-01':true} */
-/* Optional signboard names, e.g. {'LG-05':'Real Tenant Name'}  (default: neutral 'Mobile Shop') */
-var BRAND={'LG-17':'TUCK SHOP'};
+var STATUS={},EXTRA={},BRAND={};  /* STATUS starts from PU.baseStatus; the POS replaces it (unit-status.js). EXTRA = corner shops, BRAND = signboard names, both from PU.units */
+Object.keys(PU.baseStatus).forEach(function(k){STATUS[k]=PU.baseStatus[k]});
+Object.keys(PU.units).forEach(function(k){if(PU.units[k].corner)EXTRA[k]=true;if(PU.units[k].name)BRAND[k]=PU.units[k].name});
+var PCT_B=Math.round(PU.bookingShare*100),PCT_P=Math.round(PU.possessionShare*100),PCT_I=100-PCT_B-PCT_P,PCT_C=Math.round(PU.cornerMarkup*100);
 /* ============================================ */
 var $=function(i){return document.getElementById(i)},svg=$('svg'),stage=$('stage'),grid=$('grid');
 if(!Math.hypot)Math.hypot=function(a,b){return Math.sqrt(a*a+b*b)};
 var REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var U=[],byId={},sel=null,hov=null,foc=null,view='iso',moved=0,STW=600,STH=800,zm=1,HS=20,HF=34,wl=.11;
-function add(n,x,y,w,h,d,a,f){var u={id:'LG-'+(n<10?'0':'')+n,x:x,y:y,w:w,h:h,d:d,a:a,f:f};U.push(u);byId[u.id]=u}
-function row(xs,w,y,h,ids,d,a,f){ids.forEach(function(n,i){add(n,xs[i],y,w,h,d,a,f)})}
-var D104='9′-0″ × 9′-3″',D121='9′-6″ × 10′-3″',D142='9′-0″ × 12′-7½″',LX=[52,138,224],RX=[680,770,860];
-add(1,262,288,128,164,'12′-10″ × 19′-0″',301.5,'S');add(2,390,288,107,164,'11′-3″ × 18′-0″',255.62,'S');add(3,497,290,106,162,'11′-3″ × 17′-4″',244,'S');add(4,603,298,119,154,'11′-6″ × 16′-6″',252.5,'S');
-row(RX,90,535,98,[5,6,7],D121,121.25,'S');row(RX,90,690,98,[8,9,10],D121,121.25,'N');row(RX,90,788,98,[11,12,13],D121,121.25,'S');row(RX,90,944,98,[14,15,16],D121,121.25,'N');
-add(17,600,1305,116,177,'Irregular shape',261.25,'W');
-add(18,430,1208,182,90,'19′-6″ × 9′-7½″',235,'W');add(19,430,1118,182,90,'19′-6″ × 9′-7½″',235,'W');
-add(20,275,1425,170,62,'17′-10½″ × 6′-6″',145,'N');add(21,165,1428,110,120,'12′-0″ × 13′-6″',202.5,'N');add(22,52,1428,113,120,'12′-0″ × 13′-6″',202.5,'N');
-row(LX,86,1283,89,[25,24,23],D104,104,'S');row(LX,86,1194,89,[28,27,26],D104,104,'N');row(LX,86,1033,89,[31,30,29],D104,104,'S');row(LX,86,944,89,[34,33,32],D104,104,'N');
-row(LX,86,797,89,[37,36,35],D104,104,'S');row(LX,86,708,89,[40,39,38],D104,104,'N');row(LX,86,532,123,[43,42,41],D142,142.5,'S');
+function add(n,x,y,w,h,f){var id='LG-'+(n<10?'0':'')+n,c=PU.units[id],u={id:id,x:x,y:y,w:w,h:h,d:c.d,a:c.a,f:f};U.push(u);byId[u.id]=u}
+function row(xs,w,y,h,ids,f){ids.forEach(function(n,i){add(n,xs[i],y,w,h,f)})}
+var LX=[52,138,224],RX=[680,770,860];
+add(1,262,288,128,164,'S');add(2,390,288,107,164,'S');add(3,497,290,106,162,'S');add(4,603,298,119,154,'S');
+row(RX,90,535,98,[5,6,7],'S');row(RX,90,690,98,[8,9,10],'N');row(RX,90,788,98,[11,12,13],'S');row(RX,90,944,98,[14,15,16],'N');
+add(17,600,1305,116,177,'W');
+add(18,430,1208,182,90,'W');add(19,430,1118,182,90,'W');
+add(20,275,1425,170,62,'N');add(21,165,1428,110,120,'N');add(22,52,1428,113,120,'N');
+row(LX,86,1283,89,[25,24,23],'S');row(LX,86,1194,89,[28,27,26],'N');row(LX,86,1033,89,[31,30,29],'S');row(LX,86,944,89,[34,33,32],'N');
+row(LX,86,797,89,[37,36,35],'S');row(LX,86,708,89,[40,39,38],'N');row(LX,86,532,123,[43,42,41],'S');
 U.sort(function(a,b){return a.id<b.id?-1:1});
 function typ(u){return u.a===104?'A':u.a===121.25?'B':u.a===235?'C':'Other'}
 function tlab(u){var t=typ(u);return t==='Other'?'Custom size':'Type '+t}
 function status(u){return STATUS[u.id]||'available'}
-function price(u){var p=Math.round(u.a*RATE);return EXTRA[u.id]?Math.round(p*1.1):p}
-function pp(p){var bk=Math.round(p*.3),ps=Math.round(p*.3),bal=p-bk-ps;return{bk:bk,ps:ps,bal:bal,inst:Math.round(bal/12)}}
+function price(u){var p=Math.round(u.a*RATE);return EXTRA[u.id]?Math.round(p*(1+PU.cornerMarkup)):p}
+function pp(p){var bk=Math.round(p*PU.bookingShare),ps=Math.round(p*PU.possessionShare),bal=p-bk-ps;return{bk:bk,ps:ps,bal:bal,inst:Math.round(bal/PU.instalments)}}
 function pk(n){return 'Rs. '+n.toLocaleString('en-US')}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function brandOf(u){return BRAND[u.id]||'Mobile Shop'}
@@ -702,8 +704,8 @@ function detail(){var u=byId[foc||hov||sel];
  var s=status(u),p=price(u),q=pp(p),T={available:'Available',reserved:'Reserved',sold:'Sold out'}[s],row=function(a,b){return '<div class="prow"><span>'+a+'</span><b>'+b+'</b></div>'},msg=encodeURIComponent("Hi, I'd like to know about available shops at Pasban Business Centre (lower ground floor).");
  var html='<h2>Shop details</h2><div class="price">Shop '+u.id+'<span class="chip '+s+'">'+T+'</span></div><div class="mut">Pasban Business Centre · Lower ground · Mobile shop · '+tlab(u)+'</div>'
  +'<div class="stats"><div><b>'+u.a+' sq ft</b><span>Area</span></div><div><b>'+u.d+'</b><span>Shop size</span></div><div><b>'+pk(RATE)+'</b><span>Rate per sq ft</span></div><div><b>'+pk(p)+'</b><span>Total price</span></div></div>'
- +(s==='sold'?'<p class="ph" style="margin-top:12px">This shop has been sold.</p>':'<div class="pay"><h2>Payment plan</h2>'+row('Total price',pk(p))+row('Booking (30%)',pk(q.bk))+row('12 instalments (40%), each',pk(q.inst))+row('Possession (30%)',pk(q.ps))+'</div>')
- +(EXTRA[u.id]?'<div class="note">Includes 10% extra for a corner / main-road shop.</div>':'')
+ +(s==='sold'?'<p class="ph" style="margin-top:12px">This shop has been sold.</p>':'<div class="pay"><h2>Payment plan</h2>'+row('Total price',pk(p))+row('Booking ('+PCT_B+'%)',pk(q.bk))+row(PU.instalments+' instalments ('+PCT_I+'%), each',pk(q.inst))+row('Possession ('+PCT_P+'%)',pk(q.ps))+'</div>')
+ +(EXTRA[u.id]?'<div class="note">Includes '+PCT_C+'% extra for a corner / main-road shop.</div>':'')
  +'<div class="cta">'+(s==='sold'?'<a class="p" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">Ask about similar shops</a>':'<button type="button" class="p" data-reserve="'+u.id+'">Reserve this shop</button>')+'<a href="tel:+923181118989">Call 0318 111 8989</a></div>'
  +'<p class="ph" style="font-size:12px">Prices and payment terms are subject to change without notice.</p>';$('detail').innerHTML=html;FULLH=html;
  $('sheet').innerHTML='<div class="sh-top"><div class="sh-t">Shop '+u.id+'<span class="chip '+s+'">'+T+'</span></div><button type="button" class="sh-o" id="mmt">Other shops</button></div><div class="sh-m">'+u.a+' sq ft · '+u.d+' · '+pk(p)+'</div><div class="cta">'+(s==='sold'?'<a class="p" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">Ask about similar shops</a>':'<button type="button" class="p" data-reserve="'+u.id+'">Reserve this shop</button>')+'<button type="button" data-full="1">Full details</button></div>'}
@@ -742,7 +744,7 @@ var rv=$('rv'),rvBody=$('rvBody');
 function normPhone(v){var d=String(v).replace(/[\s\-().]/g,'');if(/^\+?92/.test(d))d=d.replace(/^\+?92(0)?/,'0');else if(/^0092/.test(d))d=d.replace(/^0092/,'0');if(/^3\d{9}$/.test(d))d='0'+d;return /^03\d{9}$/.test(d)?'+92'+d.slice(1):null}
 function openReserve(id){var u=byId[id];if(!u||status(u)==='sold')return;var p=price(u),q=pp(p);
  rvBody.innerHTML='<h3 id="rvT">Reserve shop '+u.id+'</h3><p class="sub2">Leave your details and our team will confirm your reservation.</p>'
- +'<div class="sum"><div class="prow"><span>Shop</span><b>'+u.id+' · Lower ground</b></div><div class="prow"><span>Area</span><b>'+u.a+' sq ft</b></div><div class="prow"><span>Price</span><b>'+pk(p)+'</b></div><div class="prow"><span>Booking (30%)</span><b>'+pk(q.bk)+'</b></div></div>'
+ +'<div class="sum"><div class="prow"><span>Shop</span><b>'+u.id+' · Lower ground</b></div><div class="prow"><span>Area</span><b>'+u.a+' sq ft</b></div><div class="prow"><span>Price</span><b>'+pk(p)+'</b></div><div class="prow"><span>Booking ('+PCT_B+'%)</span><b>'+pk(q.bk)+'</b></div></div>'
  +'<label for="rvN">Your name</label><input id="rvN" autocomplete="name" maxlength="60">'
  +'<label for="rvP">WhatsApp / mobile number</label><input id="rvP" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" maxlength="20">'
  +'<label for="rvEm">Email</label><input id="rvEm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" maxlength="80">'
