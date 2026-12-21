@@ -78,12 +78,24 @@
     if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
   }
 
+  /* true when the text is mainly Urdu (more Urdu letters than English ones) */
+  function mostlyUrdu(t) {
+    var u = (t.match(/[\u0620-\u06d3]/g) || []).length;
+    return u > (t.match(/[A-Za-z]/g) || []).length;
+  }
+
   /* ---- build the structured layout from the plain text ---- */
-  function build(parent, text, addNl) {
+  function build(parent, text, addNl, urduChat) {
     var list = null, kind = "";
-    /* a message with Urdu in it is right-to-left throughout, even on lines that start with an English name */
-    var ur = /[\u0600-\u06ff]/.test(text), dir = ur ? "rtl" : "auto";
-    var maxLine = ur ? URDU_MAX_LINE : MAX_LINE, maxPara = ur ? URDU_MAX_PARA : MAX_PARA;
+    /* Urdu chat: a reply with Urdu in it is right-to-left throughout, even on lines that start with an English name.
+       English chat: each line picks its own direction, so one Urdu line cannot flip the English ones. */
+    var allRtl = urduChat && /[\u0600-\u06ff]/.test(text);
+    var dir, maxLine, maxPara;
+    function setLine(line) {
+      var ur = allRtl || mostlyUrdu(line);
+      dir = ur ? "rtl" : "ltr";
+      maxLine = ur ? URDU_MAX_LINE : MAX_LINE; maxPara = ur ? URDU_MAX_PARA : MAX_PARA;
+    }
     function para(t) { var p = el("p"); p.setAttribute("dir", dir); inline(p, t); parent.appendChild(p); list = null; }
     function item(k, t) {
       if (!list || kind !== k) { list = el(k); list.setAttribute("dir", dir); kind = k; parent.appendChild(list); }
@@ -94,6 +106,7 @@
     String(text).split("\n").forEach(function (raw) {
       var ln = raw.replace(/\s+$/, "").replace(/^\s*#{1,4}\s+/, "");
       if (!ln.trim()) { list = null; return; }
+      setLine(ln);
       var b = ln.match(/^\s*[\u2022\u2013*\-]\s+(.+)$/), n = ln.match(/^\s*\d{1,2}[.)]\s+(.+)$/);
       if (b) return item("ul", b[1]);
       if (n) return item("ol", n[1]);
@@ -118,8 +131,9 @@
     var first = m.firstChild;
     if (!first || first.nodeType !== 3 || !first.nodeValue.trim()) return;
     var frag = document.createDocumentFragment();
-    build(frag, first.nodeValue, !m.classList.contains("ok"));
-    if (/[\u0600-\u06ff]/.test(m.textContent)) m.setAttribute("dir", "rtl");
+    var urduChat = !!(m.closest && m.closest(".hc.ur"));
+    build(frag, first.nodeValue, !m.classList.contains("ok"), urduChat);
+    m.setAttribute("dir", (urduChat && /[\u0600-\u06ff]/.test(m.textContent)) || mostlyUrdu(first.nodeValue) ? "rtl" : "ltr");
     m.replaceChild(frag, first);
     m.classList.add("fmt");
     /* tidy what homy-chat.js appended after the text (line breaks, the Privacy Policy link) */
