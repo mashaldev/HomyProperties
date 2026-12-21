@@ -40,9 +40,13 @@
 .pp .faq details.closing summary::after{transform:none;background:var(--tint);color:var(--t-dark)}
 .pp .pb-faq-more{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
 /* Floor picture inside the floor panel (optional per floor, set img in FLOORS) */
-.stk-panel .stk-img{display:block;width:calc(100% + 60px);max-width:none;height:auto;aspect-ratio:4/3;margin:-34px -30px 22px;object-fit:cover;border-radius:20px 20px 0 0;background:#dcebfa}
-.pp .stk-panel{position:static}
-@media (max-width:640px){.stk-panel .stk-img{border-radius:0;height:auto;aspect-ratio:4/3}}
+.stk-panel .stk-img{display:block;width:calc(100% + 48px);max-width:none;height:clamp(160px,32vh,260px);margin:-22px -24px 16px;object-fit:contain;border-radius:20px 20px 0 0;background:#dcebfa}
+.pp .stk-panel{position:static;padding:22px 24px;scroll-margin:96px 0 16px}
+.pp .stk-panel h3{margin-top:6px;font-size:21px}
+.pp .stk-panel p{margin-top:8px;font-size:15.5px;line-height:1.55}
+.pp .stk-panel .stk-plan{margin-top:16px}
+@media (min-width:901px) and (min-height:640px){.pp .stk-panel{position:sticky}}
+@media (max-width:640px){.stk-panel .stk-img{border-radius:0;height:clamp(150px,26vh,220px)}.pp .stk-panel .stk-plan{width:100%;justify-content:center;text-align:center}}
 .pp .pb-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:44px}
 .pp .pb-note{max-width:640px;margin:18px auto 0;text-align:center;font-size:13.5px;line-height:1.55}
 .pp .bs-steps li:hover,.pp .bs-steps li:focus-within{transform:translateY(-8px);border-color:rgba(46,196,182,.55);box-shadow:0 18px 40px rgba(30,95,168,.16)}
@@ -191,16 +195,17 @@
 /* Interactive floor stack: hover, focus or tap a floor to read how it is planned. Edit FLOORS to change the copy. */
 (function(){
   /* FLOORS: f = short label in the list, n = optional full name shown in the panel (default: f + " floor"),
-     t = title, d = text, img = optional picture shown at the top of the panel (e.g. img:"pasban-9th.webp"). */
+     t = title, d = text, img = optional picture shown at the top of the panel (e.g. img:"pasban-9th.webp"),
+     plan = optional interactive plan page (the button shows only when a floor has both img and plan). */
   var FLOORS=[
     {f:"9th",t:"Masjid & rooftop restaurant",d:"Prayer facilities for the whole building, with a rooftop restaurant above the city."},
     {f:"8th",t:"Corporate offices",d:"Student visa and immigration offices, a brokerage house, marketing companies, e-commerce startups and a digital clinic."},
     {f:"7th",t:"BPOs & call centres",d:"Floors for BPOs, medical billing companies and call centres."},
     {f:"6th",t:"Co-working space",d:"Flexible desks and shared workspace for freelancers, startups and growing teams."},
     {f:"4th \u2013 5th",t:"BPOs & call centres",d:"Floors for BPOs, medical billing companies and call centres."},
-    {f:"3rd",t:"Food court & wellness",d:"A food court, wellness centre, gym, nutrition centre and clinic.",img:"/assets/images/projects/pasban-3rd-food-court-3d.webp"},
+    {f:"3rd",t:"Food court & wellness",d:"A food court, wellness centre, gym, nutrition centre and clinic.",img:"/assets/images/projects/pasban-3rd-food-court-3d.webp",plan:"/properties/pasban/pasban-3rd-floor-food-court-plan.html"},
     {f:"G, 1st & 2nd",t:"Retail stores",d:"Retail stores across the ground, first and second floors."},
-    {f:"LG",n:"Lower ground floor",t:"Mobile & laptop mall",d:"A mobile phone and laptop mall on the lower ground floor.",img:"/assets/images/projects/pasban-lg-3d.webp"},
+    {f:"LG",n:"Lower ground floor",t:"Mobile & laptop mall",d:"A mobile phone and laptop mall on the lower ground floor.",img:"/assets/images/projects/pasban-lg-3d.webp",plan:"/properties/pasban/pasban-lower-ground-floor-plan.html"},
     {f:"B1 & B2",t:"Secure parking",d:"Basement parking for 300 cars."}
   ];
   var list=document.getElementById("stkList"),panel=document.getElementById("stkPanel"),btns=[];
@@ -209,16 +214,26 @@
     var x=FLOORS[i];
     var name=x.n||x.f+" floor";
     panel.innerHTML=(x.img?'<img class="stk-img" src="'+x.img+'" alt="'+name+': '+x.t+'" width="1200" height="900" loading="lazy" decoding="async">':'')+
-      '<span class="k">'+name+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p>';
+      '<span class="k">'+name+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p>'+
+      (x.img&&x.plan?'<a class="pg-btn stk-plan" href="'+x.plan+'" aria-label="Explore the interactive floor plan: '+name+'">Explore floor plan</a>':'');
     panel.setAttribute("aria-labelledby",btns[i].id);
   }
   FLOORS.forEach(function(x,i){
     var li=document.createElement("li"),b=document.createElement("button");
     b.type="button";b.className="stk-item";b.id="stk"+i;b.setAttribute("role","tab");
     b.innerHTML='<span class="fl">'+x.f+'</span><span class="ti">'+x.t+'</span>';
-    b.addEventListener("click",function(){show(i)});
+    b.addEventListener("click",function(){
+      show(i);
+      /* stacked layout: the card sits below the list, so bring it into view */
+      if(matchMedia("(max-width:900px)").matches)panel.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+    });
     b.addEventListener("focus",function(){show(i)});
-    if(matchMedia("(hover:hover)").matches)b.addEventListener("mouseenter",function(){show(i)});
+    /* short delay, so crossing other floors on the way to the plan button does not switch the card */
+    if(matchMedia("(hover:hover)").matches){
+      var wait;
+      b.addEventListener("mouseenter",function(){wait=setTimeout(function(){show(i)},120)});
+      b.addEventListener("mouseleave",function(){clearTimeout(wait)});
+    }
     b.addEventListener("keydown",function(e){
       var n=e.key==="ArrowDown"||e.key==="ArrowRight"?i+1:e.key==="ArrowUp"||e.key==="ArrowLeft"?i-1:null;
       if(n===null)return;e.preventDefault();n=(n+FLOORS.length)%FLOORS.length;btns[n].focus();
