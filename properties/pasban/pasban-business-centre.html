@@ -40,13 +40,13 @@
 .pp .faq details.closing summary::after{transform:none;background:var(--tint);color:var(--t-dark)}
 .pp .pb-faq-more{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
 /* Floor picture inside the floor panel (optional per floor, set img in FLOORS) */
-.stk-panel .stk-img{display:block;width:calc(100% + 48px);max-width:none;height:clamp(160px,32vh,260px);margin:-22px -24px 16px;object-fit:contain;border-radius:20px 20px 0 0;background:#dcebfa}
+.stk-panel .stk-img{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:9/5;max-height:40vh;margin:-22px -24px 16px;object-fit:cover;border-radius:20px 20px 0 0;background:#dcebfa}
 .pp .stk-panel{position:static;padding:22px 24px;scroll-margin:96px 0 16px}
 .pp .stk-panel h3{margin-top:6px;font-size:21px}
 .pp .stk-panel p{margin-top:8px;font-size:15.5px;line-height:1.55}
 .pp .stk-panel .stk-plan{margin-top:16px}
 @media (min-width:901px) and (min-height:640px){.pp .stk-panel{position:sticky}}
-@media (max-width:640px){.stk-panel .stk-img{border-radius:0;height:clamp(150px,26vh,220px)}.pp .stk-panel .stk-plan{width:100%;justify-content:center;text-align:center}}
+@media (max-width:640px){.stk-panel .stk-img{border-radius:0;max-height:30vh}.pp .stk-panel .stk-plan{width:100%;justify-content:center;text-align:center}}
 .pp .pb-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:44px}
 .pp .pb-note{max-width:640px;margin:18px auto 0;text-align:center;font-size:13.5px;line-height:1.55}
 .pp .bs-steps li:hover,.pp .bs-steps li:focus-within{transform:translateY(-8px);border-color:rgba(46,196,182,.55);box-shadow:0 18px 40px rgba(30,95,168,.16)}
@@ -205,7 +205,7 @@
     {f:"4th \u2013 5th",t:"BPOs & call centres",d:"Floors for BPOs, medical billing companies and call centres."},
     {f:"3rd",t:"Food court & wellness",d:"A food court, wellness centre, gym, nutrition centre and clinic.",img:"/assets/images/projects/pasban-3rd-food-court-3d.webp",plan:"/properties/pasban/pasban-3rd-floor-food-court-plan.html"},
     {f:"G, 1st & 2nd",t:"Retail stores",d:"Retail stores across the ground, first and second floors."},
-    {f:"LG",n:"Lower ground floor",t:"Mobile & laptop mall",d:"A mobile phone and laptop mall on the lower ground floor.",img:"/assets/images/projects/pasban-lg-3d.webp",plan:"/properties/pasban/pasban-lower-ground-floor-plan.html"},
+    {f:"LG",n:"Lower ground floor",t:"Mobile & laptop mall",d:"A mobile phone and laptop mall on the lower ground floor.",img:"/assets/images/projects/pasban-lg-panel.webp",plan:"/properties/pasban/pasban-lower-ground-floor-plan.html"},
     {f:"B1 & B2",t:"Secure parking",d:"Basement parking for 300 cars."}
   ];
   var list=document.getElementById("stkList"),panel=document.getElementById("stkPanel"),btns=[];
