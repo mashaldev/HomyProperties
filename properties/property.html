@@ -99,6 +99,7 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
 .pd-stage{position:relative;border-radius:22px;overflow:hidden;background:#0b1b3a;box-shadow:0 14px 40px rgba(30,95,168,.14);aspect-ratio:4/3}
 .pd-stage img,.pd-stage video,.pd-stage iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
 .pd-stage img{object-fit:contain}.pd-stage video{object-fit:contain;background:#000}
+.pd-stage img.pd-bg{object-fit:cover;filter:blur(28px) brightness(.78) saturate(1.15);transform:scale(1.25);pointer-events:none}
 .pd-arrow{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(11,27,58,.2);z-index:2}
 .pd-arrow:hover{background:#fff}.pd-arrow.prev{left:14px}.pd-arrow.next{right:14px}
 .pd-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -240,7 +241,8 @@ body{margin:0;background:#fff}*{box-sizing:border-box}
   function media(it){
     if(it.type==="youtube")return '<iframe src="https://www.youtube-nocookie.com/embed/'+esc(it.id)+'?rel=0&playsinline=1" title="'+esc(l.title)+' video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
     if(it.type==="video")return '<video controls playsinline preload="metadata" src="'+esc(it.src)+'"'+(it.poster?' poster="'+esc(it.poster)+'"':'')+'></video>';
-    return '<img src="'+esc(it.src)+'" alt="'+esc(l.title)+(items.length>1?" - photo "+(cur+1):"")+'" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph" data-ph="'+esc(ph)+'">';
+    return '<img class="pd-bg" src="'+esc(it.src)+'" alt="" aria-hidden="true" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph" data-ph="'+esc(ph)+'">'+
+      '<img src="'+esc(it.src)+'" alt="'+esc(l.title)+(items.length>1?" - photo "+(cur+1):"")+'" onerror="if(this.src!==this.dataset.ph)this.src=this.dataset.ph" data-ph="'+esc(ph)+'">';
   }
   function show(i){
     cur=(i+items.length)%items.length;
