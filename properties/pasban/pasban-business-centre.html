@@ -139,9 +139,21 @@
   #fpSec .wn-btn:hover .ar,#fpSec .wn-btn:focus-visible .ar{transform:translateX(calc(-1*var(--w,80px) - 8px))}
   #fpSec .wn-btn:hover .lb,#fpSec .wn-btn:focus-visible .lb{transform:translateX(calc(var(--aw,16px) + 8px))}
 }
-@media (max-width:700px){#fpSec .wn-track{grid-template-columns:minmax(0,min(84%,380px))}}
-@media (max-width:620px){#fpSec .fp-head{margin-bottom:28px}}
-@media (prefers-reduced-motion:reduce){#fpSec .wn-card,#fpSec .wn-media img,#fpSec .wn-btn,#fpSec .wn-btn .lb,#fpSec .wn-btn .ar{transition:none}#fpSec .wn-card:hover,#fpSec .wn-card:hover .wn-media img{transform:none}}
+#fpSec .wn-dots{display:none}
+/* phone: swipe carousel with dots, same as "What's new at Homy" */
+@media (max-width:700px){
+  #fpSec .wn-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;margin:0 -24px;padding:8px 24px 24px;scrollbar-width:none}
+  #fpSec .wn-track::-webkit-scrollbar{display:none}
+  #fpSec .wn-card{flex:0 0 min(84%,380px);height:auto;scroll-snap-align:start}
+  #fpSec .wn-dots{display:flex;justify-content:center;gap:8px;margin-top:2px}
+  #fpSec .wn-dots button{width:8px;height:8px;padding:0;border-radius:99px;border:0;background:#c3d3e6;cursor:pointer;transition:width .3s,background .3s}
+  #fpSec .wn-dots button.on{width:26px;background:var(--b)}
+}
+@media (max-width:620px){
+  #fpSec .fp-head{margin-bottom:28px}
+  #fpSec .wn-track{margin:0 -20px;padding:8px 20px 24px;scroll-padding:0 20px}
+}
+@media (prefers-reduced-motion:reduce){#fpSec .wn-dots button,#fpSec .wn-card,#fpSec .wn-media img,#fpSec .wn-btn,#fpSec .wn-btn .lb,#fpSec .wn-btn .ar{transition:none}#fpSec .wn-card:hover,#fpSec .wn-card:hover .wn-media img{transform:none}}
 </style>
 <section class="pg-sec" id="fpSec" aria-labelledby="fpT">
   <div class="pg-wrap">
@@ -167,12 +179,32 @@
         </div>
       </article>
     </div>
+    <div class="wn-dots"></div>
   </div>
 </section>
 <script>
 (function(){
   function mw(){[].forEach.call(document.querySelectorAll("#fpSec .wn-btn .lb"),function(l){var p=l.parentNode;p.style.setProperty("--w",l.offsetWidth+"px");p.style.setProperty("--aw",p.querySelector(".ar").offsetWidth+"px")})}
   mw();addEventListener("resize",mw);addEventListener("load",mw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mw);
+
+  /* phone carousel: dots and auto-slide */
+  var tr=document.querySelector("#fpSec .wn-track"),box=document.querySelector("#fpSec .wn-dots");if(!tr||!box)return;
+  var cs=[].slice.call(tr.children),phone=matchMedia("(max-width:700px)"),rm=matchMedia("(prefers-reduced-motion:reduce)"),hold=0,vis=0,raf;
+  var ds=cs.map(function(c,k){
+    var d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Show floor plan "+(k+1));
+    d.addEventListener("click",function(){hold=Date.now()+7000;go(k)});box.appendChild(d);return d});
+  function left(c){return c.getBoundingClientRect().left-tr.getBoundingClientRect().left+tr.scrollLeft-(parseFloat(getComputedStyle(tr).paddingLeft)||0)}
+  function idx(){var b=0,d=1e9;
+    if(tr.scrollLeft>=tr.scrollWidth-tr.clientWidth-2)return cs.length-1;
+    cs.forEach(function(c,k){var x=Math.abs(left(c)-tr.scrollLeft);if(x<d){d=x;b=k}});return b}
+  function go(k){tr.scrollTo({left:left(cs[k]),behavior:rm.matches?"auto":"smooth"})}
+  function mark(){var i=phone.matches?idx():0;ds.forEach(function(d,k){d.classList.toggle("on",k===i)})}
+  function setup(){if(phone.matches)tr.setAttribute("tabindex","0");else tr.removeAttribute("tabindex");mark()}
+  tr.addEventListener("scroll",function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(mark)},{passive:true});
+  ["touchstart","pointerdown","wheel","focusin","keydown"].forEach(function(e){tr.addEventListener(e,function(){hold=Date.now()+7000},{passive:true})});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.4}).observe(tr);else vis=1;
+  setInterval(function(){if(!phone.matches||rm.matches||!vis||Date.now()<hold)return;go((idx()+1)%cs.length)},3600);
+  addEventListener("resize",setup);setup();
 })();
 </script>
 
