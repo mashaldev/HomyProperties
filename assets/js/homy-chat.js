@@ -214,7 +214,7 @@
     ".hc-nudge{position:fixed;right:20px;bottom:100px;z-index:955;max-width:300px;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:16px;border-bottom-right-radius:4px;box-shadow:0 12px 36px rgba(11,27,58,.22);padding:14px 38px 14px 16px;font-size:15px;line-height:1.5;cursor:pointer;animation:hcin .35s ease-out}" +
     ".hc-nudge[hidden]{display:none}" +
     ".hc-nudge .ur{display:block;margin-top:6px;font-size:16px;font-family:\"Noto Nastaliq Urdu\",\"Jameel Noori Nastaleeq\",\"Noto Naskh Arabic\",\"Segoe UI\",Tahoma,serif;line-height:1.9}" +
-    ".hc-nudge .hc-nx{position:absolute;top:6px;right:8px;background:none;border:0;font-size:20px;line-height:1;color:var(--grey);cursor:pointer;padding:2px 6px;border-radius:6px}.hc-nudge .hc-nx:hover{background:var(--grey-bg)}" +
+    ".hc-nudge .hc-nx{position:absolute;top:4px;right:6px;background:none;border:0;font-size:24px;line-height:1;color:#0B1B3A;cursor:pointer;padding:4px 8px;border-radius:6px}.hc-nudge .hc-nx:hover{background:var(--grey-bg)}" +
     "body:has(.cmp-bar:not([hidden])) .hc-nudge{bottom:176px}" +
     "@keyframes hcin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}" +
     "@media (max-width:520px){.hc-nudge{right:12px;max-width:calc(100vw - 100px)}}" +
@@ -1692,7 +1692,7 @@
 
   /* proactive hello several seconds after the page loads (once per browser session) */
   /* a session cookie: shared by every page and tab, cleared when the browser session ends */
-  var NUDGE_KEY = "homy_chat_nudged", NUDGE_DELAY = 2500;   /* plus 1.3s of typing dots: she says hello at about 3.8s */
+  var NUDGE_KEY = "homy_chat_nudged", NUDGE_DELAY = 2500;   /* the bubble appears with its text already in it */
   function nudgeSeen() { return document.cookie.split("; ").indexOf(NUDGE_KEY + "=1") > -1; }
   function nudgeMark() { document.cookie = NUDGE_KEY + "=1; path=/; SameSite=Lax"; }
   function hideNudge() { if (el.nudge) el.nudge.hidden = true; if (el.btn) el.btn.classList.remove("hc-wave"); nudgeMark(); }
@@ -1703,15 +1703,9 @@
     var x = make("button", "hc-nx", "\u00d7"); x.type = "button"; x.setAttribute("aria-label", "Dismiss");
     x.addEventListener("click", function (e) { e.stopPropagation(); hideNudge(); });
     n.appendChild(x);
-    var d = make("div", "hc-dots"); d.style.cssText = "border:0;padding:4px 0"; d.appendChild(make("i")); d.appendChild(make("i")); d.appendChild(make("i"));
-    n.appendChild(d);
-    setTimeout(function () {
-      if (n.hidden) return;
-      d.remove();
-      n.appendChild(make("div", null, "Hi, I am Haya, Your Homy AI Assistant."));
-      var ur = make("span", "ur", "\u06c1\u06cc\u0644\u0648\u060c \u0645\u06cc\u06ba \u062d\u06cc\u0627 \u06c1\u0648\u06ba\u060c \u0622\u067e \u06a9\u06cc \u06c1\u0648\u0645\u06cc \u0627\u06d2 \u0622\u0626\u06cc \u0627\u0633\u0633\u0679\u0646\u0679\u06d4");
-      ur.setAttribute("dir", "rtl"); ur.setAttribute("lang", "ur"); n.appendChild(ur);
-    }, 1300);
+    n.appendChild(make("div", null, "Hi, I am Haya, Your Homy AI Assistant."));
+    var ur = make("span", "ur", "\u06c1\u06cc\u0644\u0648\u060c \u0645\u06cc\u06ba \u062d\u06cc\u0627 \u06c1\u0648\u06ba\u060c \u0622\u067e \u06a9\u06cc \u06c1\u0648\u0645\u06cc \u0627\u06d2 \u0622\u0626\u06cc \u0627\u0633\u0633\u0679\u0646\u0679\u06d4");
+    ur.setAttribute("dir", "rtl"); ur.setAttribute("lang", "ur"); n.appendChild(ur);
   }
 
   function openChat() {
