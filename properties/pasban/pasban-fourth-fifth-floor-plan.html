@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<script src="/assets/js/unit-status.js"></script>
+<script src="/assets/js/pasban-units.js"></script>
+<script>if(/[?&]embed/.test(location.search))document.documentElement.className+=" emb"</script>
+<title>Fourth &amp; Fifth Floor – Interactive 3D Floor Plan | Pasban Business Centre</title>
+<meta name="description" content="Explore the fourth and fifth floor offices at Pasban Business Centre in 3D, check sizes and availability, and reserve your office online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6fc;--line:#d9e3f1;--tx:#0f2147;--mut:#6b7a99;--cu:#1f5fa8;--ink:#1e2b52;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1180px;margin:0 auto;padding:12px 16px 0}
+.brand{font-weight:800;color:var(--cu);letter-spacing:-.01em}
+.call{font-weight:700;font-size:13px;text-decoration:none;color:#fff;background:var(--cu);border-radius:999px;padding:9px 16px;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;color:#0e9f8e;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.eyebrow:before,.eyebrow:after{content:"";width:28px;height:1px;background:#0e9f8e}
+h1{font-size:28px;line-height:1.15;color:var(--cu);text-align:center;margin:6px 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mut);text-align:center;margin:0 0 12px}
+.fsw{display:flex;justify-content:center;gap:6px;margin:0 auto 14px;width:fit-content;background:#fff;padding:4px;border-radius:999px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(22,52,110,.06)}
+.fsw button{border:0;background:transparent;padding:7px 20px;font-weight:700;font-size:13px;color:var(--mut);border-radius:999px;transition:background .15s,color .15s}
+.fsw button.on{background:var(--cu);color:#fff;box-shadow:0 2px 8px rgba(31,95,168,.25)}
+button{font:inherit;font-size:13px;font-weight:600;color:var(--tx);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
+button.on{background:var(--cu);border-color:var(--cu);color:#fff}
+button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 10px 34px rgba(22,52,110,.08)}
+.card h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#0e9f8e;margin:0 0 8px;font-weight:700}
+.stage{touch-action:none;position:relative;height:620px;height:clamp(520px,calc(100vh - 190px),860px);background:radial-gradient(ellipse at 50% 40%,#fdfbf7,#e6e0d5 95%);border:1px solid #e0d9cc;border-radius:14px;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.pan{cursor:grabbing}
+#svg{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;display:block}
+#svg.fd{animation:fd .3s ease-out}
+@keyframes fd{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+#svg polygon{stroke:rgba(82,68,48,.3);stroke-width:.6;stroke-linejoin:round}
+#svg polyline{fill:none;stroke-linecap:round}
+#svg text{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:800;stroke:none;pointer-events:none}
+.u{cursor:pointer}
+@media(hover:hover){.u:hover .rf{fill:#cfe3f7}}
+#svg .rf.av{stroke:#14957f;stroke-width:1.4}#svg .rf.rs{stroke:#c98a1c;stroke-width:1.8}#svg .rf.sd{stroke:#737b8c;stroke-width:1.8}
+#svg .u.sel .rf{stroke:#1f5fa8;stroke-width:2.8}
+@media(prefers-reduced-motion:reduce){#svg.fd{animation:none}}
+.tools{position:absolute;top:10px;right:10px;z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.tools button{padding:6px 12px;font-size:12px;box-shadow:0 2px 8px rgba(22,52,110,.1)}
+.tools .z{width:34px;height:34px;padding:0;font-size:18px;line-height:1}
+.fsw-in{display:none;gap:3px;background:#fff;padding:2px;border-radius:999px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(22,52,110,.1)}
+.fsw-in button{border:0;background:transparent;padding:4px 10px;font-size:11px;font-weight:700;color:var(--mut);box-shadow:none;min-height:28px}
+.fsw-in button.on{background:var(--cu);color:#fff}
+.fs .fsw-in{display:inline-flex}
+.rot{position:absolute;bottom:6px;left:calc(50% + var(--x));z-index:4;width:76px;height:48px;padding:0;border:0;background:none;border-radius:10px;touch-action:none}
+.rot svg,#fsb svg{display:block;fill:none;stroke:var(--cu);stroke-linecap:round;stroke-linejoin:round}
+.rot path{stroke-width:5.5}.rot path.h{stroke:#fff;stroke-width:10}
+.rot:active svg{transform:translateY(1px);opacity:.75}
+#fsb{position:absolute;left:10px;top:10px;z-index:5;display:flex;align-items:center;gap:8px;padding:3px 6px;border:0;background:none;border-radius:10px;color:var(--cu);font-weight:700;font-size:15px;white-space:nowrap}
+#fsb svg{stroke-width:3}
+.back{position:absolute;left:12px;top:12px;z-index:5;display:none;box-shadow:0 2px 10px rgba(22,52,110,.15);background:var(--cu);border-color:var(--cu);color:#fff}
+.stage.foc .back{display:block}
+.ft{position:absolute;left:14px;top:56px;z-index:4;pointer-events:none;display:none}
+.stage.foc .ft{display:block}
+.ftt{font-size:24px;font-weight:800;color:var(--cu);line-height:1.1}.fta{color:var(--mut);font-size:13px;margin-top:3px}
+.lg{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--mut);pointer-events:none;background:#ffffffd9;padding:6px 9px;border-radius:10px}
+.stage.foc .lg{display:none}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.hint{position:absolute;right:12px;bottom:12px;z-index:3;font-size:11px;color:var(--mut);background:#ffffffd9;padding:4px 10px;border-radius:99px;pointer-events:none;white-space:nowrap}
+.stage.foc .hint{display:none}
+@media(max-width:700px){.hint{display:none}}
+.hintbar{margin:8px 4px 0;font-size:12px;color:var(--mut);text-align:center}.fs .hintbar{display:none}
+.back{left:8px;top:52px;padding:6px;border:0;border-radius:10px;background:none;box-shadow:none}
+.back svg{display:block;fill:none;stroke:var(--cu);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.stage.foc .ft{top:104px}
+#mini{position:absolute;left:10px;bottom:10px;z-index:3;display:none;width:218px;height:296px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px rgba(22,52,110,.16);touch-action:manipulation}
+.stage.foc #mini{display:block}
+#mini g{cursor:pointer}#mini g:hover polygon,#mini g:focus-visible polygon{stroke:#1f5fa8;stroke-width:12}#mini g:focus{outline:none}
+#mini text{font-family:"Instrument Sans",system-ui,sans-serif;pointer-events:none}
+.stage.foc .rot{left:auto;right:92px}.stage.foc .rot[data-r="1"]{right:10px}
+@media(max-width:700px),(min-width:901px) and (max-width:1040px){.tools{top:56px;left:8px;right:8px;justify-content:center}.stage.foc .back{top:98px}.stage.foc .ft{top:146px}}
+@media(max-width:500px){#mini{width:176px;height:240px;padding:6px;left:8px;bottom:8px}.stage.foc{height:660px}.stage.foc .rot{width:46px;right:52px}.stage.foc .rot[data-r="1"]{right:4px}.stage.foc .rot svg{width:46px}.rot{width:68px;left:auto}.rot[data-r="-1"]{right:80px}.rot[data-r="1"]{right:6px}.rot svg{width:68px}}
+.stage.mv,.stage.mv .u{cursor:move}
+@media(max-width:500px){.stage .tools{gap:3px}.stage .tools button{font-size:11px;padding-left:7px;padding-right:7px;min-height:32px}.stage .tools .z{width:32px;height:32px;font-size:18px;padding:0}}
+@media(max-width:500px){.mvt{display:none}}
+@media(max-width:500px){.tools{gap:4px}.stage .tools button{padding-left:9px;padding-right:9px}.stage .tools .z{padding:0}}
+@media(max-width:360px){.stage .tools{left:3px;right:3px;gap:2px}.stage .tools button{font-size:10.5px;padding-left:6px;padding-right:6px}.stage .tools .z{width:28px;padding:0;font-size:17px}}
+.wallc{position:absolute;right:8px;top:50%;margin-top:-100px;z-index:4;width:48px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--mut);text-align:center;line-height:1.3}
+.wallc button{width:40px;height:40px;padding:0;border:0;background:none;border-radius:10px}
+.wallc svg{width:24px;height:32px;fill:none;stroke:var(--cu);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.wtrack{width:9px;height:96px;border-radius:6px;background:#dfe5f0;position:relative;overflow:hidden}
+.wtrack i{position:absolute;left:0;right:0;bottom:0;height:11%;background:var(--cu);border-radius:6px}
+.wallc b{color:var(--cu);letter-spacing:0}
+@media(max-width:500px){.wallc{right:2px;margin-top:-80px;width:40px}.wallc button{width:36px;height:34px}.wtrack{height:70px}}
+/* embedded inside /properties/pasban/pasban-business-centre.html (iframe with ?embed=1) */
+.emb .top,.emb .eyebrow,.emb h1,.emb .sub{display:none}.emb body{background:transparent}.emb .wrap{padding:0 0 4px}
+.emb .fsw{margin:6px auto 10px}
+.emb .stage{height:760px}@media(max-width:900px){.emb .stage{height:600px}}
+/* detail */
+.price{font-size:22px;font-weight:800;color:var(--cu);line-height:1.25}
+.mut,.ph{color:var(--mut)}.ph{margin:6px 0 0}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:700;vertical-align:middle;margin-left:8px}
+.chip.available{background:#d3f4ee;color:#0b7d6c}.chip.reserved{background:#fdeec9;color:#8a5a00}.chip.sold{background:#e4e8f1;color:#53628a}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.stats div{background:var(--bg);border-radius:10px;padding:9px;text-align:center}.stats b{display:block;font-size:15px}.stats span{font-size:11px;color:var(--mut)}
+.pay{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.prow{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:13px;color:var(--mut)}.prow b{color:var(--tx);white-space:nowrap}
+.note{font-size:12px;color:#6b5a2e;background:#fff6dc;border:1px solid #f0d48a;border-radius:10px;padding:8px 10px;margin-top:10px}
+.cta{display:flex;gap:8px;margin-top:14px}.cta a,.cta button{flex:1;text-align:center;padding:10px;border-radius:999px;font-weight:700;font-size:13px;text-decoration:none;border:1px solid var(--line);color:var(--tx);background:#fff}
+.cta .p{background:var(--cu);border-color:var(--cu);color:#fff}
+.dcard{position:sticky;top:16px}
+@media(max-width:900px){.dcard{position:static}.stage{height:560px;height:clamp(460px,calc(100vh - 230px),680px)}}
+/* full screen */
+.grid.fs{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1000;background:var(--bg);padding:10px;margin:0;height:100vh;grid-template-columns:minmax(0,1fr) 340px;align-items:stretch}
+.fs .card{height:100%;min-height:0}.fs .stage{height:100%}.fs .dcard{position:static;overflow:auto}
+@media(max-width:900px){.grid.fs{display:block;overflow-y:auto}.fs .card{height:auto}.fs .stage{height:calc(100vh - 24px)}.fs .dcard{margin-top:10px}}
+/* reserve window */
+.rv{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:14px}.rv[hidden]{display:none}
+.rv-b{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(11,27,58,.55)}
+.rv-p{position:relative;width:100%;max-width:460px;max-height:calc(100vh - 28px);overflow:auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 24px 70px rgba(11,27,58,.35)}
+.rv-x{position:absolute;top:10px;right:10px;width:38px;height:38px;padding:0;border-radius:50%;font-size:22px;line-height:1;background:var(--bg)}
+.rv h3{margin:0 40px 4px 0;font-size:21px;color:var(--cu)}
+.rv .sub2{margin:0 0 14px;color:var(--mut);font-size:13px}
+.rv .sum{background:var(--bg);border-radius:12px;padding:6px 12px;margin-bottom:14px}
+.rv label{display:block;font-size:12px;font-weight:700;margin:10px 0 4px}
+.rv input,.rv textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;color:var(--tx);background:#fff}
+.rv input:focus,.rv textarea:focus{outline:none;border-color:var(--cu)}
+.rv .err{color:#b3372b;font-size:12px;margin:6px 0 0;min-height:16px}
+.rv .go{display:block;width:100%;margin-top:12px;padding:13px;border-radius:999px;background:var(--cu);border-color:var(--cu);color:#fff;font-size:15px;font-weight:700;text-align:center;text-decoration:none}
+.rv .tiny{font-size:12px;color:var(--mut);margin:10px 0 0}
+.rv label.ck{display:flex;align-items:flex-start;gap:12px;margin:16px 0 0;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:13px;font-weight:500;line-height:1.4;cursor:pointer}
+.rv label.ck input{flex:none;width:22px;height:22px;margin:0;padding:0;accent-color:var(--cu);cursor:pointer}
+.rv label.ck:has(input:checked){border-color:var(--cu);background:#f2f7fd}
+/* ---- phones and small tablets: details sheet, one-finger turn, thumb-friendly buttons ---- */
+.sheet{display:none}
+.hp{display:none}
+@media(max-width:900px){
+.stage{--shh:140px}
+.hd{display:none}.hp{display:inline}
+#pan{display:inline-block;min-height:34px}#pan .mvt,#share .mvt{display:inline}.tools #pan,.tools #share{font-size:12px;padding:6px 12px}.tools .z,.stage .rot,.stage.foc .rot,.stage.foc .rot[data-r]{display:none!important}
+.dcard{display:none}
+.grid:not(.fs) .stage{height:70vh;height:70svh;min-height:420px;max-height:680px}
+.grid:not(.fs) .stage.foc{height:min(660px,calc(100vh - 16px));height:min(660px,calc(100svh - 16px))}
+.stage.foc .sheet{display:block;position:absolute;left:0;right:0;bottom:0;z-index:6;background:#fff;border-radius:18px 18px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 22px rgba(22,52,110,.18);touch-action:manipulation;cursor:default}
+.sh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sh-t{font-size:17px;font-weight:800;color:var(--cu);line-height:1.2}.sh-t .chip{margin-left:6px;padding:2px 8px;font-size:10px}
+.sh-o{flex:none;font-size:11.5px;padding:5px 10px;white-space:nowrap}
+.sheet .cta button,.sheet .cta a{padding:9px 6px;font-size:12.5px;white-space:nowrap}
+.sh-m{margin:4px 0 10px;font-size:13px;color:var(--mut)}
+.sheet .cta{margin-top:0}
+.rot{width:50px;bottom:8px}.rot svg{width:50px}
+.stage .rot[data-r="-1"],.stage.foc .rot[data-r="-1"]{left:8px;right:auto}
+.stage .rot[data-r="1"],.stage.foc .rot[data-r="1"]{right:8px;left:auto}
+.stage.foc .rot,.stage.foc .rot[data-r]{bottom:calc(var(--shh) + 10px);width:50px}
+.stage.foc .rot svg{width:50px}
+.stage .lg{left:50%;right:auto;transform:translateX(-50%);bottom:10px;flex-direction:row;gap:7px;font-size:10px;white-space:nowrap;padding:5px 8px}
+.stage .lg i{margin-right:3px;width:9px;height:9px}
+.eyebrow,.sub{display:none}
+h1{font-size:21px;margin:6px 0 8px}
+.fsw{margin:0 auto 10px}.fsw button{padding:6px 16px;font-size:12.5px}
+.top{padding-top:8px}.wrap{padding-top:6px}
+.grid:not(.fs) .stage{height:calc(100vh - 190px);height:calc(100svh - 190px)}
+.grid.fs .stage:not(.foc){height:min(calc(100vh - 64px),calc((100vw - 54px)*1.4));height:min(calc(100dvh - 64px),calc((100vw - 54px)*1.4))}
+.grid.fs .stage.foc{height:calc(100vh - 64px);height:calc(100dvh - 64px)}
+.stage.foc #mini{display:none}
+.stage.foc.mm #mini{display:block;width:150px;height:206px;left:8px;bottom:calc(var(--shh) + 66px)}
+.grid.fs{padding:0}.grid.fs .card{padding:4px;border-radius:0;box-shadow:none}.grid.fs .stage,.grid.fs .stage:not(.foc),.grid.fs .stage.foc{height:calc(100vh - 8px);height:calc(100dvh - 8px);border-radius:10px}
+}
+/* page back arrow: sits beside the heading, shown only when the visitor came from another page of this site */
+.hrow{position:relative;padding:0 50px}
+button.pgback{background:none!important;box-shadow:none!important;color:inherit;min-height:0;min-width:0;width:auto;height:auto;margin:0;position:absolute;left:0;top:50%;transform:translateY(-50%);display:none;align-items:center;justify-content:center;padding:6px;border:0;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pgback.on{display:inline-flex}
+.pgback svg{display:block;width:46px;height:26px;fill:none;stroke:var(--cu);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.pgback:hover svg{transform:translateX(-3px)}
+.pgback:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.emb .pgback{display:none!important}
+@media(max-width:700px){.pgback svg{width:30px;height:20px}.hrow{padding:0 38px}}
+</style></head><body>
+<div class="top"><a class="brand" href="/properties/pasban/pasban-business-centre.html" style="text-decoration:none">Homy Properties</a><a class="call" href="tel:+923181118989">Call 0318 111 8989</a></div>
+<div class="wrap">
+<div class="eyebrow">Pasban Business Centre · Fourth &amp; fifth floor</div>
+<div class="hrow"><button type="button" class="pgback" id="pgBack" aria-label="Go back" title="Back"><svg viewBox="0 0 62 34" aria-hidden="true"><path d="M60 17H3M18 2L3 17L18 32"/></svg></button><h1>Explore the Fourth &amp; Fifth Floor in 3D</h1></div>
+<p class="sub">Switch between the 4th and 5th floor, tap any office to see its size and details, then reserve it online.</p>
+<div class="fsw" role="tablist" aria-label="Select floor"><button type="button" role="tab" aria-selected="true" data-fl="4" class="on">4th floor</button><button type="button" role="tab" aria-selected="false" data-fl="5">5th floor</button></div>
+<div class="grid" id="grid">
+  <div class="card">
+    <div class="stage mv" id="stage">
+      <div class="tools"><div class="fsw-in" role="group" aria-label="Select floor"><button type="button" data-fl="4" class="on">4th</button><button type="button" data-fl="5">5th</button></div><button type="button" data-v="top">Top view</button><button type="button" data-v="iso" class="on">3D view</button><button type="button" id="pan" class="on" aria-pressed="true" title="Drag to move the plan up, down, left or right">✥<span class="mvt"> Move</span></button><button type="button" id="share" aria-label="Share this view" title="Share this view">↗<span class="mvt"> Share</span></button><button type="button" class="z" data-z="-1" aria-label="Zoom out">−</button><button type="button" class="z" data-z="1" aria-label="Zoom in">+</button></div>
+      <button type="button" id="fsb"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M6 26L26 6M16 6H26V16M6 16V26H16"/></svg><span id="fst">Full screen</span></button>
+      <button type="button" class="back" id="back" aria-label="Back to all offices" title="All offices"><svg viewBox="0 0 62 34" width="62" height="34" aria-hidden="true"><path d="M60 17H3M18 2L3 17L18 32"/></svg></button>
+      <svg id="mini" role="group" aria-label="Choose another office"></svg>
+      <div class="ft"><div class="ftt" id="ftt"></div><div class="fta" id="fta"></div></div>
+      <svg id="svg" viewBox="0 0 600 800" role="img" aria-label="Fourth and fifth floor 3D office plan"></svg>
+      <div class="wallc" aria-label="Wall height"><button type="button" data-w="1" aria-label="Raise walls"><svg viewBox="0 0 30 40"><path d="M15 38V4M4 15L15 4L26 15"/></svg></button><div class="wtrack" id="wtrack"><i id="wfill"></i></div><button type="button" data-w="-1" aria-label="Lower walls"><svg viewBox="0 0 30 40"><path d="M15 2V36M4 25L15 36L26 25"/></svg></button><span>WALLS<br><b id="wpct">11%</b></span></div>
+      <button type="button" class="rot" data-r="-1" style="--x:-86px" aria-label="Rotate left"><svg viewBox="0 0 76 48" width="76" height="48" aria-hidden="true"><g><path class="h" d="M70 40H36C22 40 16 32 16 10M7 19L16 9L25 19"/><path d="M70 40H36C22 40 16 32 16 10M7 19L16 9L25 19"/></g></svg></button>
+      <button type="button" class="rot" data-r="1" style="--x:10px" aria-label="Rotate right"><svg viewBox="0 0 76 48" width="76" height="48" aria-hidden="true"><g transform="matrix(-1 0 0 1 76 0)"><path class="h" d="M70 40H36C22 40 16 32 16 10M7 19L16 9L25 19"/><path d="M70 40H36C22 40 16 32 16 10M7 19L16 9L25 19"/></g></svg></button>
+      <div class="sheet" id="sheet" aria-live="polite"></div>
+      <div class="lg"><span><i style="background:#e4eadc;border:2px solid #14957f"></i>Available</span><span><i style="background:#ecd3a0;border:2px solid #c98a1c"></i>Reserved</span><span><i style="background:#b5b2ac;border:2px solid #737b8c"></i>Sold</span></div>
+    </div>
+    <p class="hintbar"><span class="hd">Move is on: drag to slide the plan · tap Move to switch to drag-to-rotate · pinch or +/− to zoom</span><span class="hp">One finger moves the plan · twist two fingers (thumb + index) to rotate · pinch to zoom · turn Move off to scroll the page · tap an office for its details</span></p>
+  </div>
+  <div class="card dcard" id="detail"></div>
+  <div class="rv" id="rv" hidden role="dialog" aria-modal="true" aria-labelledby="rvT"><div class="rv-b" data-rvx="1"></div><div class="rv-p"><button type="button" class="rv-x" data-rvx="1" aria-label="Close">&times;</button><div id="rvBody"></div></div></div>
+</div>
+</div>
+<script>
+/* ================= EDIT HERE ================= */
+var PU=window.PASBAN_UNITS||{};  /* optional unit data from /assets/js/pasban-units.js (never applies Lower Ground rates to 4th/5th floor) */
+var PU_UNITS=PU.units||{};
+var WA='923181118989';           /* WhatsApp number for reservations */
+var WEBHOOK='https://miral.app.n8n.cloud/webhook/homy-leads-v2';  /* POST reservations here */
+var STATUS={},BRAND={};
+if(PU.baseStatus){Object.keys(PU.baseStatus).forEach(function(k){STATUS[k]=PU.baseStatus[k]})}
+Object.keys(PU_UNITS).forEach(function(k){if(PU_UNITS[k]&&PU_UNITS[k].name)BRAND[k]=PU_UNITS[k].name});
+var BASE_BOOKING=typeof PU.bookingShare==='number'?PU.bookingShare:null;
+var BASE_POSSESSION=typeof PU.possessionShare==='number'?PU.possessionShare:null;
+var BASE_INST=typeof PU.instalments==='number'?PU.instalments:null;
+/* ============================================ */
+var $=function(i){return document.getElementById(i)},svg=$('svg'),stage=$('stage'),grid=$('grid');
+if(!Math.hypot)Math.hypot=function(a,b){return Math.sqrt(a*a+b*b)};
+var REDUCE=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var curFloor=4,U=[],byId={},byNum={},sel=null,hov=null,foc=null,view='iso',moved=0,STW=600,STH=800,zm=1,HS=20,HF=34,wl=.11;
+
+/* Fallback office dimensions & exact areas (sq ft) from the 4th & 5th floor architectural drawing */
+var OFFICE_META={
+ '01':{d:"33'-6\" × 14'-9\"",a:727.76},
+ '02':{d:"27'-3\" × 14'-0\"",a:555.62},
+ '03':{d:"27'-3\" × 18'-0\"",a:714.37},
+ '04':{d:"27'-3\" × 13'-0\"",a:515.93},
+ '05':{d:"27'-3\" × 13'-0\"",a:515.93},
+ '06':{d:"27'-3\" × 19'-0\"",a:896.56},
+ '07':{d:"29'-3\" × 48'-0\"",a:1442.00},
+ '08':{d:"40'-6\" × 28'-0\"",a:1064.33},
+ '09':{d:"29'-3\" × 13'-0\"",a:475.31},
+ '10':{d:"29'-3\" × 13'-0\"",a:475.31},
+ '11':{d:"29'-3\" × 13'-0\"",a:475.31},
+ '12':{d:"29'-3\" × 13'-0\"",a:475.31},
+ '13':{d:"29'-3\" × 13'-0\"",a:475.31},
+ '14':{d:"29'-3\" × 14'-0\"",a:511.87},
+ '15':{d:"29'-3\" × 21'-0\"",a:767.92},
+ '16':{d:"35'-6\" × 19'-0\"",a:839.46},
+ '17':{d:"11'-3\" × 32'-3\"",a:463.41},
+ '18':{d:"11'-3\" × 31'-6\"",a:451.05}
+};
+function pad2(n){return n<10?'0'+n:String(n)}
+function resolveUnitId(fl,n){
+ var p=pad2(n),cands=[fl+'F-'+p,fl+'-'+p,'F'+fl+'-'+p,fl+'F-'+n];
+ for(var i=0;i<cands.length;i++)if(PU_UNITS.hasOwnProperty(cands[i]))return cands[i];
+ return fl+'F-'+p}
+function floorLabel(fl){return (fl===5?'5th':'4th')+' floor'}
+function floorLabelCap(fl){return fl===5?'5th Floor':'4th Floor'}
+
+/* Angled north wall Y function, traced directly from the drawing */
+function yTop(x){return Math.round(40+(x-50)*0.068)}
+/* Angled south parapet ledge Y function */
+function yBotLedge(x){return Math.round(1498-(x-36)*0.028)}
+/* Angled south terrace edge Y function */
+function yTerrace(x){return Math.round(1442-(x-702)*0.135)}
+
+/* ================= OFFICE GEOMETRY (SVG coords, 11.75 px ≈ 1.5 ft isotropic) =================
+   x: 50..955 | y: 40..1475
+   Skylight void: x=418..557, y=468..925 | Metal balcony 3'-3": x=380..595, y=434..959
+   6'-0" passages: left x=320..380, right x=595..657, top y=371..434, bottom y=959..1030
+   Lower-left 7'-0" passage: x=320..392, y=1030..1275
+   wet = [bathBox, kitBox, bathOrient] in WORLD coords (exact positions from the drawing)
+   Bath fixtures & kitchenette counters are placed inside each office at its exact drawn corner.
+*/
+var BASE_OFFICES=[
+ /* Top row: F-16, F-17, F-18, F-01 (angled north walls) */
+ {n:16,x:50,y:40,w:330,h:193,f:'S',pts:[[50,yTop(50)],[380,yTop(380)],[380,233],[50,233]],front:2,door:[322,374],
+  bath:[274,175,68,58,'W'],kit:[250,175,24,58,'E'],card:[152,148,1.02],desk:[90,82,'H']},
+ {n:17,x:380,y:62,w:108,h:309,f:'S',pts:[[380,yTop(380)],[488,yTop(488)],[488,371],[380,371]],front:2,door:[384,424],
+  bath:[430,304,58,67,'N'],kit:[430,278,58,26,'S'],card:[434,195,.72],desk:[396,108,'V']},
+ {n:18,x:488,y:70,w:107,h:301,f:'S',pts:[[488,yTop(488)],[595,yTop(595)],[595,371],[488,371]],front:2,door:[546,391],
+  bath:[488,304,58,67,'N'],kit:[488,278,58,26,'S'],card:[541,195,.72],desk:[512,108,'V']},
+ {n:1,x:595,y:77,w:322,h:156,f:'S',pts:[[595,yTop(595)],[917,yTop(917)],[917,233],[595,233]],front:2,door:[599,649],
+  bath:[595,77,60,54,'S'],kit:[655,81,56,24,'S'],card:[796,158,.96],desk:[810,96,'H']},
+
+ /* Left side: F-15, (fire exit stair), F-14, F-13, F-12, F-11, F-10, F-09 */
+ {n:15,x:50,y:233,w:270,h:195,f:'E',
+  bath:[252,233,68,58,'W'],kit:[228,233,24,58,'E'],card:[156,332,1.0],desk:[76,278,'H']},
+ {n:14,x:50,y:530,w:270,h:129,f:'E',
+  bath:[252,601,68,58,'W'],kit:[228,601,24,58,'E'],card:[152,595,.84],desk:[74,562,'H']},
+ {n:13,x:50,y:659,w:270,h:124,f:'E',
+  bath:[252,659,68,58,'W'],kit:[228,659,24,58,'E'],card:[152,721,.82],desk:[74,690,'H']},
+ {n:12,x:50,y:783,w:270,h:123,f:'E',
+  bath:[252,848,68,58,'W'],kit:[228,848,24,58,'E'],card:[152,845,.82],desk:[74,812,'H']},
+ {n:11,x:50,y:906,w:270,h:124,f:'E',
+  bath:[252,906,68,58,'W'],kit:[228,906,24,58,'E'],card:[152,968,.82],desk:[74,938,'H']},
+ {n:10,x:50,y:1030,w:270,h:123,f:'E',
+  bath:[252,1095,68,58,'W'],kit:[228,1095,24,58,'E'],card:[152,1091,.82],desk:[74,1060,'H']},
+ {n:9,x:50,y:1153,w:270,h:122,f:'E',
+  bath:[252,1153,68,58,'W'],kit:[228,1153,24,58,'E'],card:[152,1214,.82],desk:[74,1184,'H']},
+
+ /* Right side: F-02, F-03, F-04, F-05, F-06 */
+ {n:2,x:657,y:233,w:260,h:133,f:'W',
+  bath:[657,308,68,58,'E'],kit:[725,308,24,58,'W'],card:[822,300,.86],desk:[836,256,'H']},
+ {n:3,x:657,y:366,w:260,h:170,f:'W',
+  bath:[657,366,68,58,'E'],kit:[725,366,24,58,'W'],card:[814,458,.96],desk:[830,400,'H']},
+ {n:4,x:657,y:536,w:260,h:123,f:'W',
+  bath:[657,601,68,58,'E'],kit:[725,601,24,58,'W'],card:[822,598,.82],desk:[834,558,'H']},
+ {n:5,x:657,y:659,w:260,h:124,f:'W',
+  bath:[657,659,68,58,'E'],kit:[725,659,24,58,'W'],card:[822,721,.82],desk:[834,688,'H']},
+ {n:6,x:657,y:783,w:260,h:176,f:'W',
+  bath:[657,901,68,58,'E'],kit:[725,901,24,58,'W'],card:[814,864,.96],desk:[828,814,'H']},
+
+ /* Bottom front: F-08 (front left, angled corner bath/kit on east wall beside F-07) & F-07 (front centre, L-notch for Services) */
+ {n:8,x:50,y:1275,w:380,h:200,f:'N',pts:[[50,1275],[430,1275],[430,1475],[50,1475]],front:0,door:[324,380],
+  bath:[372,1275,58,56,'W'],kit:[372,1331,58,58,'W'],card:[208,1376,1.12],desk:[102,1322,'H']},
+ {n:7,x:392,y:1030,w:210,h:445,f:'W',pts:[[392,1030],[504,1030],[504,1110],[602,1110],[602,1475],[430,1475],[430,1275],[392,1275]],front:7,door:[1140,1210],
+  bath:[392,1030,52,60,'S'],kit:[444,1030,60,30,'S'],card:[518,1282,.96],desk:[464,1385,'H']}
+];
+
+var UNITS_BY_FLOOR={};
+function buildFloorData(fl){
+ var list=[],map={},nmap={};
+ BASE_OFFICES.forEach(function(b){
+  var p=pad2(b.n),m=OFFICE_META[p],id=resolveUnitId(fl,b.n),ext=PU_UNITS[id]||null;
+  var u={
+   n:b.n,num:p,id:id,floor:fl,
+   x:b.x,y:b.y,w:b.w,h:b.h,f:b.f,
+   pts:b.pts||null,front:b.front,door:b.door||null,
+   bath:b.bath,kit:b.kit,card:b.card||null,desk:b.desk||null,
+   d:(ext&&ext.d)?ext.d:m.d,
+   a:(ext&&typeof ext.a==='number')?ext.a:m.a
+  };
+  list.push(u);map[u.id]=u;nmap[u.n]=u;
+ });
+ list.sort(function(a,b){return a.n-b.n});
+ return{list:list,map:map,nmap:nmap};
+}
+function loadFloor(fl){
+ curFloor=fl===5?5:4;
+ if(!UNITS_BY_FLOOR[curFloor])UNITS_BY_FLOOR[curFloor]=buildFloorData(curFloor);
+ U=UNITS_BY_FLOOR[curFloor].list;
+ byId=UNITS_BY_FLOOR[curFloor].map;
+ byNum=UNITS_BY_FLOOR[curFloor].nmap;
+ document.querySelectorAll('[data-fl]').forEach(function(b){
+  var on=+b.dataset.fl===curFloor;
+  b.classList.toggle('on',on);
+  if(b.getAttribute('role')==='tab')b.setAttribute('aria-selected',on?'true':'false');
+ });
+}
+loadFloor(4);
+
+/* Status & pricing: NEVER apply Lower Ground rate or corner markup to 4th/5th floor offices */
+function status(u){return STATUS[u.id]||'available'}
+function officePrice(u){
+ var ext=PU_UNITS[u.id];
+ if(ext&&typeof ext.price==='number'&&ext.price>0)return Math.round(ext.price);
+ if(ext&&typeof ext.ratePerSqFt==='number'&&ext.ratePerSqFt>0)return Math.round(u.a*ext.ratePerSqFt);
+ var flCfg=PU.floors&&(PU.floors[u.floor]||PU.floors[u.floor+'F']||PU.floors[u.floor+'th']);
+ if(flCfg&&typeof flCfg.ratePerSqFt==='number'&&flCfg.ratePerSqFt>0)return Math.round(u.a*flCfg.ratePerSqFt);
+ return null;
+}
+function officePlan(p){
+ if(p==null||BASE_BOOKING==null||BASE_POSSESSION==null||BASE_INST==null)return null;
+ var bk=Math.round(p*BASE_BOOKING),ps=Math.round(p*BASE_POSSESSION),bal=p-bk-ps;
+ return{bk:bk,ps:ps,bal:bal,inst:Math.round(bal/BASE_INST),pctB:Math.round(BASE_BOOKING*100),pctP:Math.round(BASE_POSSESSION*100),pctI:100-Math.round(BASE_BOOKING*100)-Math.round(BASE_POSSESSION*100),n:BASE_INST};
+}
+function areaFmt(a){return Number(a).toFixed(2)}
+function pk(n){return 'Rs. '+n.toLocaleString('en-US')}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function brandOf(u){return BRAND[u.id]||'Office'}
+
+/* ================= tiny 3D engine (orthographic, painter's order) ================= */
+var cam={a:-12,t:60,s:.5,px:0,py:0,cx:502,cy:770},CA,SA,CT,ST,VX,VY,VZ,LH=[-.35,-.45,.82],lod=false;
+function setTrig(){var a=cam.a*Math.PI/180,t=cam.t*Math.PI/180;CA=Math.cos(a);SA=Math.sin(a);CT=Math.cos(t);ST=Math.sin(t);VX=SA*ST;VY=CA*ST;VZ=CT}
+function P(x,y,z){var dx=x-cam.cx,dy=y-cam.cy,X=dx*CA-dy*SA,Y=dx*SA+dy*CA;return[STW/2+zm*(cam.px+cam.s*X),STH/2+zm*(cam.py+cam.s*(Y*CT-z*ST)),Y*ST+z*CT]}
+function hx(h){h=h.replace('#','');return[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]}
+function sh(c,f){return 'rgb('+Math.min(255,Math.round(c[0]*f))+','+Math.min(255,Math.round(c[1]*f))+','+Math.min(255,Math.round(c[2]*f))+')'}
+function lf(n){return Math.min(1.08,.78+.35*(n[0]*LH[0]+n[1]*LH[1]+n[2]*LH[2]))}
+function f1(v){return v.toFixed(1)}
+function pg(pts,fill,at){return '<polygon points="'+pts.map(function(p){var r=P(p[0],p[1],p[2]);return f1(r[0])+','+f1(r[1])}).join(' ')+'" fill="'+fill+'"'+(at||'')+'/>'}
+function pth(segs,col,w){var d='';segs.forEach(function(s){var p=P(s[0][0],s[0][1],s[0][2]),q=P(s[1][0],s[1][1],s[1][2]);d+='M'+f1(p[0])+' '+f1(p[1])+'L'+f1(q[0])+' '+f1(q[1])});return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/>'}
+function fpath(polys,fill){var d='';polys.forEach(function(pl){pl.forEach(function(p,i){var r=P(p[0],p[1],0);d+=(i?'L':'M')+f1(r[0])+' '+f1(r[1])});d+='Z'});return '<path d="'+d+'" fill="'+fill+'" stroke="none"/>'}
+function tt(o,Uv,Vv,txt,fs,fill,dy){var p0=P(o[0],o[1],o[2]),pu=P(o[0]+Uv[0],o[1]+Uv[1],o[2]+Uv[2]),pv=P(o[0]+Vv[0],o[1]+Vv[1],o[2]+Vv[2]);
+ return '<text transform="matrix('+(pu[0]-p0[0]).toFixed(3)+' '+(pu[1]-p0[1]).toFixed(3)+' '+(pv[0]-p0[0]).toFixed(3)+' '+(pv[1]-p0[1]).toFixed(3)+' '+f1(p0[0])+' '+f1(p0[1])+')" font-size="'+fs+'" fill="'+fill+'" text-anchor="middle" y="'+(dy||0)+'">'+esc(txt)+'</text>'}
+function box(x0,y0,z0,x1,y1,z1,c,o){o=o||{};
+ var F=[[[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],[0,0,1]],[[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],[0,1,0]],[[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],[0,-1,0]],[[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],[1,0,0]],[[[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1]],[-1,0,0]]],s='';
+ for(var i=0;i<5;i++){var n=F[i][1];if(n[0]*VX+n[1]*VY+n[2]*VZ<=.001)continue;
+  var col=i===0?c.t:(o.fn&&n[0]===o.fn[0]&&n[1]===o.fn[1]?o.fc:c.s);
+  s+=pg(F[i][0],sh(col,lf(n)),(i===0&&o.rf?' class="rf '+o.rf+'"':'')+(o.op?' fill-opacity="'+o.op+'"':''))}
+ return s}
+function frame(u){var x=u.x,y=u.y,w=u.w,h=u.h,f=u.f||'S';
+ return f==='S'?{O:[x,y+h],R:[1,0],N:[0,1],L:w,D:h}:f==='E'?{O:[x+w,y+h],R:[0,-1],N:[1,0],L:h,D:w}:f==='N'?{O:[x+w,y],R:[-1,0],N:[0,-1],L:w,D:h}:{O:[x,y],R:[0,1],N:[-1,0],L:h,D:w}}
+function W3(F,u,v,z){return[F.O[0]+F.R[0]*u-F.N[0]*v,F.O[1]+F.R[1]*u-F.N[1]*v,z]}
+function lbox(F,u0,v0,u1,v1,z0,z1,c,o){var a=W3(F,u0,v0,0),b=W3(F,u1,v1,0);return box(Math.min(a[0],b[0]),Math.min(a[1],b[1]),z0,Math.max(a[0],b[0]),Math.max(a[1],b[1]),z1,c,o)}
+function faceVis(F){return F.N[0]*VX+F.N[1]*VY>.001}
+function cz(F,u0,u1,z0,z1,fill,v){v=v==null?-.4:v;return pg([W3(F,u0,v,z0),W3(F,u1,v,z0),W3(F,u1,v,z1),W3(F,u0,v,z1)],fill)}
+var RZ=[0,0,-1];
+function signText(F,uc,vp,zc,txt,bgfg,maxfs,fw){var fs=Math.max(6,Math.min(maxfs,fw/(txt.length*.6)));return tt(W3(F,uc,vp,zc),[F.R[0],F.R[1],0],RZ,txt,fs.toFixed(1),bgfg,(fs*.35).toFixed(1))}
+
+/* ================= materials (all generated in SVG: no images, no filters) ================= */
+var CL={available:'av',reserved:'rs',sold:'sd'};
+var TINT={available:'rgba(20,149,127,.07)',reserved:'rgba(224,158,40,.27)',sold:'rgba(82,88,102,.34)'};
+var WALL={t:hx('#fbf8f2'),s:hx('#e7dfd1')},STONE={t:hx('#e9e2d4'),s:hx('#cfc5b2')},BRZ={t:hx('#8a7a66'),s:hx('#5d5245')},
+ WOOD={t:hx('#c9a87c'),s:hx('#9f7e55')},OAK={t:hx('#b99a74'),s:hx('#977a57')},TOP={t:hx('#faf7f0'),s:hx('#ddd5c6')},
+ STEEL={t:hx('#d9d9d6'),s:hx('#a7a8a6')},DARK={t:hx('#44413d'),s:hx('#2b2927')},CHAIR={t:hx('#4d6278'),s:hx('#354658')},
+ CAB={t:hx('#d6cfc2'),s:hx('#aba294')},CERAM={t:hx('#fcfcfb'),s:hx('#dce3e5')},SINK={t:hx('#cbd8dc'),s:hx('#9db0b5')};
+function solidC(c){return{t:hx(c),s:hx(c)}}
+function grad(id,st,x2,y2){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="'+x2+'" y2="'+y2+'">'+st.map(function(s){return '<stop offset="'+s[0]+'" stop-color="'+s[1]+'" stop-opacity="'+(s[2]==null?1:s[2])+'"/>'}).join('')+'</linearGradient>'}
+function marble(){var t=['#ece4d5','#e8dfce','#eee7d9','#e9e1d1','#eee6d7','#e7ddcb','#ede5d6','#e9e0d0','#ebe3d3'],s='',i;
+ for(i=0;i<9;i++)s+='<rect x="'+(i%3)*64+'" y="'+Math.floor(i/3)*64+'" width="64" height="64" fill="'+t[i]+'"/>';
+ s+='<g fill="none" stroke-linecap="round"><path d="M4 50C20 42 24 28 45 24S58 8 63 4M70 70c18 8 20 30 40 34s12 18 18 22M132 12c10 18 34 14 40 34s14 10 19 16M10 140c22 2 24 24 50 22M140 150c8-14 30-8 48-22" stroke="#b9a98d" stroke-width=".35" opacity=".28"/>'
+ +'<path d="M20 42c8 8 20 6 26 16M96 98c4-12 18-14 28-28M150 36c-8 10-4 20-14 26M76 150c14 6 18 24 40 30" stroke="#fffdf7" stroke-width=".8" opacity=".5"/></g>'
+ +'<path d="M0 0H192M0 64H192M0 128H192M0 0V192M64 0V192M128 0V192" stroke="#cfc4b0" stroke-width=".8" fill="none"/>';return s}
+function defs(){var k=zm*cam.s,m=[k*CA,k*CT*SA,-k*SA,k*CT*CA,STW/2+zm*cam.px+k*(-cam.cx*CA+cam.cy*SA),STH/2+zm*cam.py+k*CT*(-cam.cx*SA-cam.cy*CA)].map(function(v){return v.toFixed(4)}).join(' ');
+ return '<defs>'+grad('glass',[[0,'#e4f2f4',.34],[.42,'#bcd8dc',.14],[.5,'#ffffff',.42],[.58,'#bcd8dc',.12],[1,'#9fc3c9',.24]],1,.55)
+ +grad('sky',[[0,'#cde4f2',.78],[.5,'#eef7fc',.86],[1,'#b5d6eb',.8]],1,1)
+ +grad('stl',[[0,'#eceae6'],[.3,'#bdbcb8'],[.5,'#e2e0dc'],[.72,'#989793'],[1,'#c9c7c3']],1,.25)
+ +grad('pw',[[0,'#989083'],[1,'#3a352e']],0,1)+'<radialGradient id="lt"><stop offset="0" stop-color="#ffdc92" stop-opacity=".55"/><stop offset=".55" stop-color="#ffe3a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe8b8" stop-opacity="0"/></radialGradient>'
+ +grad('ao',[[0,'#fff4dc',.28],[.45,'#ffffff',0],[1,'#3a2c18',.26]],0,1)
+ +'<pattern id="grat" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="matrix('+m+')"><rect width="10" height="10" fill="#c7cdd1"/><path d="M0 0L10 10M10 0L0 10" stroke="#7d878f" stroke-width=".8" opacity=".65"/></pattern>'
+ +'<pattern id="ter" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="matrix('+m+')"><rect width="22" height="22" fill="#dbd4c6"/><path d="M0 0H22M0 0V22" stroke="#b5ab99" stroke-width=".9" fill="none"/></pattern>'
+ +'<pattern id="tl" width="192" height="192" patternUnits="userSpaceOnUse" patternTransform="matrix('+m+')">'+marble()+'</pattern></defs>'}
+var LITE=false;
+function fine(){return zm>=1.6||(!LITE&&STW>=500)}
+function marbleFill(){return lod?'#eae2d2':'url(#tl)'}
+function flat(pts,fill,at){return pg(pts.map(function(p){return[p[0],p[1],0]}),fill,at)}
+function rct(x0,y0,x1,y1,z){return[[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]]}
+function pool(x,y,rx,ry,z){if(!foc)return '';var a=[],i;for(i=0;i<12;i++){var q=i*Math.PI/6;a.push([x+rx*Math.cos(q),y+ry*Math.sin(q),z||.2])}return pg(a,'url(#lt)',' style="stroke:none;pointer-events:none"')}
+function faces(nx,ny){return nx*VX+ny*VY>.02}
+function upAxes(){return[[1,0,0],[0,1,0]]}
+function prism(pts,z0,z1,top,side){var s='',i,n=pts.length,area=0;
+ for(i=0;i<n;i++){var a=pts[i],b=pts[(i+1)%n];area+=a[0]*b[1]-b[0]*a[1]}
+ for(i=0;i<n;i++){var p=pts[i],q=pts[(i+1)%n],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1,nx=(area>0?dy:-dy)/l,ny=(area>0?-dx:dx)/l;
+  if(nx*VX+ny*VY>.001)s+=pg([[p[0],p[1],z0],[q[0],q[1],z0],[q[0],q[1],z1],[p[0],p[1],z1]],sh(side,lf([nx,ny,0])))}
+ return s+pg(pts.map(function(p){return[p[0],p[1],z1]}),sh(top,1))}
+function sortS(a){return a.sort(function(p,q){return p.d-q.d}).map(function(p){return p.s}).join('')}
+function part(x0,y0,x1,y1,z0,z1,c,o){return{d:P((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)[2],s:box(x0,y0,z0,x1,y1,z1,c,o)}}
+function ring(cx,cy,r,z,n){var a=[],i;n=n||16;for(i=0;i<n;i++)a.push([cx+r*Math.cos(i/n*6.2832),cy+r*Math.sin(i/n*6.2832),z]);return a}
+function areaLabel(x,y,t,fs,col){return tt([x,y,.6],[1,0,0],[0,1,0],t,fs,col||'#3f3a31',fs*.35)}
+
+/* ================= OFFICE LABEL CARD (embedded in floor) ================= */
+var PILL={available:['#14b8a0','AVAILABLE'],reserved:['#e9a023','RESERVED'],sold:['#e0554a','SOLD OUT']};
+function officeCard(u,st,focus){
+ var c=u.card||[u.x+u.w/2,u.y+u.h/2,0.85],cx=c[0],cy=c[1],k=focus?Math.min(1.15,c[2]*1.25):c[2],p=PILL[st],
+  full=focus||fine(),
+  at=function(x,y){return[cx+x*k,cy+y*k,.5]},
+  box_=function(x0,y0,x1,y1,fill,at_){return pg([at(x0,y0),at(x1,y0),at(x1,y1),at(x0,y1)],fill,at_||' style="stroke:none"')},
+  line=function(y,t,size,col){var fit=Math.min(size,72/(t.length*.55));return tt(at(0,y),[k,0,0],[0,k,0],t,f1(fit),col,0)},
+  r=box_(-42,-32,42,32,'#ffffff',' style="stroke:'+p[0]+';stroke-width:1.1"');
+ if(!full)return r+line(3,u.id,18,'#16233f')+box_(-32,13,32,26,p[0]);
+ return r+line(-14,u.id,17,'#16233f')+line(-4,brandOf(u),7.8,'#4a5568')
+  +line(5,u.d,7.2,'#4a5568')+line(13,areaFmt(u.a)+' sft',7.6,'#4a5568')
+  +box_(-32,17,32,28,p[0])+line(25,p[1],7.8,'#ffffff');
+}
+
+/* ================= OFFICE BATHROOM, KITCHENETTE & SIMPLE FURNITURE ================= */
+function wetCore(u,H,focus){
+ var b=u.bath,k=u.kit,it=[],t=2.4,wh=focus?Math.min(H,Math.round(H*.88)):Math.min(H,Math.round(HS*.85)),
+  s=pg(rct(b[0],b[1],b[0]+b[2],b[1]+b[3],.28),'#dfecee',' style="stroke:none"')
+   +pg(rct(k[0],k[1],k[0]+k[2],k[1]+k[3],.28),'#ede6d9',' style="stroke:none"');
+ var bx0=b[0],by0=b[1],bx1=bx0+b[2],by1=by0+b[3],kx0=k[0],ky0=k[1],kx1=kx0+k[2],ky1=ky0+k[3];
+ var minx=Math.min(bx0,kx0),miny=Math.min(by0,ky0),maxx=Math.max(bx1,kx1),maxy=Math.max(by1,ky1);
+ var sideBySide=Math.abs((bx0+bx1)/2-(kx0+kx1)/2)>=Math.abs((by0+by1)/2-(ky0+ky1)/2);
+ if(sideBySide){
+  var dx=bx0<kx0?bx1:kx1;
+  it.push(part(dx-1.2,miny,dx+1.2,maxy,0,wh,WALL));
+  if(miny<=u.y+28){
+   it.push(part(minx,maxy-t,minx+12,maxy,0,wh,WALL),part(minx+34,maxy-t,maxx,maxy,0,wh,WALL));
+  }else{
+   it.push(part(minx,miny,minx+12,miny+t,0,wh,WALL),part(minx+34,miny,maxx,miny+t,0,wh,WALL));
+  }
+  if(minx>u.x+3)it.push(part(minx,miny,minx+t,maxy,0,wh,WALL));
+  if(maxx<u.x+u.w-3)it.push(part(maxx-t,miny,maxx,maxy,0,wh,WALL));
+ }else{
+  var dy=by0<ky0?by1:ky1;
+  it.push(part(minx,dy-1.2,maxx,dy+1.2,0,wh,WALL));
+  if(minx<=u.x+3){
+   it.push(part(maxx-t,miny,maxx,miny+14,0,wh,WALL),part(maxx-t,miny+34,maxx,maxy,0,wh,WALL));
+  }else{
+   it.push(part(minx,miny,minx+t,miny+14,0,wh,WALL),part(minx,miny+34,minx+t,maxy,0,wh,WALL));
+  }
+  if(miny>u.y+3)it.push(part(minx,miny,maxx,miny+t,0,wh,WALL));
+  if(maxy<u.y+u.h-3)it.push(part(minx,maxy-t,maxx,maxy,0,wh,WALL));
+ }
+ if(focus||fine()){
+  var wcX=bx0+b[2]*.5-6,wcY=by0+b[3]*.2;
+  it.push(part(wcX,wcY,wcX+12,wcY+6,0,12,CERAM),part(wcX+2,wcY+6,wcX+10,wcY+15,0,7,CERAM));
+  it.push(part(bx0+b[2]-16,by1-18,bx0+b[2]-4,by1-6,0,10,TOP),part(bx0+b[2]-14,by1-16,bx0+b[2]-6,by1-8,10,11,SINK));
+  if(k[2]>k[3]){
+   it.push(part(kx0+2,ky0+3,kx1-2,ky1-4,0,11,WOOD),part(kx0+4,ky0+5,kx1-4,ky1-6,11,12.2,TOP),part(kx0+k[2]*.35,ky0+6,kx0+k[2]*.65,ky1-8,12.2,12.9,SINK));
+  }else{
+   it.push(part(kx0+3,ky0+2,kx1-3,ky1-2,0,11,WOOD),part(kx0+5,ky0+4,kx1-5,ky1-4,11,12.2,TOP),part(kx0+6,ky0+k[3]*.35,kx1-6,ky0+k[3]*.65,12.2,12.9,SINK));
+  }
+ }
+ if(focus){
+  s+=areaLabel(bx0+b[2]/2,by0+b[3]/2+14,'BATH',6.5,'#486066')
+   +areaLabel(kx0+k[2]/2,ky0+k[3]/2,'KIT.',5.8,'#6a5840');
+ }
+ return s+sortS(it);
+}
+
+function officeFurniture(u,sold,focus){
+ if(sold||(!focus&&lod))return '';
+ var dk=u.desk,it=[];if(!dk)return '';
+ var x=dk[0],y=dk[1],vert=dk[2]==='V',dw=vert?26:48,dh=vert?46:24,det=focus||fine();
+ /* work desk */
+ it.push(part(x,y,x+dw,y+dh,0,11,WOOD),part(x-1,y-1,x+dw+1,y+dh+1,11,12.6,OAK));
+ /* monitor on desk */
+ if(det){
+  if(vert)it.push(part(x+dw*.5-2,y+dh*.35,x+dw*.5+2,y+dh*.65,12.6,18.5,DARK));
+  else it.push(part(x+dw*.35,y+dh*.5-2,x+dw*.65,y+dh*.5+2,12.6,18.5,DARK));
+ }
+ /* desk chair (behind desk) & 2 guest chairs (in front of desk) */
+ if(vert){
+  it.push(part(x+dw+4,y+dh*.35,x+dw+14,y+dh*.65,0,9,CHAIR));
+  if(det){it.push(part(x-14,y+6,x-4,y+17,0,8.5,CHAIR),part(x-14,y+dh-17,x-4,y+dh-6,0,8.5,CHAIR))}
+ }else{
+  it.push(part(x+dw*.35,y-14,x+dw*.65,y-4,0,9,CHAIR));
+  if(det){it.push(part(x+6,y+dh+4,x+18,y+dh+14,0,8.5,CHAIR),part(x+dw-18,y+dh+4,x+dw-6,y+dh+14,0,8.5,CHAIR))}
+ }
+ /* filing / storage cabinet near desk */
+ if(det){
+  var cx=vert?x+2:x+dw+8,cy=vert?y+dh+10:y+1;
+  var cx1=cx+(vert?24:14),cy1=cy+(vert?14:24);
+  if(cx1<u.x+u.w-8&&cy1<u.y+u.h-8)it.push(part(cx,cy,cx1,cy1,0,focus?22:16,CAB),part(cx+1,cy+1,cx1-1,cy1-1,focus?22:16,(focus?23:17),TOP));
+ }
+ return sortS(it);
+}
+
+/* ================= OFFICE SHELL (RECTANGLE OR ANGLED POLYGON) ================= */
+function officeShape(u,H,focus){
+ var st=status(u),sold=st==='sold',
+  pts=u.pts||[[u.x,u.y],[u.x+u.w,u.y],[u.x+u.w,u.y+u.h],[u.x,u.y+u.h]],
+  n=pts.length,i,area=0,far='',near='',front='',T=3,
+  flr=pts.map(function(p){return[p[0],p[1],.18]});
+ for(i=0;i<n;i++){var a=pts[i],b=pts[(i+1)%n];area+=a[0]*b[1]-b[0]*a[1]}
+ var s=pg(flr,marbleFill(),' class="rf '+CL[st]+'"')+pg(flr,TINT[st],' style="stroke:none;pointer-events:none"');
+ if(focus){
+  [[.3,.3],[.7,.3],[.3,.7],[.7,.7]].forEach(function(p){s+=pool(u.x+u.w*p[0],u.y+u.h*p[1],u.w*.28,u.h*.28)});
+ }
+ var fIdx=u.pts?u.front:(u.f==='N'?0:u.f==='E'?1:u.f==='S'?2:3);
+ for(i=0;i<n;i++){
+  var p=pts[i],q=pts[(i+1)%n],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1,
+   nx=(area>0?dy:-dy)/l,ny=(area>0?-dx:dx)/l,isNear=nx*VX+ny*VY>.001;
+  if(i===fIdx){
+   var g=[[p[0],p[1],0],[q[0],q[1],0],[q[0],q[1],H-2],[p[0],p[1],H-2]],
+    gl=pg(g,sold?'#9a9893':'url(#glass)',' fill-opacity="'+(sold?.6:.55)+'"')+pth([[g[3],g[2]],[g[0],g[3]],[g[1],g[2]]],'#3b3a39',1.5);
+   if(isNear)front+=gl;else far=gl+far;
+   continue;
+  }
+  var wh=isNear?(focus?Math.round(H*.55):Math.round(H*.44)):H;
+  var w=prism([p,q,[q[0]-nx*T,q[1]-ny*T],[p[0]-nx*T,p[1]-ny*T]],0,wh,WALL.t,WALL.s);
+  if(isNear)near+=w;else far+=w;
+ }
+ /* door accent frame along corridor edge */
+ if(u.f&&!u.pts&&fine()){
+  var dr=u.f==='E'?[u.x+u.w-3,u.y+u.h*.42,u.x+u.w+1,u.y+u.h*.62]:
+   u.f==='W'?[u.x-1,u.y+u.h*.42,u.x+3,u.y+u.h*.62]:
+   u.f==='N'?[u.x+u.w*.4,u.y-1,u.x+u.w*.6,u.y+3]:[u.x+u.w*.4,u.y+u.h-3,u.x+u.w*.6,u.y+u.h+1];
+  front+=box(dr[0],dr[1],0,dr[2],dr[3],Math.min(H-2,24),BRZ);
+ }
+ return s+officeCard(u,st,focus)+far+wetCore(u,H,focus)+officeFurniture(u,sold,focus)+near+front
+  +(!focus&&sel===u.id?pg(pts.map(function(p){return[p[0],p[1],H+1.2]}),'none',' style="stroke:#1f5fa8;stroke-width:3"'):'');
+}
+function officeItem(u){
+ return{d:P(u.x+u.w/2,u.y+u.h/2,HS/2)[2],s:'<g class="u'+(sel===u.id?' sel':'')+'" data-id="'+u.id+'">'+officeShape(u,HS,false)+'</g>'};
+}
+function focusScene(u){
+ var pts=u.pts||[[u.x,u.y],[u.x+u.w,u.y],[u.x+u.w,u.y+u.h],[u.x,u.y+u.h]],s='',i;
+ for(i=3;i>0;i--)s+=pg(pts.map(function(p){return[p[0]+i*3+5,p[1]+i*3+7,-6]}),'rgba(45,35,20,.065)',' style="stroke:none"');
+ return s+prism(pts,-6,-.2,hx('#d8cfbd'),hx('#a99578'))+officeShape(u,HF,true);
+}
+
+/* ================= BUILDING COMMON AREAS (4TH & 5TH FLOOR) ================= */
+/* Lifts: 2 Passenger Lifts + 1 Cargo Lift */
+function liftItem(x,y,w,h,dir,lab){
+ var F=frame({x:x,y:y,w:w,h:h,f:dir}),HL=Math.max(46,HS+32),L=F.L,s=box(x,y,0,x+w,y+h,HL,STONE);
+ s+=box(x+6,y+6,HL,x+w-6,y+h-6,HL+6,STEEL);
+ if(faceVis(F)){var a=L*.14,b=L*.78,m=(a+b)/2;
+  s+=cz(F,a-4,b+4,0,HL*.82,'#8a7a66')+cz(F,a,m-.6,0,HL*.76,'url(#stl)',-.5)+cz(F,m+.6,b,0,HL*.76,'url(#stl)',-.5)+cz(F,m-.6,m+.6,0,HL*.76,'#3a3733',-.6)
+  +cz(F,a,b,HL*.84,HL*.96,'#2b2927')+signText(F,m,-.6,HL*.9,lab,'#ffd98a',7.5,b-a-4)+cz(F,b+6,b+11,HL*.32,HL*.5,'url(#stl)');}
+ return{d:P(x+w/2,y+h/2,HL/2)[2],s:s};
+}
+
+/* Open-top utility / services rooms */
+function roomItem(x,y,w,h,lab){
+ var H=Math.max(24,HS+10),T=3.5,s=pg(rct(x,y,x+w,y+h,.2),lab==='SERVICES'?'#cbc7bf':'#dad5cb'),far='',near='',it=[],i;
+ [[x,y,x+w,y+T,VY>.001],[x,y+h-T,x+w,y+h,-VY>.001],[x,y,x+T,y+h,VX>.001],[x+w-T,y,x+w,y+h,-VX>.001]].forEach(function(r){
+  var isFar=r[4]||(VX*VX+VY*VY<.001),b=box(r[0],r[1],0,r[2],r[3],isFar?H:8,WALL);if(isFar)far+=b;else near+=b});
+ if(!lod){
+  if(lab==='SERVICES'){
+   for(i=0;i<2;i++){var px=x+10+i*32;it.push(part(px,y+7,px+24,y+21,0,22,STEEL),part(px+5,y+21,px+10,y+22,13,16,solidC(i?'#4a9d68':'#e0a93b')))}
+   it.push(part(x+10,y+h-22,x+w-12,y+h-8,0,15,DARK));
+  }else{
+   it.push(part(x+8,y+6,x+w-8,y+19,0,18,STEEL),part(x+8,y+h-20,x+28,y+h-6,0,12,CAB));
+  }
+ }
+ return{d:P(x+w/2,y+h/2,10)[2],s:s+(lod?'':areaLabel(x+w/2,y+h*.56,lab,lab==='UTILITY'?8.5:10))+far+sortS(it)+near};
+}
+
+/* Two-flight stair core (Fire Exit stair on left, UP/DN stair beside F-07) */
+function doubleStair(x,y,w,h,label,hasFire){
+ var s=pg(rct(x,y,x+w,y+h,.2),'#dfd9cd'),it=[],i,n=7,T=3,H=Math.max(24,HS+10);
+ var far='',near='';
+ [[x,y,x+w,y+T,VY>.001],[x,y+h-T,x+w,y+h,-VY>.001],[x,y,x+T,y+h,VX>.001],[x+w-T,y,x+w,y+h,-VX>.001]].forEach(function(r){
+  var isFar=r[4]||(VX*VX+VY*VY<.001),b=box(r[0],r[1],0,r[2],r[3],isFar?H:8,WALL);if(isFar)far+=b;else near+=b});
+ if(w>h){
+  /* Horizontal flights (left fire exit stair): landing on west, two flights east */
+  var lx=x+38,fw=w-38-(hasFire?34:4),fh=(h-12)/2,dx=fw/n;
+  for(i=0;i<n;i++){
+   it.push(part(lx+i*dx,y+4,lx+(i+1)*dx,y+4+fh,0,(i+1)*3.6,STONE));
+   it.push(part(lx+i*dx,y+h-4-fh,lx+(i+1)*dx,y+h-4,0,(n-i)*3.6,STONE));
+  }
+  it.push(part(lx,y+4+fh,lx+fw,y+h-4-fh,0,16,WALL));
+  if(hasFire){
+   /* Fire hose cabinet + green EXIT sign on east edge */
+   it.push(part(x+w-28,y+12,x+w-8,y+30,0,18,solidC('#c33a2c')));
+   it.push(part(x+w-28,y+h-30,x+w-8,y+h-12,0,22,STEEL));
+   s+=areaLabel(x+w-68,y+h/2,'FIRE EXIT',8,'#17693f');
+  }
+ }else{
+  /* Vertical flights (second stair 5'-0" wide beside F-07) */
+  var ly=y+46,fh2=h-92,fw2=(w-12)/2,dy=fh2/n;
+  for(i=0;i<n;i++){
+   it.push(part(x+4,ly+i*dy,x+4+fw2,ly+(i+1)*dy,0,(n-i)*3.8,STONE));
+   it.push(part(x+w-4-fw2,ly+i*dy,x+w-4,ly+(i+1)*dy,0,(i+1)*3.8,STONE));
+  }
+  it.push(part(x+4+fw2,ly,x+w-4-fw2,ly+fh2,0,16,WALL));
+  s+=areaLabel(x+w/2,y+24,'UP / DN',8.5,'#4f493f');
+ }
+ if(label&&!hasFire)s+=areaLabel(x+w/2,y+h-22,label,7.5,'#5a5246');
+ return{d:P(x+w/2,y+h/2,14)[2],s:s+far+sortS(it)+near};
+}
+
+/* Central skylight void (21'-6" x 54'-6") with 3'-3" metal balconies on all 4 sides */
+function balus(a,b,h){h=h||19;var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),n=Math.max(1,Math.round(l/28)),g=[],k;
+ for(k=0;k<=n;k++){var x=a[0]+dx*k/n,y=a[1]+dy*k/n;g.push([[x,y,0],[x,y,h]])}
+ return{d:P((a[0]+b[0])/2,(a[1]+b[1])/2,h/2)[2],s:pg([[a[0],a[1],1],[b[0],b[1],1],[b[0],b[1],h],[a[0],a[1],h]],'url(#glass)',' fill-opacity=".4"')+pth(g,'#66707a',1.1)+pth([[[a[0],a[1],h],[b[0],b[1],h]]],'#2b3036',2.4)}}
+
+function skylightVoid(){
+ var ox0=380,oy0=434,ox1=595,oy1=959,ix0=418,iy0=468,ix1=557,iy1=925;
+ var outer=[[ox0,oy0],[ox1,oy0],[ox1,oy1],[ox0,oy1]],inner=[[ix0,iy0],[ix1,iy0],[ix1,iy1],[ix0,iy1]];
+ /* Deep open atrium shaft with glazed skylight tint */
+ var clip=inner.map(function(p){var r=P(p[0],p[1],0);return f1(r[0])+','+f1(r[1])}).join(' ');
+ var s='<clipPath id="skv"><polygon points="'+clip+'"/></clipPath><g clip-path="url(#skv)">'+pg(inner.map(function(p){return[p[0],p[1],-74]}),'#698599');
+ var i,area=0;
+ for(i=0;i<4;i++){var a=inner[i],b=inner[(i+1)%4];area+=a[0]*b[1]-b[0]*a[1]}
+ for(i=0;i<4;i++){var p=inner[i],q=inner[(i+1)%4],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy),nx=(area>0?-dy:dy)/l,ny=(area>0?dx:-dx)/l;
+  if(nx*VX+ny*VY>.001)s+=pg([[p[0],p[1],0],[q[0],q[1],0],[q[0],q[1],-74],[p[0],p[1],-74]],'url(#pw)')}
+ s+='</g>';
+ /* Skylight glass grid lines across the top of the opening */
+ s+=pg(inner.map(function(p){return[p[0],p[1],-2]}),'url(#sky)',' style="stroke:#5d7484;stroke-width:1.4"');
+ if(!lod){
+  var gl=[];
+  for(i=iy0+46;i<iy1;i+=46)gl.push([[ix0,i,-1.6],[ix1,i,-1.6]]);
+  for(i=ix0+35;i<ix1;i+=35)gl.push([[i,iy0,-1.6],[i,iy1,-1.6]]);
+  gl.push([[ix0,iy0,-1.6],[ix1,iy1,-1.6]],[[ix1,iy0,-1.6],[ix0,iy1,-1.6]]);
+  s+=pth(gl,'rgba(72,96,118,.42)',1);
+ }
+ /* Metal balcony 3'-3" wide decking on all 4 sides */
+ var decks=[
+  [[ox0,oy0],[ox1,oy0],[ix1,iy0],[ix0,iy0]],
+  [[ix0,iy1],[ix1,iy1],[ox1,oy1],[ox0,oy1]],
+  [[ox0,oy0],[ix0,iy0],[ix0,iy1],[ox0,oy1]],
+  [[ix1,iy0],[ox1,oy0],[ox1,oy1],[ix1,iy1]]
+ ];
+ decks.forEach(function(d){s+=flat(d,'url(#grat)',' style="stroke:#6c757d;stroke-width:.9"')});
+ s+=areaLabel((ix0+ix1)/2,(iy0+iy1)/2-8,'SKYLIGHT VOID',11,'#1e3a52')
+  +areaLabel((ix0+ix1)/2,(iy0+iy1)/2+8,"21'-6\" × 54'-6\"",9.5,'#2f4f6b')
+  +areaLabel((ox0+ox1)/2,oy0+20,"METAL BALCONY 3'-3\"",7.2,'#343d46')
+  +areaLabel((ox0+ox1)/2,oy1-12,"METAL BALCONY 3'-3\"",7.2,'#343d46');
+ return s;
+}
+function balconyRails(){
+ var ox0=380,oy0=434,ox1=595,oy1=959,ix0=418,iy0=468,ix1=557,iy1=925;
+ return[
+  balus([ix0,iy0],[ix1,iy0],18),balus([ix0,iy1],[ix1,iy1],18),
+  balus([ix0,iy0],[ix0,iy1],18),balus([ix1,iy0],[ix1,iy1],18),
+  balus([ox0,oy0],[ox1,oy0],18),balus([ox0,oy1],[ox1,oy1],18),
+  balus([ox0,oy0],[ox0,oy1],18),balus([ox1,oy0],[ox1,oy1],18)
+ ];
+}
+
+/* Terrace outdoor area & railings (bottom right, below lobby & utility room) */
+function terraceRails(){
+ var y0=1348,x0=702,x1=948,yb0=yTerrace(x0),yb1=yTerrace(x1);
+ return[balus([x0,yb0],[x1,yb1],18),balus([x1,y0],[x1,yb1],18)];
+}
+
+/* Lobby seating & planters */
+function lobbyItems(){
+ var a=[];
+ function bench(x,y,w,h){a.push({d:P(x+w/2,y+h/2,8)[2],s:box(x+2,y+2,0,x+w-2,y+h-2,6,DARK)+box(x,y,6,x+w,y+h,10,{t:hx('#b99a74'),s:hx('#8f7250')})+box(x,y,10,x+4,y+h,19,{t:hx('#a8845c'),s:hx('#8f7250')})})}
+ function planter(x,y){a.push({d:P(x,y,14)[2],s:box(x-8,y-8,0,x+8,y+8,11,STONE)+box(x-6,y-6,11,x+6,y+6,17,{t:hx('#5f8a5a'),s:hx('#43693f')})+box(x-3,y-3,17,x+3,y+3,23,{t:hx('#75a06b'),s:hx('#517a49')})})}
+ bench(722,1102,22,64);bench(722,1212,22,64);
+ planter(733,1076);planter(733,1308);planter(828,1076);planter(828,1308);
+ return a;
+}
+
+/* Structural columns: round columns as drawn around skylight & south facade, plus perimeter square columns */
+var ROUND=[[388,536],[594,536],[388,783],[594,783],[594,1443]],
+ SQUARE=[[56,yTop(56)+8],[380,yTop(380)+8],[595,yTop(595)+8],[912,yTop(912)+8],
+  [56,233],[320,233],[657,233],[912,233],
+  [56,530],[320,530],[657,536],[912,536],
+  [56,783],[320,783],[657,783],[912,783],
+  [56,1030],[320,1030],[602,1030],[912,1030],
+  [56,1275],[320,1275],[430,1468],[602,1468]];
+function colDepth(x,y){var d=P(x,y,17)[2]+1;U.forEach(function(u){if(x>=u.x-8&&x<=u.x+u.w+8&&y>=u.y-8&&y<=u.y+u.h+8)d=Math.max(d,P(u.x+u.w/2,u.y+u.h/2,HS/2)[2]+.5)});return d}
+function columnItems(){var H=HS+28,C=hx('#d9d1c2'),T=hx('#8b8377'),BS=hx('#9c9283');
+ return SQUARE.map(function(c){var x=c[0],y=c[1];return{d:colDepth(x,y),s:box(x-10,y-10,0,x+10,y+10,6,{t:BS,s:BS})+box(x-8,y-8,6,x+8,y+8,H,{t:T,s:C})}})
+ .concat(ROUND.map(function(c){var x=c[0],y=c[1];return{d:colDepth(x,y),s:prism(ring(x,y,18,0,16),0,7,BS,BS)+prism(ring(x,y,15,0,16),7,H,T,C)}}));
+}
+
+/* Display base of the architectural model, following the angled north & south outline */
+function plinth(){
+ var o=[[34,yTop(34)-12],[970,yTop(970)-12],[970,yTerrace(970)+10],[708,yTerrace(708)+12],[708,yBotLedge(708)+8],[34,yBotLedge(34)+8]],s='',i;
+ for(i=3;i>0;i--){var g=i*8;s+=pg(o.map(function(p){return[p[0]+g+12,p[1]+g+16,-28]}),'rgba(70,50,25,.055)',' style="stroke:none"')}
+ return s+prism(o,-28,-.5,hx('#d9cfbc'),hx('#a99578'));
+}
+function floorOv(){
+ var main=[[50,yTop(50)],[917,yTop(917)],[955,yTop(955)],[955,1348],[702,1348],[702,1475],[50,1475]],
+  ter=[[702,1348],[948,1348],[948,yTerrace(948)],[702,yTerrace(702)]],
+  louver=[[917,233],[955,233],[955,1030],[917,1030]],
+  ledge=[[50,1475],[702,1475],[702,yBotLedge(702)-8],[50,yBotLedge(50)-8]],
+  s=plinth()+flat(main,marbleFill(),' style="stroke:#a8987c;stroke-width:1.4"');
+ /* east architectural overhang & front ledge */
+ s+=flat(louver,'#dfd8ca',' style="stroke:#bfb4a0;stroke-width:1"')
+  +flat(ledge,'#d6cfc0',' style="stroke:#b8ad98;stroke-width:1"')
+  +flat(ter,'url(#ter)',' style="stroke:#a89d8b;stroke-width:1.2"');
+ /* subtle stone inlay in lobby */
+ s+=flat([[702,1030],[850,1030],[850,1348],[702,1348]],'rgba(150,128,96,.16)',' style="stroke:none"');
+ /* central skylight void & 4-sided metal balconies */
+ s+=skylightVoid();
+ /* passage & area labels */
+ s+=areaLabel(350,720,"PASSAGE 6'-0\"",8.5,'#7f725d')
+  +areaLabel(626,720,"PASSAGE 6'-0\"",8.5,'#7f725d')
+  +areaLabel(488,402,"PASSAGE 6'-0\"",8.5,'#7f725d')
+  +areaLabel(488,996,"PASSAGE 6'-0\"",8.5,'#7f725d')
+  +areaLabel(356,1152,"7'-0\"",8.5,'#7f725d')
+  +areaLabel(776,1176,'LOBBY',13,'#6b5e4a')
+  +areaLabel(776,1194,"14'-9\" × 32'-9\"",7.6,'#7f725d')
+  +areaLabel(826,1392,'TERRACE',11,'#5a5346')
+  +areaLabel(150,108,floorLabelCap(curFloor).toUpperCase(),8,'rgba(31,95,168,.55)');
+ return s;
+}
+
+/* Perimeter walls: tall far walls, cut-down near walls, matching the angled top wall */
+function perim(near){
+ var walls=[
+  [[[41,yTop(41)-9],[925,yTop(925)-9],[917,yTop(917)],[50,yTop(50)]],0.068,-1],
+  [[[50,1475],[702,1475],[710,1484],[41,1484]],0,1],
+  [[[41,yTop(41)-9],[50,yTop(50)],[50,1475],[41,1484]],-1,0],
+  [[[917,yTop(917)],[925,yTop(925)-9],[925,1030],[917,1030]],1,0],
+  [[[948,1030],[956,1030],[956,1348],[948,1348]],1,0]
+ ],s='';
+ walls.forEach(function(w){
+  var far=w[1]*VX+w[2]*VY<-.001;
+  if(far===!near)s+=prism(w[0],0,far?HS+34:9,WALL.t,WALL.s);
+ });
+ return s;
+}
+
+function overview(){
+ var it=[],sd=[],dx=18,dy=22;
+ U.forEach(function(u){
+  it.push(officeItem(u));
+  var p=u.pts||[[u.x,u.y],[u.x+u.w,u.y],[u.x+u.w,u.y+u.h],[u.x,u.y+u.h]];
+  sd.push(p.map(function(pt){return[pt[0]+dx,pt[1]+dy]}));
+ });
+ /* 2 Passenger Lifts + 1 Cargo Lift */
+ it.push(
+  liftItem(850,1030,98,82,'W','LIFT 1'),
+  liftItem(850,1114,98,80,'W','LIFT 2'),
+  liftItem(850,1196,98,98,'W','CARGO')
+ );
+ sd.push(rct(850+dx,1030+dy,948+dx,1294+dy,0));
+ /* Utility Room & Services Room */
+ it.push(
+  roomItem(850,1296,98,52,'UTILITY'),
+  roomItem(504,1030,98,80,'SERVICES')
+ );
+ /* Left Fire Exit Stair & Second Stair (UP/DN) beside F-07 */
+ it.push(
+  doubleStair(50,428,270,102,'',true),
+  doubleStair(602,1030,100,318,'STAIR 5\'-0"',false)
+ );
+ it=it.concat(balconyRails(),terraceRails(),lobbyItems(),columnItems());
+ it.sort(function(a,b){return a.d-b.d});
+ return floorOv()+fpath(sd,'rgba(80,58,30,.12)')+perim(false)+it.map(function(i){return i.s}).join('')+perim(true);
+}
+
+/* ---------- rendering ---------- */
+var raf=0,pan=true,offX=0,offY=0;
+function render(){raf=0;setTrig();if(offX||offY){offX=offY=0;svg.setAttribute('viewBox','0 0 '+STW+' '+STH)}svg.innerHTML=defs()+(foc?focusScene(byId[foc]):overview())}
+function draw(){if(!raf)raf=requestAnimationFrame(render)}
+function fitTarget(a,t){var pts=[],cx,cy;
+ if(foc){var u=byId[foc];cx=u.x+u.w/2;cy=u.y+u.h/2;[u.x-10,u.x+u.w+10].forEach(function(xx){[u.y-10,u.y+u.h+10].forEach(function(yy){[0,HF+8].forEach(function(z){pts.push([xx,yy,z])})})})}
+ else{cx=502;cy=770;[34,970].forEach(function(x){[28,1500].forEach(function(y){[-28,HS+38].forEach(function(z){pts.push([x,y,z])})})})}
+ var ar=a*Math.PI/180,tr=t*Math.PI/180,ca=Math.cos(ar),sa=Math.sin(ar),ct=Math.cos(tr),st=Math.sin(tr),mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+ pts.forEach(function(p){var dx=p[0]-cx,dy=p[1]-cy,X=dx*ca-dy*sa,Y=(dx*sa+dy*ca)*ct-p[2]*st;mnx=Math.min(mnx,X);mxx=Math.max(mxx,X);mny=Math.min(mny,Y);mxy=Math.max(mxy,Y)});
+ var pad=foc?Math.max(30,STW*.1):(phone()?8:26),small=STW<500,top=foc?(small?175:130)+(t<5?38:0):pad,bot=foc?(small?218:230):pad,s=Math.min(6,(STW-2*pad)/(mxx-mnx),(STH-top-bot)/(mxy-mny));
+ return{a:a,t:t,cx:cx,cy:cy,s:s,px:-s*(mnx+mxx)/2,py:-s*(mny+mxy)/2+(top-bot)/2}}
+function modeAT(){if(foc)return view==='top'?{a:0,t:0}:{a:-34,t:48};return view==='top'?{a:0,t:0}:{a:-12,t:48}}
+var tw=0;
+function goto(tg,ms,zr){cancelAnimationFrame(tw);
+ if(tg.a!=null)tg.a=cam.a+((tg.a-cam.a+540)%360-180);
+ if(REDUCE)ms=0;
+ if(!ms){for(var k in tg)cam[k]=tg[k];if(zr)zm=1;lod=false;render();return}
+ var from={},z0=zm,t0=performance.now();for(var k2 in tg)from[k2]=cam[k2];lod=false;
+ (function step(now){var p=Math.min(1,(now-t0)/ms),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;for(var key in tg)cam[key]=from[key]+(tg[key]-from[key])*e;
+  if(zr)zm=z0+(1-z0)*e;if(p>=1)lod=false;render();if(p<1)tw=requestAnimationFrame(step)})(t0)}
+function refit(){goto(fitTarget(cam.a,cam.t),0,0)}
+function updSize(){offX=offY=0;STW=stage.clientWidth||600;STH=stage.clientHeight||800;svg.setAttribute('viewBox','0 0 '+STW+' '+STH)}
+var MQ=window.matchMedia('(max-width:900px)');function phone(){return MQ.matches}
+function touchMode(){stage.style.touchAction=(phone()&&!foc&&!pan&&!grid.classList.contains('fs'))?'pan-y':'none'}
+function fade(){svg.classList.remove('fd');void svg.getBoundingClientRect();svg.classList.add('fd')}
+function setView(v){view=v;document.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});var at=modeAT();goto(fitTarget(at.a,at.t),500,1)}
+function enter(id){
+ foc=id;sel=id;hov=null;zm=1;stage.classList.add('foc');stage.classList.remove('mm');touchMode();
+ var u=byId[id];
+ $('ftt').textContent=u.id+' · '+brandOf(u);
+ $('fta').textContent=areaFmt(u.a)+' sq ft · '+u.d+' · '+floorLabelCap(curFloor)+' · Illustrative fit-out';
+ var at=modeAT();goto(fitTarget(at.a,at.t),0,1);miniMap();fade();detail();requestAnimationFrame(setShh);
+ if(ready&&phone()&&!EMB&&!grid.classList.contains('fs')){try{stage.scrollIntoView({block:'start',behavior:'smooth'})}catch(x){}}
+}
+function miniMap(){
+ var m=$('mini');m.setAttribute('viewBox','30 20 940 1490');
+ var outline='<polygon points="50,'+yTop(50)+' 917,'+yTop(917)+' 955,'+yTop(955)+' 955,1348 948,'+yTerrace(948)+' 702,'+yTerrace(702)+' 702,1475 50,1475" fill="#f6f3ec" stroke="#d4cab6" stroke-width="6"/>'
+  +'<rect x="418" y="468" width="139" height="457" fill="#dcebf5" stroke="#85a2b8" stroke-width="5"/>'
+  +'<rect x="702" y="1348" width="246" height="80" fill="#e6e0d4" stroke="none"/>'
+  +'<text x="488" y="706" font-size="30" font-weight="700" text-anchor="middle" fill="#4f6f8a">VOID</text>';
+ var offices=U.map(function(u){
+  var on=u.id===foc,st=status(u),pts=u.pts||[[u.x,u.y],[u.x+u.w,u.y],[u.x+u.w,u.y+u.h],[u.x,u.y+u.h]],
+   tx=u.card?u.card[0]:u.x+u.w/2,ty=u.card?u.card[1]+14:u.y+u.h/2+14;
+  return '<g data-go="'+u.id+'" role="button" tabindex="0" aria-label="Open office '+u.id+'"><polygon points="'+pts.join(' ')+'" fill="'+(on?'#1f5fa8':{available:'#dbe5f4',reserved:'#f8dfa6',sold:'#c9ccd4'}[st])+'" stroke="#fff" stroke-width="7"/><text x="'+tx+'" y="'+ty+'" font-size="38" font-weight="700" text-anchor="middle" fill="'+(on?'#fff':'#1e2b52')+'">'+u.num+'</text></g>';
+ }).join('');
+ m.innerHTML=outline+offices;
+}
+function leave(){foc=null;hov=null;zm=1;stage.classList.remove('foc');stage.classList.remove('mm');touchMode();var at=modeAT();goto(fitTarget(at.a,at.t),0,1);fade();detail()}
+function switchFloor(fl){
+ var targetFl=fl===5?5:4;if(targetFl===curFloor)return;
+ var prevNum=foc&&byId[foc]?byId[foc].n:(sel&&byId[sel]?byId[sel].n:null);
+ loadFloor(targetFl);
+ if(foc&&prevNum!=null&&byNum[prevNum]){enter(byNum[prevNum].id);return}
+ sel=prevNum!=null&&byNum[prevNum]?byNum[prevNum].id:null;
+ hov=null;render();detail();
+}
+
+/* ---------- detail card ---------- */
+function detail(){
+ var u=byId[foc||hov||sel];
+ if(!u){$('detail').innerHTML='<h2>Office details</h2><div class="price">Choose an office</div><p class="ph">Hover over or tap any office on the '+floorLabel(curFloor)+' plan to see its size, area and availability.</p>';return}
+ var s=status(u),p=officePrice(u),q=officePlan(p),T={available:'Available',reserved:'Reserved',sold:'Sold out'}[s],
+  row=function(a,b){return '<div class="prow"><span>'+a+'</span><b>'+b+'</b></div>'},
+  msg=encodeURIComponent("Hi, I'd like to know about available offices at Pasban Business Centre ("+floorLabel(curFloor)+").");
+ var html='<h2>Office details</h2><div class="price">Office '+u.id+'<span class="chip '+s+'">'+T+'</span></div><div class="mut">Pasban Business Centre · '+floorLabelCap(curFloor)+' · Office</div>'
+ +'<div class="stats"><div><b>'+areaFmt(u.a)+' sq ft</b><span>Area</span></div><div><b>'+u.d+'</b><span>Office size</span></div>'
+ +(p!=null?'<div><b>'+pk(Math.round(p/u.a))+'</b><span>Rate per sq ft</span></div><div><b>'+pk(p)+'</b><span>Total price</span></div>':'<div><b>Price on request</b><span>Rate per sq ft</span></div><div><b>Price on request</b><span>Total price</span></div>')
+ +'</div>'
+ +(s==='sold'?'<p class="ph" style="margin-top:12px">This office has been sold.</p>':
+   (q?'<div class="pay"><h2>Payment plan</h2>'+row('Total price',pk(p))+row('Booking ('+q.pctB+'%)',pk(q.bk))+row(q.n+' instalments ('+q.pctI+'%), each',pk(q.inst))+row('Possession ('+q.pctP+'%)',pk(q.ps))+'</div>'
+   :'<div class="pay"><h2>Pricing &amp; payment plan</h2><p class="ph" style="margin:2px 0 0">Price on request. Reserve this office or contact our team to receive the current price and payment schedule.</p></div>'))
+ +'<div class="cta">'+(s==='sold'?'<a class="p" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">Ask about similar offices</a>':'<button type="button" class="p" data-reserve="'+u.id+'">Reserve this office</button>')+'<a href="tel:+923181118989">Call 0318 111 8989</a></div>'
+ +'<p class="ph" style="font-size:12px">Includes attached bathroom and kitchenette. Prices and availability are subject to change without notice.</p>';
+ $('detail').innerHTML=html;FULLH=html;
+ $('sheet').innerHTML='<div class="sh-top"><div class="sh-t">Office '+u.id+'<span class="chip '+s+'">'+T+'</span></div><button type="button" class="sh-o" id="mmt">Other offices</button></div><div class="sh-m">'+areaFmt(u.a)+' sq ft · '+u.d+' · '+(p!=null?pk(p):'Price on request')+'</div><div class="cta">'+(s==='sold'?'<a class="p" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">Ask about similar offices</a>':'<button type="button" class="p" data-reserve="'+u.id+'">Reserve this office</button>')+'<button type="button" data-full="1">Full details</button></div>';
+}
+var FULLH='',ready=false;
+function setShh(){var h=$('sheet').offsetHeight;if(h)stage.style.setProperty('--shh',h+'px')}
+function openFull(){if(!FULLH)return;rvBody.innerHTML=FULLH;rv.hidden=false}
+
+/* ---------- full screen & wall height ---------- */
+function setWalls(v){wl=Math.max(0,Math.min(1,v));HS=Math.round(14+wl*56);HF=Math.round(26+wl*64);var f=$('wfill');if(f)f.style.height=Math.round(wl*100)+'%';var t=$('wpct');if(t)t.textContent=Math.round(wl*100)+'%';
+ var t2=fitTarget(cam.a,cam.t);cam.s=t2.s;cam.px=t2.px;cam.py=t2.py;render()}
+function fs(on){grid.classList.toggle('fs',on);document.documentElement.style.overflow=on?'hidden':'';touchMode();$('fst').textContent=on?'Exit full screen':'Full screen';var fix=function(){updSize();refit();setShh()};setTimeout(fix,60);setTimeout(fix,350);if(!on&&phone()){try{stage.scrollIntoView({block:'start'})}catch(x){}}}
+
+/* ---------- share the current view (reopens exact floor & office) ---------- */
+function viewLink(){setTrig();var X=-cam.px/cam.s,Y=CT>.05?-cam.py/(cam.s*CT):0,
+  q=['floor='+curFloor,'v='+view,'a='+Math.round(cam.a),'t='+Math.round(cam.t),'z='+zm.toFixed(2),'x='+Math.round(cam.cx+X*CA+Y*SA),'y='+Math.round(cam.cy-X*SA+Y*CA)];
+ if(foc)q.unshift('office='+foc);return location.href.split('#')[0].replace(/[?&]embed=1/,'')+'#'+q.join('&')}
+function openShared(){var h={};location.hash.slice(1).split('&').forEach(function(p){var k=p.split('=');if(k[1]!=null)h[k[0]]=decodeURIComponent(k[1])});
+ if(!h.v&&!h.office&&!h.shop&&!h.floor)return;
+ var fl=h.floor==='5'?5:h.floor==='4'?4:((h.office||h.shop||'').indexOf('5')===0?5:4);
+ loadFloor(fl);
+ if(h.v==='top'||h.v==='iso'){view=h.v;document.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===view)})}
+ var oid=h.office||h.shop;
+ if(oid&&byId.hasOwnProperty(oid))enter(oid);else{sel=null;foc=null;stage.classList.remove('foc');stage.classList.remove('mm');detail()}
+ var num=function(v,lo,hi,d){v=parseFloat(v);return isFinite(v)?Math.max(lo,Math.min(hi,v)):d};
+ var tg=fitTarget(num(h.a,-3600,3600,cam.a),view==='top'?0:num(h.t,22,80,cam.t));goto(tg,0,1);
+ zm=clampZ(num(h.z,.6,5,1));setTrig();
+ if(h.x!=null&&h.y!=null){var dx=num(h.x,-200,1200,cam.cx)-cam.cx,dy=num(h.y,-200,1700,cam.cy)-cam.cy;cam.px=-cam.s*(dx*CA-dy*SA);cam.py=-cam.s*(dx*SA+dy*CA)*CT}
+ render()}
+function shareView(){var url=viewLink(),what=foc?'office '+foc:'the '+floorLabel(curFloor)+' plan',text='Pasban Business Centre: '+what,local=location.protocol==='file:';
+ if(navigator.share&&!local){navigator.share({title:'Pasban Business Centre',text:text,url:url}).catch(function(e){if(!e||e.name!=='AbortError')sharePanel(url,text,local)});return}
+ sharePanel(url,text,local)}
+function sharePanel(url,text,local){
+ rvBody.innerHTML='<h3 id="rvT">Share this view</h3><p class="sub2">'+(local?'This file is open from your device, so the link will not work for other people until the page is on your website.':'Anyone with this link will see the same floor and view.')+'</p>'
+ +'<label for="shU">Link</label><input id="shU" readonly value="'+esc(url)+'"><button type="button" class="go" id="shC">Copy link</button>'
+ +'<a class="go" style="background:#fff;color:var(--cu)" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(text+' '+url)+'">Send on WhatsApp</a>';
+ rv.hidden=false}
+function copyLink(btn){var i=$('shU'),done=function(){btn.textContent='Link copied'},old=function(){i.focus();i.select();i.setSelectionRange(0,i.value.length);try{if(document.execCommand('copy'))return done()}catch(e){}btn.textContent='Press and hold the link to copy'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(i.value).then(done,old);else old()}
+
+/* ---------- reserve ---------- */
+var rv=$('rv'),rvBody=$('rvBody');
+function normPhone(v){var d=String(v).replace(/[\s\-().]/g,'');if(/^\+?92/.test(d))d=d.replace(/^\+?92(0)?/,'0');else if(/^0092/.test(d))d=d.replace(/^0092/,'0');if(/^3\d{9}$/.test(d))d='0'+d;return /^03\d{9}$/.test(d)?'+92'+d.slice(1):null}
+function openReserve(id){var u=byId[id];if(!u||status(u)==='sold')return;var p=officePrice(u),q=officePlan(p);
+ rvBody.innerHTML='<h3 id="rvT">Reserve office '+u.id+'</h3><p class="sub2">Leave your details and our team will confirm your reservation.</p>'
+ +'<div class="sum"><div class="prow"><span>Office</span><b>'+u.id+' · '+floorLabelCap(u.floor)+'</b></div><div class="prow"><span>Area</span><b>'+areaFmt(u.a)+' sq ft</b></div><div class="prow"><span>Price</span><b>'+(p!=null?pk(p):'Price on request')+'</b></div>'+(q?'<div class="prow"><span>Booking ('+q.pctB+'%)</span><b>'+pk(q.bk)+'</b></div>':'')+'</div>'
+ +'<label for="rvN">Your name</label><input id="rvN" autocomplete="name" maxlength="60">'
+ +'<label for="rvP">WhatsApp / mobile number</label><input id="rvP" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" maxlength="20">'
+ +'<label for="rvEm">Email</label><input id="rvEm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" maxlength="80">'
+ +'<label for="rvM">Message (optional)</label><textarea id="rvM" rows="3" maxlength="200" placeholder="e.g. Please call me after 5 pm."></textarea>'
+ +'<label class="ck" for="rvC"><input type="checkbox" id="rvC"><span>Yes, send me the latest property updates from Homy Properties. You can unsubscribe at any time.</span></label>'
+ +'<p class="err" id="rvE"></p><button type="button" class="go" data-rvsend="'+u.id+'">Send reservation request</button><p class="tiny">We will contact you on this number to confirm.</p>';
+ rv.hidden=false;setTimeout(function(){var n=$('rvN');if(n)n.focus()},60)}
+function sendReserve(id){var u=byId[id],p=officePrice(u),q=officePlan(p),n=$('rvN').value.trim(),ph=normPhone($('rvP').value),m=$('rvM').value.trim(),em=$('rvEm').value.trim().toLowerCase(),ok=$('rvC').checked,e=$('rvE');
+ if(n.length<2){e.textContent='Please enter your name.';return}
+ if(!ph){e.textContent='Please enter a Pakistani mobile number like 0300 1234567.';return}
+ if(!em){e.textContent='Please enter your email address.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){e.textContent='That email address does not look right. Please check it.';return}
+ var priceTxt=p!=null?pk(p):'Price on request',bkTxt=q?'\nBooking amount: '+pk(q.bk):'';
+ var msg='Hi, I would like to reserve Pasban Business Centre, '+floorLabel(u.floor)+' office '+id+' ('+areaFmt(u.a)+' sq ft, '+u.d+', '+priceTxt+').'+bkTxt+'\nName: '+n+'\nPhone: '+ph+'\nEmail: '+em+(m?'\nMessage: '+m:'')+'\nProperty updates: '+(ok?'Yes, please send me updates':'No'),url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+ if(WEBHOOK){var b=rvBody.querySelector('[data-rvsend]');b.disabled=true;b.textContent='Sending…';
+  fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'reservation_request',project:'Pasban Business Centre',floor:floorLabelCap(u.floor),unit:id,size_sqft:u.a,dimensions:u.d,price:p,booking:q?q.bk:null,name:n,phone:ph,email:em,marketing_consent:ok,consent_text:ok?'Send me the latest property updates from Homy Properties':null,consent_time:ok?new Date().toISOString():null,message:m,page:location.href,time:new Date().toISOString()})})
+  .then(function(r){if(!r.ok)throw 0;rvBody.innerHTML='<h3>Request sent</h3><p class="sub2">Thank you, '+esc(n.split(' ')[0])+'. Your request for office '+id+' ('+floorLabelCap(u.floor)+') has been received. We will contact you on '+esc(ph)+'.</p><button type="button" class="go" data-rvx="1">Close</button>'})
+  .catch(function(){b.disabled=false;b.textContent='Send reservation request';e.innerHTML='Sorry, your request could not be sent. Please try again, or <a target="_blank" rel="noopener" href="'+url+'">send it on WhatsApp</a>.'});return}
+ rvBody.innerHTML='<h3>Almost done</h3><p class="sub2">Tap the button below and press <b>Send</b> in WhatsApp to complete your request for office '+id+'.</p><a class="go" target="_blank" rel="noopener" href="'+url+'">Open WhatsApp</a><button type="button" class="go" style="background:#fff;color:var(--cu)" data-rvx="1">Close</button>'}
+
+/* ---------- embedded in the Pasban page: keep lg-height and lg-fs parent messages ---------- */
+var EMB=/[?&]embed/.test(location.search);
+function post(m){try{if(window.parent!==window)parent.postMessage(m,'*')}catch(e){}}
+function sendH(){if(EMB&&!grid.classList.contains('fs')&&rv.hidden)post({type:'lg-height',h:Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height)+4})}
+function syncFs(){post({type:'lg-fs',on:!rv.hidden||grid.classList.contains('fs')});sendH()}
+if(EMB&&window.MutationObserver){new MutationObserver(syncFs).observe(rv,{attributes:true,attributeFilter:['hidden']});new MutationObserver(syncFs).observe(grid,{attributes:true,attributeFilter:['class']});
+ if(window.ResizeObserver)new ResizeObserver(sendH).observe(document.querySelector('.wrap'));window.addEventListener('load',sendH);
+ window.addEventListener('message',function(e){if(e.data&&e.data.type==='lg-exit'){if(!rv.hidden)rv.hidden=true;else if(grid.classList.contains('fs'))fs(false)}})}
+
+/* ---------- events ---------- */
+function clampZ(z){return Math.max(.6,Math.min(5,z))}
+document.addEventListener('click',function(e){var t=e.target,b=t.closest('button'),g=t.closest('.u');
+ var go=t.closest('[data-go]');
+ if(go)enter(go.dataset.go);
+ else if(t.closest('[data-rvx]'))rv.hidden=true;
+ else if(b&&b.dataset.fl)switchFloor(+b.dataset.fl);
+ else if(b&&b.dataset.rvsend)sendReserve(b.dataset.rvsend);
+ else if(b&&b.dataset.reserve)openReserve(b.dataset.reserve);
+ else if(b&&b.dataset.full)openFull();
+ else if(b&&b.id==='mmt')stage.classList.toggle('mm');
+ else if(b&&b.dataset.w)setWalls(wl+(+b.dataset.w)*.15);
+ else if(b&&b.id==='share')shareView();
+ else if(b&&b.id==='shC')copyLink(b);
+ else if(b&&b.id==='pan'){pan=!pan;b.classList.toggle('on',pan);b.setAttribute('aria-pressed',pan);stage.classList.toggle('mv',pan);touchMode()}
+ else if(b&&b.dataset.v)setView(b.dataset.v);
+ else if(b&&b.dataset.z){zm=clampZ(zm*(+b.dataset.z>0?1.25:.8));render()}
+ else if(b&&b.id==='back')leave();
+ else if(b&&b.id==='fsb')fs(!grid.classList.contains('fs'));
+ else if(g&&!moved&&!foc)enter(g.dataset.id)});
+
+var rotT=0,rotHold=0,rotDir=0,rotRaf=0,rotLast=0;
+function rotLoop(now){if(!rotHold)return;var dt=Math.min(50,now-rotLast);rotLast=now;cam.a+=rotDir*dt*.07;render();rotRaf=requestAnimationFrame(rotLoop)}
+function rotStart(d){cancelAnimationFrame(tw);rotDir=d;rotHold=0;clearTimeout(rotT);rotT=setTimeout(function(){rotHold=1;lod=false;rotLast=performance.now();rotRaf=requestAnimationFrame(rotLoop)},230)}
+function rotEnd(){clearTimeout(rotT);if(rotHold){rotHold=0;cancelAnimationFrame(rotRaf);lod=false;render()}
+ else if(rotDir){var tg=fitTarget(cam.a+rotDir*45,cam.t);goto({a:tg.a,s:tg.s,px:tg.px,py:tg.py},380,0)}rotDir=0}
+document.querySelectorAll('[data-r]').forEach(function(b){var d=+b.dataset.r;b.addEventListener('pointerdown',function(e){e.preventDefault();rotStart(d)});
+ ['pointerup','pointerleave','pointercancel'].forEach(function(n){b.addEventListener(n,rotEnd)})});
+
+var ptr={},pinch=null;
+function pinfo(){var k=Object.keys(ptr),a=ptr[k[0]],b=ptr[k[1]];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2,g:Math.atan2(b.y-a.y,b.x-a.x)}}
+stage.addEventListener('pointerdown',function(e){if(e.target.closest('button,#mini,#sheet'))return;cancelAnimationFrame(tw);ptr[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;
+ if(Object.keys(ptr).length===2){pinch=pinfo();pinch.z=zm;moved=1}});
+window.addEventListener('pointermove',function(e){var p=ptr[e.pointerId];if(!p)return;
+ if(pinch){ptr[e.pointerId]={x:e.clientX,y:e.clientY};var c=pinfo();zm=clampZ(pinch.z*c.d/pinch.d);cam.px+=(c.x-pinch.x)/zm;cam.py+=(c.y-pinch.y)/zm;var dg=c.g-pinch.g;dg=Math.atan2(Math.sin(dg),Math.cos(dg));cam.a+=dg*180/Math.PI;pinch.g=c.g;pinch.x=c.x;pinch.y=c.y;draw();return}
+ var dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>5)moved=1;if(!moved)return;
+ stage.classList.add('pan');ptr[e.pointerId]={x:e.clientX,y:e.clientY};
+ if(pan||view==='top'||e.shiftKey||(e.buttons&2)){movePlan(dx,dy);return}
+ cam.a+=dx*.45;if(!(phone()&&!foc))cam.t=Math.max(22,Math.min(80,cam.t-dy*.3));draw()});
+function movePlan(dx,dy){var lx=Math.max(STW*.5,cam.s*zm*500)/zm,ly=Math.max(STH*.5,cam.s*zm*750)/zm,
+  nx=Math.max(-lx,Math.min(lx,cam.px+dx/zm)),ny=Math.max(-ly,Math.min(ly,cam.py+dy/zm));
+ offX+=(nx-cam.px)*zm;offY+=(ny-cam.py)*zm;cam.px=nx;cam.py=ny;svg.setAttribute('viewBox',(-offX)+' '+(-offY)+' '+STW+' '+STH)}
+function pend(e){if(!ptr[e.pointerId])return;delete ptr[e.pointerId];if(Object.keys(ptr).length<2)pinch=null;
+ if(!Object.keys(ptr).length){stage.classList.remove('pan');if(lod){lod=false;render()}setTimeout(function(){moved=0},0)}}
+window.addEventListener('pointerup',pend);window.addEventListener('pointercancel',pend);
+stage.addEventListener('contextmenu',function(e){e.preventDefault()});
+stage.addEventListener('wheel',function(e){if(!(e.ctrlKey||e.metaKey||grid.classList.contains('fs')))return;e.preventDefault();zm=clampZ(zm*(e.deltaY<0?1.12:.89));draw()},{passive:false});
+svg.addEventListener('mouseover',function(e){if(foc)return;var g=e.target.closest('.u'),id=g?g.dataset.id:null;if(id!==hov){hov=id;detail()}});
+svg.addEventListener('mouseleave',function(){if(hov&&!foc){hov=null;detail()}});
+document.addEventListener('keydown',function(e){
+ var go=e.target.closest&&e.target.closest('[data-go]');if(go&&(e.key==='Enter'||e.key===' ')){e.preventDefault();enter(go.dataset.go);var n=$('mini').querySelector('[data-go="'+foc+'"]');if(n)n.focus();return}
+ if(e.key==='Escape'){if(!rv.hidden)rv.hidden=true;else if(foc)leave();else if(grid.classList.contains('fs'))fs(false)}
+ else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&rv.hidden&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){var tg=fitTarget(cam.a+(e.key==='ArrowLeft'?-45:45),cam.t);goto({a:tg.a,s:tg.s,px:tg.px,py:tg.py},380,0)}});
+
+var rt=0;function onSize(){clearTimeout(rt);rt=setTimeout(function(){if(stage.clientWidth===STW&&stage.clientHeight===STH)return;updSize();refit();setShh()},80)}
+if(window.ResizeObserver)new ResizeObserver(onSize).observe(stage);else window.addEventListener('resize',onSize);
+updSize();var at0=modeAT();goto(fitTarget(at0.a,at0.t),0,1);detail();
+(function(){var t0=performance.now();render();svg.getBoundingClientRect();if(performance.now()-t0>140){LITE=true;render()}})();
+openShared();
+function applyPhone(){if(phone()){pan=true;var b=$('pan');b.classList.add('on');b.setAttribute('aria-pressed','true');stage.classList.add('mv')}touchMode()}
+applyPhone();if(MQ.addEventListener)MQ.addEventListener('change',applyPhone);else if(MQ.addListener)MQ.addListener(applyPhone);
+ready=true;
+/* statuses set in the POS replace the STATUS list above (safe if unit-status.js is absent) */
+if(typeof window.homyUnits==='function'){window.homyUnits(function(m){STATUS=m||{};render();if(foc)miniMap();detail()})}
+window.addEventListener('hashchange',openShared);
+/* ---------- back arrow: return to the page the visitor came from ---------- */
+(function(){var b=document.getElementById('pgBack');if(!b)return;
+ var ref=document.referrer||'',ok=false;
+ try{ok=ref!==''&&(new URL(ref).origin===location.origin||(ref.indexOf('file:')===0&&location.protocol==='file:'))}catch(e){}
+ if(/[?&]embed/.test(location.search)||/(^#|&)(v|office|shop|floor)=/.test(location.hash)||!ok||history.length<2)return;
+ b.classList.add('on');
+ b.addEventListener('click',function(){history.back()})})();
+</script>
+</body></html>
